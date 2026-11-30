@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1 (draft)
+- Charts: `format: 'count'` on `columns` and `line` draws plain numbers on the axis and in the tooltip, for charts of counts instead of dollars. Golden's final-balances histogram uses it.
+
 ## 0.6.0 (draft)
 - Downloads panel for every long-running download: `css/downloads.css`, `js/tb-downloads.js` (state, speed, time left, wording) and `docs/DOWNLOADS.md`. Toolbar button with a count badge while downloads run, popover with filter, Ongoing and Completed, and per-item progress, size, speed, time left, pause and cancel. Inline card variant shares the same state.
 
