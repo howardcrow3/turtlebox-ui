@@ -19,6 +19,8 @@ Built first for Golden (household finance and retirement planning), usable by an
 | `navigator(root, {values, start, len, onChange})` | Overview with a draggable time window, keyboard accessible |
 | `table(root, {cats, series})` | Table view of the same data |
 
+`columns` and `line` show values as dollars. Pass `format: 'count'` when the values are counts, such as how many simulated futures end in each range, and the axis and tooltip show plain numbers.
+
 All charts redraw when their container changes width. Names and labels are inserted with `textContent`, so data from files or tools cannot inject markup.
 
 ## Time model
