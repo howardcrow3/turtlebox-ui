@@ -10,6 +10,11 @@
 | `.tb-badge` (`accent`, `ok`, `danger`) | Short status label, such as Trial, Licensed, Approximate. |
 | `.tb-empty` | What is missing and the one action that fixes it. |
 | `.tb-progress` | Determinate bar, set with `--v` from 0 to 1. |
+| `.tb-progress.tb-indeterminate` | Moving bar for long work with no known total. |
+| `.tb-spinner` | Ring spinner that takes the text colour and size of its parent. |
+| `button[aria-busy="true"]` | The button doing the work: stays vivid (gold, or soft gold for `.ghost`) with a spinner before the label, even when disabled. Idle neighbours dim as usual. Label should end in an ellipsis, e.g. Writing… |
+| `.tb-busy` | Status line with a spinner: `<div class="tb-busy"><span class="tb-spinner"></span>Reading…</div>`. |
+| `.tb-dots` | Three pulsing dots for a chat reply in progress. |
 | `.tb-data` | Dense data table for screens, numbers right-aligned and tabular. |
 | `.tb-thread`, `.tb-msg-u`, `.tb-msg-a` | Conversation column: question as a bubble, answer as plain text. |
 | `.tb-composer`, `.tb-send` | One rounded input bar with a send button, inside a form. |
