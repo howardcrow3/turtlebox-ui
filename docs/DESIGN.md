@@ -9,9 +9,27 @@ This supersedes the marketing-site design system where they conflict. The previe
 - Sign in with Google is prominent and optional. The app works fully without it.
 - Inter only. No serif. Small and tight: 13px body, 12.5px buttons, 15px dialog titles.
 - Compact controls. Toggles, segmented controls and selects instead of checkboxes and long forms.
-- Warm neutrals and one gold accent. Gold is a fill, never text. `danger` is the only added hue.
+- Warm neutrals and one gold accent. Gold is a fill, never text. Two hues are added for status: `danger` for problems and green (`ok`, `ok-dot`) for healthy. See Status colors.
 - Borders carry structure. One soft shadow is allowed on menus and dialogs.
 - Light and dark are both first class. Components use role tokens only, never hex.
+
+## Status colors (v0.7)
+
+Healthy is green, not gold. Gold stays the brand accent and means activity: running, in progress, new, changed.
+
+| State | Large marks (seal, card edge and wash, report edge) | Small dots (status pills, table rows, history dots, tray or menu bar dot) |
+| --- | --- | --- |
+| Healthy, safe, intact | `ok` forest: #3f6b4a light, #8fc29b dark. Glyphs on it use `on-ok`. Card wash uses `ok-soft`. | `ok-dot` bright green: #34c759 light, #30d158 dark (Apple system greens) |
+| Running, in progress | `accent` gold, `accent-soft` wash | `accent` gold |
+| Problems, failed | `danger` | `danger` |
+| Waiting, paused, not checked | hollow ring in `control` | hollow ring in `control` |
+
+- **Why two greens.** Forest fits the warm palette on large areas and passes contrast easily (about 5.6:1 on paper in light mode, 8.3:1 in dark). At 6 to 10px it reads too dark, so small dots use the brighter system green.
+- **Contrast.** `ok-dot` is about 2:1 on light paper, the same as the gold it replaced and below the 3:1 non-text guideline. That is accepted because a dot never stands alone: it always sits beside a word (Backed up, Synced, Intact). Dark mode is about 7.6:1. Do not use `ok-dot` for text, icons without a label, or large fills.
+- **Colour blindness.** The bright green is much lighter than `danger`, so healthy and failed stay apart by lightness, not only hue. Large marks also differ by glyph (check versus exclamation).
+- **Never** use green for running, or gold for healthy. A running job and a healthy one must not look the same.
+- Native tray or menu bar dots have no theme, so they use the light `ok-dot` (#34c759) with a white ring.
+- First used by Backer (Jobs page, job page, run history, tray dot).
 
 ## Density
 

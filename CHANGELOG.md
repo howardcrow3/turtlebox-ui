@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0 (draft)
+- Status colors: healthy is green, gold stays for running and activity. New tokens `ok-dot` (bright green for small status dots, #34c759 light, #30d158 dark), `ok-soft` (card wash) and `on-ok` (glyph on an `ok` fill). `.dot.ok` now uses `ok-dot`. Rules, contrast and colour-blind notes in `docs/DESIGN.md`, section Status colors. First used by Backer.
+
 ## 0.6.1 (draft)
 - One progress indicator for every busy state (`css/extensions.css`, `docs/EXTENSIONS.md`): `button[aria-busy="true"]` stays vivid with a spinner instead of greying out, `.tb-spinner`, `.tb-busy` status line, `.tb-progress.tb-indeterminate` and `.tb-dots`. Tokens only, light and dark, reduced-motion safe. First used by CeeVee.
 - Charts: `format: 'count'` on `columns` and `line` draws plain numbers on the axis and in the tooltip, for charts of counts instead of dollars. Golden's final-balances histogram uses it.
