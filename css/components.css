@@ -25,7 +25,7 @@
 .chip.sug{height:26px;padding:0 12px;cursor:pointer;font-weight:450;background:var(--surface)}
 .chip.sug:hover{background:var(--hover)}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
-.dot.ok{background:var(--ok)}
+.dot.ok{background:var(--ok-dot)}
 .ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
