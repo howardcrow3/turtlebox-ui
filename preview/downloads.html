@@ -8,6 +8,9 @@
 <section class="pane"><h1>Light</h1><div class="bar"><b>Toolbar</b><span class="tb-dl-anchor" id="a1"></span></div></section>
 <section class="pane tb-dark"><h1>Dark</h1><div class="bar"><b>Toolbar</b><span class="tb-dl-anchor" id="a2"></span></div></section>
 </div>
+<section class="pane" id="motion"><h1>Motion: start a download</h1>
+<p style="margin:0 0 12px;color:var(--muted);font-size:13px">Press Start. A chip flies to the Downloads button, then the button becomes a glowing pill with a progress ring, a bobbing arrow and the percentage. With "reduce motion" on in your OS nothing flies or moves, and the ring and percentage still show.</p>
+<div class="bar"><span><button id="start" type="button">Start download</button> <button id="start2" type="button">Start (size unknown)</button></span><span class="tb-dl-anchor"><button class="tb-dl-btn" id="live" aria-label="Downloads" data-active="false"></button></span></div></section>
 <script type="module">
 import { createDownloads, statusLine, percent } from '../js/tb-downloads.js';
 const ICON={dl:'<svg viewBox="0 0 16 16"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>',x:'<svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg>',p:'<svg viewBox="0 0 12 12"><path d="M4 2.5v7M8 2.5v7"/></svg>',r:'<svg viewBox="0 0 12 12"><path d="M4 2.5 9.5 6 4 9.5z"/></svg>',re:'<svg viewBox="0 0 12 12"><path d="M10 6a4 4 0 1 1-1.2-2.8M10 2v2.5H7.5"/></svg>'};
@@ -23,4 +26,13 @@ function row(i){return `<div class="tb-dl-item" data-state="${i.state}"><div cla
 const g=dl.groups();
 const html=`<button class="tb-dl-btn" aria-expanded="true" aria-label="Downloads, ${dl.activeCount()} active">${ICON.dl}<span class="tb-dl-badge">${dl.activeCount()}</span></button><div class="tb-dl" role="dialog" aria-label="Downloads"><div class="tb-dl-head"><h2>Downloads</h2><button class="tb-dl-act" aria-label="Close">${ICON.x}</button></div><input class="tb-dl-filter" placeholder="Filter downloads..." aria-label="Filter downloads"><div class="tb-dl-group"><div class="tb-dl-glabel">Ongoing</div>${g.ongoing.map(row).join('')}</div><div class="tb-dl-group"><div class="tb-dl-glabel">Completed <button class="tb-dl-link">Clear all</button></div>${g.completed.map(row).join('')}</div></div>`;
 for(const id of['a1','a2'])document.getElementById(id).innerHTML=html;
+
+import { bindDownloadsButton, flyToDownloads } from '../js/tb-downloads-motion.js';
+const live=document.getElementById('live'); live.innerHTML=ICON.dl;
+const store=createDownloads(); bindDownloadsButton(live,store);
+let n=0;
+function go(btn,sized){const id='demo'+(++n),total=sized?2e9:0;flyToDownloads(btn,live);let done=0;store.update({id,name:'Demo model '+n,total,done,state:'running'});
+ const iv=setInterval(()=>{done+=sized?40e6:30e6;if(sized&&done>=total){clearInterval(iv);store.update({id,done:total,state:'done'})}else if(!sized&&done>600e6){clearInterval(iv);store.update({id,state:'done'})}else store.update({id,done})},200)}
+document.getElementById('start').onclick=e=>go(e.currentTarget,true);
+document.getElementById('start2').onclick=e=>go(e.currentTarget,false);
 </script></body></html>

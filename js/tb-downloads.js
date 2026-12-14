@@ -38,6 +38,19 @@ export function percent(done, total) {
   return total > 0 ? Math.min(100, Math.floor((done / total) * 100)) : 0;
 }
 
+/**
+ * Overall progress of the downloads that are running, for the ring on the toolbar button.
+ * Returns { active, progress, determinate }. `progress` is 0 to 1 over every running item whose
+ * size is known; `determinate` is false when none of them knows its size (the ring then just turns).
+ */
+export function overallProgress(items) {
+  const running = items.filter((i) => i.state === 'running' || i.state === 'queued');
+  const sized = running.filter((i) => i.state === 'running' && i.total > 0);
+  const total = sized.reduce((n, i) => n + i.total, 0);
+  const done = sized.reduce((n, i) => n + Math.min(i.done, i.total), 0);
+  return { active: running.length, progress: total > 0 ? done / total : 0, determinate: total > 0 };
+}
+
 /** The status line under the bar. */
 export function statusLine(item) {
   const sizes = item.total > 0 ? `${formatBytes(item.done)} of ${formatBytes(item.total)}` : formatBytes(item.done);
