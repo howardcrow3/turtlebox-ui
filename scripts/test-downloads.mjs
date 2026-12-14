@@ -41,3 +41,12 @@ dl.update({ id: 'a', state: 'running' });
 assert.equal(dl.get('a').finishedAt, 0);
 assert.ok(seen > 3);
 console.log('tb-downloads: ok');
+
+// Overall progress for the toolbar ring
+import { overallProgress } from '../js/tb-downloads.js';
+assert.deepEqual(overallProgress([]), { active: 0, progress: 0, determinate: false });
+assert.deepEqual(overallProgress([{ state: 'running', total: 100, done: 25 }, { state: 'running', total: 100, done: 75 }, { state: 'done', total: 9, done: 9 }]), { active: 2, progress: 0.5, determinate: true });
+assert.deepEqual(overallProgress([{ state: 'running', total: 0, done: 5 }]), { active: 1, progress: 0, determinate: false });
+assert.equal(overallProgress([{ state: 'queued', total: 100, done: 0 }]).active, 1);
+assert.equal(overallProgress([{ state: 'paused', total: 100, done: 50 }]).active, 0);
+console.log('overall progress ok');

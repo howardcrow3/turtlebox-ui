@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0 (draft)
+- Downloads motion, so a running download is obvious: the toolbar button becomes a glowing pill with a progress ring, bobbing arrow and percentage while anything downloads, and a chip flies from where the user started the download to the button. New `js/tb-downloads-motion.js` (`bindDownloadsButton`, `flyToDownloads`), `overallProgress` in `js/tb-downloads.js`, Motion block in `css/downloads.css`, "Motion" in `docs/DOWNLOADS.md`, live demo in `preview/downloads.html`. Reduced motion respected. Ported from CeeVee.
+
 ## 0.7.0 (draft)
 - Status colors: healthy is green, gold stays for running and activity. New tokens `ok-dot` (bright green for small status dots, #34c759 light, #30d158 dark), `ok-soft` (card wash) and `on-ok` (glyph on an `ok` fill). `.dot.ok` now uses `ok-dot`. Rules, contrast and colour-blind notes in `docs/DESIGN.md`, section Status colors. First used by Backer.
 
