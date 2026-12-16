@@ -1,0 +1,11 @@
+{
+  "name": "turtlebox-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "for t in scripts/test-*.mjs; do node \"$t\" || exit 1; done"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}

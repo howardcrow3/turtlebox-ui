@@ -9,7 +9,8 @@ One list and table control for every Turtlebox app. Use it for anything that sho
 | `js/tb-list.js` (+ `tb-list.d.ts`) | The logic, with no DOM: sort, search, selection, keys, the virtual window, states and wording. Tested by `node scripts/test-list.mjs`. |
 | `css/list.css` | The look. Tokens only, so light and dark both work. Every class starts with `tb-list`. |
 | `svelte/TbList.svelte` | The Svelte 5 component (Golden, CeeVee). |
-| `js/tb-list-dom.js` | The same control for plain-JS apps (Backer). Coming in the next release. |
+| `js/tb-list-dom.js` | The same control for plain-JS apps (Backer), tested by `scripts/test-list-dom.mjs` (needs `npm install` for jsdom). |
+| `preview/list.html` | Live demo in light and dark: 40 rows with selection, editing and the detail panel, 20,000 rows, empty, loading then error. Serve the repo over http (`python3 -m http.server`) and open it. |
 
 To adopt in a Svelte app, copy `svelte/TbList.svelte`, `js/tb-list.js` and `js/tb-list.d.ts` into one folder of the app (Golden: `apps/desktop/src/turtlebox/`) and load `css/list.css` with the other Turtlebox CSS.
 
@@ -103,6 +104,21 @@ To adopt in a Svelte app, copy `svelte/TbList.svelte`, `js/tb-list.js` and `js/t
 | `expanded` | `null` | Bindable key of a row whose `expand` snippet shows under it, full width (for example a split editor). |
 
 Snippets: `tools` (left of search), `bulk(keys, clear)`, `empty`, `detail(row, close)`, `actions(row)`, `expand(row)`.
+
+## Plain JS
+
+```js
+import { mountList } from './tb-list-dom.js';
+const list = mountList(document.getElementById('runs'), {
+  rows: runs, columns, label: 'Backup runs', noun: 'run', sort: { by: 'started', dir: 'desc' },
+  onopen: (run) => showRun(run.id),
+  actions: (td, run) => td.append(iconButton('Delete', () => remove(run.id))),
+  onchange: ({ sort, query, selected, open }) => save({ sort }),
+});
+list.update({ rows: await loadRuns() });
+```
+
+Options are the Svelte props, with functions in place of snippets: `tools(el)`, `bulk(el, keys, clear)`, `empty(el)`, `detail(el, row, close)`, `actions(td, row)`, and `column.render(td, row)` in place of `column.cell`. `onchange` hears sort, query, selection and the open row, since there is no binding. `list.state` reads them back.
 
 ### Columns
 
