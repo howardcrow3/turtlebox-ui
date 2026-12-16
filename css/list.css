@@ -41,6 +41,7 @@
 .tb-list-sort{all:unset;display:inline-flex;align-items:center;gap:4px;cursor:pointer;color:inherit;font:inherit;border-radius:var(--r-sm)}
 .tb-list-r .tb-list-sort{flex-direction:row-reverse}
 .tb-list-sort:hover{color:var(--ink)}
+.tb-list-table .tb-list-sort:hover:not(:disabled){background:transparent}
 .tb-list-sort:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tb-list-sort::after{content:"";width:0;height:0;border:4px solid transparent;border-top-color:currentColor;border-bottom-width:0;opacity:0;transition:transform .12s}
 .tb-list-sort:hover::after{opacity:.4}
