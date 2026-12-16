@@ -12,16 +12,16 @@ export interface EditSpec {
   placeholder?: string;
 }
 
-export interface Column<T = any> {
+export interface Column<T = unknown> {
   id: string;
   label: string;
   /** The raw value, for sort and search. Defaults to row[id]. */
-  value?: (row: T) => unknown;
+  value?(row: T): unknown;
   /** What the cell shows. Defaults to the value as text. */
-  format?: (value: any, row: T) => string;
+  format?(value: never, row: T): string;
   /** Text searched for this column. Defaults to the shown text. */
-  search?: (row: T) => string;
-  compare?: (a: any, b: any) => number;
+  search?(row: T): string;
+  compare?(a: never, b: never): number;
   kind?: 'text' | 'number' | 'date';
   align?: 'left' | 'right' | 'center';
   sortable?: boolean;
@@ -37,7 +37,7 @@ export interface Column<T = any> {
   /** Svelte only: a snippet that draws the cell. */
   cell?: unknown;
   /** Plain DOM only: draws the cell into td. */
-  render?: (td: HTMLTableCellElement, row: T) => void;
+  render?(td: HTMLTableCellElement, row: T): void;
 }
 
 export const VIRTUAL_THRESHOLD: number;

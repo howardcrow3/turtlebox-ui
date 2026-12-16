@@ -152,6 +152,7 @@ export function mountList(root, options) {
       box.checked = st === 'all';
       box.indeterminate = st === 'some';
       box.disabled = keys.length === 0;
+      if (box.disabled) box.title = `No ${many(o.noun)} to select`;
       box.addEventListener('change', () => set({ selected: toggleAll(o.selected, keys, box.checked) }));
       tr.append(h('th', { class: 'tb-list-pick', scope: 'col' }, box));
     }
