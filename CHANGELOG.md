@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 (draft)
+- Simpler account menu (rules v0.9 in `docs/DESIGN.md`): one header row (initial, name, email, status tag, and a Buy button when the trial has 3 days or fewer left or has ended), every settings category in a tighter list, and one bottom row with Send feedback and a three-icon theme switch. The license box, Google block, explanations and sign-out button leave the menu; they live in Settings. New `.pop .head`, `.tag`, `.buy`, `.bottom`, `.fb` and `.seg` rules in `css/components.css` (and `css/shell.css`). Adopted in CeeVee (PR 246).
+- Chat and forms: documented autosave for existing records (no Save button, about 0.8 s, status beside the form) and the one shared chat-beside-form pane, both from CeeVee.
+
 ## 0.8.0 (draft)
 - Downloads motion, so a running download is obvious: the toolbar button becomes a glowing pill with a progress ring, bobbing arrow and percentage while anything downloads, and a chip flies from where the user started the download to the button. New `js/tb-downloads-motion.js` (`bindDownloadsButton`, `flyToDownloads`), `overallProgress` in `js/tb-downloads.js`, Motion block in `css/downloads.css`, "Motion" in `docs/DOWNLOADS.md`, live demo in `preview/downloads.html`. Reduced motion respected. Ported from CeeVee.
 

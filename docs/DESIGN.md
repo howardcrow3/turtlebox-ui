@@ -56,7 +56,9 @@ A job type is a saved search with its own rules: role (titles, level, function, 
 
 ## Chat and forms
 
-- Both edit the same object. Chat changes are shown in the form: changed fields get a gold dot and the old value, the bar shows the count of unsaved changes, and nothing saves until the user accepts.
+- Both edit the same object. Chat changes are shown in the form: changed fields get a gold dot and the old value. In a create flow, the bar shows the count of unsaved changes and nothing saves until the user accepts.
+- **Editing an existing record has no Save button.** It autosaves about 0.8 s after the last change and shows a small status ("Saving…", "Saved", or an error with Retry) beside the form. Leaving the page saves first. Create flows and risky changes still wait for an explicit accept.
+- **One chat beside every form.** Every page with a form uses the same pane: the form on the left, the chat pane (320px, "Ask <app>") on the right, hideable, remembered per viewer, told what record is open. Chat and form stay in sync both ways, so the same fields never get two layouts.
 - Manual edits are visible to chat. The chat pane shows a context chip with what it is looking at.
 - In chat, results are three to five compact rows with "Show all in <list>", which opens the full list with the same filters applied.
 - Approval cards in chat are compact. The same items also collect in Inbox under "Needs you".
@@ -82,16 +84,21 @@ Tokens are in `tokens/tokens.json`. Default follows the system. `data-theme` for
 
 Unsloth Studio (left sidebar with New chat, model picker top-left in chat, stacked form sections with collapsible groups and an action card, full-page progress view with a stop dialog) and the Claude apps (session sidebar with filters and sections, side chat in its own pane, panels beside chat, detail-level toggle, shortcut sheet). Boldin (a competitor to Golden) shows one place for all charts, a Chance of Success headline number, up to 10 saved what-if scenarios compared side by side, and optimistic, average and pessimistic assumption sets. The public docs do not describe spacing, type sizes or where settings live, so those come from the product owner's direction.
 
-## Account pill and menu (rules, v0.5)
+## Account pill and menu (rules, v0.9)
 
-The pill is the one place for who you are, your license and every setting. These rules apply to every Turtlebox app.
+The pill is the one place for who you are, your license and every setting. These rules apply to every Turtlebox app. v0.9 replaces the v0.5 menu, which had grown busy (license box, Google block, explanations and a sign-out button).
 
 1. **Pinned.** The pill is always at the bottom left of the window, at every window size, and never needs scrolling to reach. The shell is exactly the window height (`.tb-shell`, `height:100vh`, `overflow:hidden`). Only the page area (`.tb-main`) and the middle of the sidebar (`.side .scroll`) scroll. The pill lives in `.side .acct-foot`, outside the scrolling part.
 2. **Shows the license.** The pill's second line is the trial or license status: "Trial · 12 days left", "Trial ended · read-only" or "Licensed". There is no trial or license banner at the top of the page.
-3. **One open shows everything.** The menu opens upward from the pill and lists, in order: who is signed in (or a Sign in row), the license block (status, a Buy button during the trial and after it, and "Enter a key"), every settings category as its own row that opens the settings modal on that tab, Send feedback and Help, and the System, Light or Dark control. It caps at the window height minus 80px and scrolls inside itself only on very short windows.
-4. **Per-app categories.** Each app lists its own settings tabs from the same registry that drives its settings modal, so a new tab shows up in the menu without extra work.
+3. **One calm column.** The menu opens upward from the pill, top to bottom:
+   - **Header row** (`.head`): initial, name, email (truncated) and a small status tag (`.tag`, with `.soon` and `.ended`). The tag opens the license details in Settings. When the trial has 3 days or fewer left, or has ended, a compact **Buy** button (`.buy`) sits in the same row, so buying is never more than one click away. Signed out, the header says "Your account" with no email.
+   - **Every settings category** as one row, 26px, opening the settings modal on that tab. The list is not grouped or collapsed.
+   - **Bottom row** (`.bottom`): Send feedback on the left, and on the right a three-icon theme switch (`.seg`: match system, light, dark) with a tooltip and an `aria-label` on each icon.
+4. **Nothing else in the menu.** No license box, no sign-in block, no explanations, no sign-out button. License details, Google sign-in and sign-out, and what each permission is for live in Settings (General and Accounts).
+5. **Closes properly.** Escape and a click outside close it; a click inside, or switching theme, does not. Every row works and has a name. Apps test this with click tests.
+6. **Per-app categories.** Each app lists its own settings tabs from the same registry that drives its settings modal, so a new tab shows up in the menu without extra work.
 
-Classes: `.tb-shell`, `.tb-main`, `.side .scroll`, `.side .acct-foot`, `.acct` (with `.av`, `.n`, `.s`, `.s.soon`, `.s.ended`, `.chev`), `.pop` (with `.who`, `.grp`, `.lic`, `.nav`, `hr`). See `css/components.css`.
+Classes: `.tb-shell`, `.tb-main`, `.side .scroll`, `.side .acct-foot`, `.acct` (with `.av`, `.n`, `.s`, `.s.soon`, `.s.ended`, `.chev`), `.pop` (with `.head`, `.id`, `.nm`, `.em`, `.tag`, `.buy`, `.nav`, `.bottom`, `.fb`, `.seg`, `hr`). See `css/components.css`. The older `.who`, `.grp` and `.lic` rules remain for apps not yet moved.
 
 ## Adoption plan (CeeVee first)
 
