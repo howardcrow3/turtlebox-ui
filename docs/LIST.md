@@ -89,6 +89,7 @@ To adopt in a Svelte app, copy `svelte/TbList.svelte`, `js/tb-list.js` and `js/t
 | `query` | `''` | Bindable search text. |
 | `search` | `true` | `false` hides the box, a string sets its placeholder. |
 | `filter` | none | The app's own filters. Rows it rejects count as hidden, so the count reads "12 of 340" and the Nothing matches state can offer Clear filters. |
+| `match` | none | `(row, query) => boolean`: the app's own search language in place of the built-in one (Golden's Transactions search, shared with saved views and the command palette). |
 | `onclearfilters` | none | Shows Clear filters in the Nothing matches state. |
 | `selectable` | `false` | Checkboxes, the bulk bar and selection keys. |
 | `selected` | empty | Bindable `Set` of keys. |

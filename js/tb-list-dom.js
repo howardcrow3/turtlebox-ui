@@ -11,7 +11,7 @@
 
 import {
   ROW_HEIGHT, VIRTUAL_THRESHOLD, ariaSort, cellText, columnValue, countText, keyAction, listState, moveIndex, nextSort,
-  plural, pruneSelection, scrollToIndex, selectRange, selectedText, selectionState, toggleAll, toggleKey, viewRows, windowRange,
+  plural, pruneSelection, scrollToIndex, selectRange, sortRows, selectedText, selectionState, toggleAll, toggleKey, viewRows, windowRange,
 } from './tb-list.js';
 
 let uid = 0;
@@ -32,7 +32,7 @@ function h(tag, attrs = {}, ...kids) {
 
 const many = (n) => (typeof n === 'string' ? `${n}s` : n.many);
 const DEFAULTS = {
-  rows: [], columns: [], key: (r) => r.id, label: 'List', noun: 'row', sort: null, query: '', search: true, filter: null,
+  rows: [], columns: [], key: (r) => r.id, label: 'List', noun: 'row', sort: null, query: '', search: true, filter: null, match: null,
   selectable: false, selected: new Set(), open: null, onopen: null, onedit: null, onclearfilters: null, onretry: null,
   loading: false, error: '', emptyTitle: null, emptyBody: '', density: 'compact', virtual: 'auto', maxHeight: null,
   rowClass: null, rowLabel: null, detailTitle: null, tools: null, bulk: null, empty: null, detail: null, actions: null,
@@ -91,7 +91,9 @@ export function mountList(root, options) {
 
   function compute() {
     const filtered = o.filter ? o.rows.filter(o.filter) : o.rows;
-    shown = viewRows(filtered, o.columns, { query: o.query, sort: o.sort });
+    shown = o.match && o.query.trim()
+      ? sortRows(filtered.filter((r) => o.match(r, o.query)), o.columns, o.sort)
+      : viewRows(filtered, o.columns, { query: o.match ? '' : o.query, sort: o.sort });
     keys = shown.map(o.key);
     const all = o.rows.map(o.key);
     const kept = pruneSelection(o.selected, all);
