@@ -65,6 +65,8 @@ A job type is a saved search with its own rules: role (titles, level, function, 
 
 ## Lists
 
+Every list uses the shared List control (`docs/LIST.md`). An empty list keeps its header and says why it is empty.
+
 - Dense table, one line per row, rows load as you scroll.
 - Filters are removable chips above the list. Sort and group controls sit on the right.
 - Select with the checkbox, `x`, or shift-click. A bulk bar offers the actions for the selection. Row actions are hover icons only.

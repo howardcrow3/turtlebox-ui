@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turtlebox List</title>
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/extensions.css"><link rel="stylesheet" href="../css/list.css">
+<style>body{margin:0;background:var(--paper);font-family:var(--sans)}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr))}.pane{background:var(--paper);color:var(--body);padding:16px 20px 28px}h1{font-size:15px;margin:0 0 4px;color:var(--ink)}p.n{margin:0 0 12px;color:var(--muted);font-size:12.5px}button{height:26px;padding:0 10px;border:1px solid var(--control);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:500 12.5px var(--sans);cursor:pointer}</style>
+<body>
+<div class="pair">
+<section class="pane"><h1>Light: transactions</h1><p class="n">Click a header to sort. Search with <code>-word</code> or <code>category:gas</code>. Tab into the list, then j/k, x, Shift+arrows, Enter, Escape.</p><div id="l1"></div></section>
+<section class="pane tb-dark" data-theme="dark"><h1>Dark: 20,000 rows</h1><p class="n">Only the rows in view are drawn.</p><div id="l2"></div></section>
+</div>
+<div class="pair">
+<section class="pane"><h1>Empty keeps the header</h1><div id="l3"></div></section>
+<section class="pane"><h1>Loading, then error</h1><div id="l4"></div></section>
+</div>
+<script type="module">
+import { mountList } from '../js/tb-list-dom.js';
+const cats = ['Groceries', 'Gas', 'Dining', 'Salary', 'Utilities'];
+const payees = ['Safeway', 'Shell', 'Payroll', 'PG&E', 'Blue Bottle', 'Trader Joe’s', 'Chevron'];
+const make = (n) => Array.from({ length: n }, (_, i) => ({ id: i + 1, day: new Date(Date.UTC(2026, 11, 15) - i * 36e5 * 7).toISOString().slice(0, 10), payee: payees[i % 7], amount: i % 7 === 2 ? 512000 : -((i * 7919) % 20000 + 199), cat: i % 5 === 3 ? null : cats[i % 5] }));
+const money = (c) => (c < 0 ? '−' : '') + '$' + (Math.abs(c) / 100).toLocaleString('en-US', { minimumFractionDigits: 2 });
+const columns = [
+  { id: 'day', label: 'Date', kind: 'date', width: '96px' },
+  { id: 'payee', label: 'Payee' },
+  { id: 'amount', label: 'Amount', align: 'right', format: money },
+  { id: 'cat', label: 'Category', edit: { kind: 'combo', options: cats, placeholder: 'Choose…' }, search: (r) => r.cat ?? 'needs a category' },
+];
+let rows = make(40);
+const l1 = mountList(document.getElementById('l1'), {
+  rows, columns, label: 'Transactions', noun: 'transaction', selectable: true, sort: { by: 'day', dir: 'desc' }, maxHeight: '420px',
+  onedit: (r, c, v) => { rows = rows.map((x) => (x.id === r.id ? { ...x, cat: v } : x)); l1.update({ rows }); },
+  bulk: (el, keys, clear) => { const b = document.createElement('button'); b.textContent = `File ${keys.length} under Dining`; b.onclick = () => { rows = rows.map((x) => (keys.includes(x.id) ? { ...x, cat: 'Dining' } : x)); l1.update({ rows }); clear(); }; el.append(b); },
+  detail: (el, r) => { el.innerHTML = `<div style="display:grid;gap:6px;font-size:12.5px"><div>${r.day}</div><div style="font-size:20px;color:var(--ink)">${money(r.amount)}</div><div>${r.cat ?? 'Needs a category'}</div></div>`; },
+  detailTitle: (r) => r.payee,
+});
+mountList(document.getElementById('l2'), { rows: make(20000), columns: columns.map((c) => ({ ...c, edit: undefined })), label: 'Big list', noun: 'transaction', maxHeight: '420px', density: 'comfortable' });
+mountList(document.getElementById('l3'), { rows: [], columns, label: 'Transactions', noun: 'transaction', selectable: true, emptyTitle: 'No transactions yet', emptyBody: 'Import a statement or add one by hand.' });
+const l4 = mountList(document.getElementById('l4'), { rows: [], columns, label: 'Transactions', noun: 'transaction', loading: true });
+setTimeout(() => l4.update({ loading: false, error: 'The database is locked by another copy of the app.', onretry: () => l4.update({ error: '', rows: make(5) }) }), 2500);
+</script>

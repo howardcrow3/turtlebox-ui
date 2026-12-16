@@ -17,6 +17,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `css/charts.css` | Chart chrome, tooltip, tables, stat tiles, time bar and dashboard cards |
 | `js/tb-charts.js` | Dependency-free chart kit: columns, lines, bands, bars, sparklines, time window overview, table view |
 | `css/downloads.css`, `js/tb-downloads.js` | Downloads panel: toolbar button with count badge, popover with filter, Ongoing and Completed, progress rows (see `docs/DOWNLOADS.md`) |
+| `css/list.css`, `js/tb-list.js`, `svelte/TbList.svelte`, `js/tb-list-dom.js` | One list and table control for every app: columns, sort, search, selection and bulk bar, keys, inline edit, detail panel, sticky header, virtual scrolling, loading, empty, no-match and error states (see `docs/LIST.md`) |
 | `css/shell.css` | Generated: app shell only, for apps whose screens already use short class names |
 | `css/extensions.css` | Segmented control, field, notice, badge, empty state, progress, data table, section (see `docs/EXTENSIONS.md`) |
 | `css/components.css` | Framework-neutral styles for buttons, toggle, select, input, chip, nav, rows, modal, chat composer, result list, approval card, data table, board and chat dock |
@@ -51,7 +52,7 @@ python3 scripts/build-tokens.py
 
 ## Not here yet
 
-- Svelte components. CeeVee's UI is SvelteKit, so these come first, built on this CSS.
+- More Svelte components. The first is `svelte/TbList.svelte` (v0.10).
 - Class name prefixes. The names in `components.css` are provisional.
 - A license. Add one before other people use this.
 - Icon set. The preview uses a small hand-drawn stroke set that still needs to be replaced with a licensed one.
