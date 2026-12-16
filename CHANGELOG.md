@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.9.0 (draft)
-- Simpler account menu (rules v0.9 in `docs/DESIGN.md`): one header row (initial, name, email, status tag, and a Buy button when the trial has 3 days or fewer left or has ended), every settings category in a tighter list, and one bottom row with Send feedback and a three-icon theme switch. The license box, Google block, explanations and sign-out button leave the menu; they live in Settings. New `.pop .head`, `.tag`, `.buy`, `.bottom`, `.fb` and `.seg` rules in `css/components.css` (and `css/shell.css`). Adopted in CeeVee (PR 246).
+- Account menu, one calm column (first in CeeVee on 2026-12-15, now in Golden and Backer too): a header row with a license tag and Buy only when it matters, the settings rows, and a bottom row with Send feedback and three icon buttons for System, Light and Dark. The license block and the wide theme bar are gone from the menu. New `.pop .mhead`, `.tag`, `.buy`, `.mfoot` and `.themes` in `css/components.css` and `css/shell.css`; rule 3 of "Account pill and menu" in `docs/DESIGN.md` rewritten.
 - Chat and forms: documented autosave for existing records (no Save button, about 0.8 s, status beside the form) and the one shared chat-beside-form pane, both from CeeVee.
 
 ## 0.8.0 (draft)
