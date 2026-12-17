@@ -12,6 +12,8 @@ It builds on Design 1 (`DESIGN.md`): same Inter type, warm paper and gold accent
 Import `css/design2.css` last (after tokens, base, shell, extensions and any app-wide element styles). It restyles the shared building blocks so a whole app moves to Design 2.0 in one step:
 
 - `.tb-section`, `.card` and `.tb-panel` inside `main` become raised panels (one level only: a panel inside a panel stays flat).
+- Stacked blocks never touch: top-level panels, empty states, notices and tables in `main` (directly or inside one wrapper div) keep an 18px gap.
+- Empty states are sunken wells with no outline, dashed or solid.
 - Buttons are raised; `button.primary` is the accent gradient; `aria-pressed` buttons sit in a well; `button.link` and `button.ghost` stay flat.
 - Text inputs, selects and textareas are sunken wells with an accent focus ring.
 - `.tb-seg` is a sunken track with a raised pill for the choice.
