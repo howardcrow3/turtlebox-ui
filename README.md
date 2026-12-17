@@ -23,6 +23,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `css/components.css` | Framework-neutral styles for buttons, toggle, select, input, chip, nav, rows, modal, chat composer, result list, approval card, data table, board and chat dock |
 | `docs/CHARTS.md` | Chart types, the time model and the chart rules |
 | `docs/GOLDEN.md` | How Golden consumes the framework, what it adopted and what is left |
+| `docs/DESIGN-2.md` | **Design 2.0**: depth without outlines, card lists, icons, components, rollout (wins over DESIGN.md for moved screens) |
 | `docs/DESIGN.md` | Principles, layout patterns, density, lists, chat and forms, themes, references, adoption plan |
 | `preview/ux-plan-v0.2.html` | The live review page with all mockups. Open it in a browser |
 | `scripts/build-tokens.py` | Regenerates `css/tokens.css` |
