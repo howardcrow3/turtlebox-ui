@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 (draft)
+- Depth tokens (tokens.json 0.3): `canvas`, `raised`, `raised-2`, `sunken`, `inverse`/`on-inverse`, `sheen`, `well`, `elev-1..3`, `warn`, light and dark. Depth from layered shades and soft shadows, no hard outlines.
+- Card list (`docs/CARDS.md`): grouped, raised cards for accounts, loans, goals and banks, with medallions, status chips, glossy progress bars (overshoot segment), in-place detail, reorderable remembered groups, loading and empty states. `js/tb-cards.js` (tested by `scripts/test-cards.mjs`), `css/cards.css`, `svelte/TbCardList.svelte`. First used by Golden's Loans, Net worth, Investments, Banks and Goals.
+
 ## 0.10.0 (draft)
 - List: one list and table control for every app (`docs/LIST.md`). DOM-free logic in `js/tb-list.js` (sort with blanks last and natural text order, search with `-word`, quotes and `column:word`, selection with ranges, keys, virtual window, states and wording) tested by `scripts/test-list.mjs`; look in `css/list.css` (sticky header, sort arrows, selected and open rows, quiet inline editors, bulk bar, detail panel, skeleton, empty, no-match and error rows, compact and comfortable density, light and dark); Svelte 5 component `svelte/TbList.svelte`; plain-JS view `js/tb-list-dom.js` (`mountList`) for Backer with jsdom tests; live demo `preview/list.html`. An empty list keeps its header and explains itself. First used by Golden's Transactions.
 
