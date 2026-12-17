@@ -106,6 +106,25 @@ To adopt in a Svelte app, copy `svelte/TbList.svelte`, `js/tb-list.js` and `js/t
 
 Snippets: `tools` (left of search), `bulk(keys, clear)`, `empty`, `detail(row, close)`, `actions(row)`, `expand(row)`.
 
+### Groups
+
+Pass `group` to show rows under headers, such as one per day with the day's total:
+
+```svelte
+<TbList rows={txns} {columns} group={{
+  by: (t) => t.day,
+  label: (day) => formatDay(day),
+  total: (day, rows) => money(sum(rows.map((r) => r.amount))),
+  totalColumn: 'amount',
+  sortBy: 'day',
+}} />
+```
+
+- Rows in a run with the same `by` key share one header (`groupRuns` in `js/tb-list.js`); the list's own order decides the runs.
+- Groups show with no sort or a sort on a `sortBy` column (`groupActive`). Sorting by any other column shows a flat list, so a group never breaks into scattered pieces.
+- `totalColumn` lines the total up under that column; without it the total sits at the right edge.
+- Grouping turns off the virtual window. The plain-JS view (`mountList`) does not group yet.
+
 ## Plain JS
 
 ```js

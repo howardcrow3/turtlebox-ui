@@ -4,6 +4,7 @@ import {
   columnValue, cellText, compareValues, sortRows, nextSort, ariaSort, parseQuery, matchRow, filterRows, viewRows,
   toggleKey, selectRange, toggleAll, selectionState, pruneSelection, isEditable, keyAction, moveIndex,
   windowRange, scrollToIndex, listState, plural, countText, selectedText, VIRTUAL_THRESHOLD, ROW_HEIGHT,
+  groupActive, groupRuns,
 } from '../js/tb-list.js';
 
 const cols = [
@@ -170,5 +171,19 @@ const t0 = performance.now();
 const out = viewRows(big, [{ id: 'payee' }, { id: 'amount', align: 'right' }], { query: 'shop 9', sort: { by: 'amount', dir: 'desc' } });
 const ms = performance.now() - t0;
 assert.ok(out.length > 0 && ms < 1000, `50k rows took ${ms.toFixed(0)} ms`);
+
+// Grouping: on with no sort or a sort the groups follow, off (flat) for any other sort.
+const g = { by: (r) => r.day, sortBy: 'day' };
+assert.equal(groupActive(null, null), false);
+assert.equal(groupActive(g, null), true);
+assert.equal(groupActive(g, { by: 'day', dir: 'desc' }), true);
+assert.equal(groupActive(g, { by: 'amount', dir: 'asc' }), false);
+assert.equal(groupActive({ by: g.by, sortBy: ['day', 'payee'] }, { by: 'payee', dir: 'asc' }), true);
+assert.equal(groupActive({ by: g.by }, { by: 'day', dir: 'asc' }), false);
+// Runs are consecutive: a key that comes back later starts a new run.
+const runs = groupRuns([{ day: 'a' }, { day: 'a' }, { day: 'b' }, { day: 'a' }], (r) => r.day);
+assert.deepEqual(runs.map((r) => [r.key, r.start, r.rows.length]), [['a', 0, 2], ['b', 2, 1], ['a', 3, 1]]);
+assert.deepEqual(groupRuns([], (r) => r), []);
+assert.equal(groupRuns([{ n: 1 }], (r) => r.n)[0].key, '1');
 
 console.log('tb-list: all tests passed');
