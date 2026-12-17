@@ -6,6 +6,7 @@
     "test": "for t in scripts/test-*.mjs; do node \"$t\" || exit 1; done"
   },
   "devDependencies": {
-    "jsdom": "^26.0.0"
+    "@phosphor-icons/core": "^2.1.1",
+    "jsdom": "^26.1.0"
   }
 }
