@@ -1,0 +1,46 @@
+# Card list and depth (v0.11)
+
+One pattern for every list of typed things a person owns or owes: accounts (Net worth, Investments, Banks), loans, goals. A plain table is for many rows of the same shape (transactions, jobs, files: use the List, `docs/LIST.md`). A card list is for a few dozen things that each deserve a picture, a status and a bar.
+
+## Depth tokens (tokens.json 0.3)
+
+Depth comes from layered shades and very soft shadows, never hard outlines (Howard's reference, 2026-12-17). Use these on any screen, not just card lists.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--canvas` | #f1ede4 | #1a1917 | The page behind raised things |
+| `--raised` | #fffdf9 | #262421 | A card or panel |
+| `--raised-2` | #ffffff | #2f2d29 | A card on a card, a hovered or opened row |
+| `--sunken` | #e9e3d6 | #1d1c1a | Wells: bar tracks, opened-row detail, empty states |
+| `--inverse`, `--on-inverse` | dark tile | light tile | The one emphasis tile on a screen |
+| `--sheen` | top highlight | faint | Put first in any raised `box-shadow` |
+| `--well` | inset | inset | The shadow of a sunken well |
+| `--elev-1` / `-2` / `-3` | soft | deeper | Resting card / hover and open / dragged or popover |
+| `--warn` | #9a5a12 | #e2a15b | Behind, at risk |
+
+Rules: a raised thing is `background: var(--raised); box-shadow: var(--sheen), var(--elev-1); border-radius: 16px` and has no border. Lift on hover with `--elev-2` and at most 1px of `translateY`. Never stack more than two raised levels. Use `--inverse` at most once per screen.
+
+## Files
+
+| File | What |
+| --- | --- |
+| `js/tb-cards.js` (+ `.d.ts`) | Logic with no DOM: tones, progress segments, initials and steady hues, grouping, reorder, remembered state, labels, spark paths. Tested by `node scripts/test-cards.mjs`. |
+| `css/cards.css` | The look. Tokens only. Classes start with `tb-cards` or `tb-card`; `tb-chip` is the status chip. |
+| `svelte/TbCardList.svelte` | Svelte 5 component (Golden). Copy it with `tb-cards.js` and `tb-cards.d.ts` into one folder. |
+
+## Anatomy
+
+- **Group**: raised panel. Header: chevron (collapsible), colour dot, title, count ("3 accounts"), optional note with a tone ("↑ $2,140 (4.6%)"), header tools snippet, total on the right. Optional header bar (`group.progress`). `group.inverse` makes it the dark emphasis tile.
+- **Card** (one row): medallion (logo `image`, `lead` snippet for an illustration, or initials on a steady colour), title with optional `badge`, a details line that starts with the status `chip` then dot-separated facts, optional `spark`, amount with a note under it, actions (22-26px icon buttons, `tb-hover` hides them until hover or focus), then an optional full-width progress bar with a label.
+- **Open**: with a `detail` snippet, clicking a card or pressing Enter opens its detail in place, in a sunken well. Without one, `onopen(item)` gets the item. One stretched button covers the card, so the whole card is a target and actions stay separate buttons.
+- **Sizes**: `size="large"` makes the medallion 56px for illustrated goals.
+- **Reorder**: `reorder` shows a grip on group hover; drag, or arrow keys on the grip. `storageKey` remembers order and closed groups.
+- **States**: `loading` shows three skeleton cards. No groups shows a sunken empty panel with `emptyTitle`, `emptyBody` and the `empty` snippet (a button). An empty group keeps its header and shows `emptyText`.
+
+## Tones
+
+`neutral`, `accent` (gold), `ok`, `warn`, `danger`, `info`. Progress defaults to accent, and ok once it reaches 1. Values above 1 draw the part past the target as a striped ok segment.
+
+## Accessibility
+
+Region labelled by `label`; each group is a labelled section with a list. The card button's name reads the whole row ("Visa, 22.99% APR, $1,200.00 owed, Pay first"). Bars are `role="progressbar"` with `aria-valuetext`. Group toggles have `aria-expanded`. Motion is dropped under `prefers-reduced-motion`.
