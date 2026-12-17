@@ -7,6 +7,19 @@ It builds on Design 1 (`DESIGN.md`): same Inter type, warm paper and gold accent
 ![Overview, light](design-2/overview-light.webp)
 ![Overview, dark](design-2/overview-dark.webp)
 
+## The skin: css/design2.css
+
+Import `css/design2.css` last (after tokens, base, shell, extensions and any app-wide element styles). It restyles the shared building blocks so a whole app moves to Design 2.0 in one step:
+
+- `.tb-section`, `.card` and `.tb-panel` inside `main` become raised panels (one level only: a panel inside a panel stays flat).
+- Buttons are raised; `button.primary` is the accent gradient; `aria-pressed` buttons sit in a well; `button.link` and `button.ghost` stay flat.
+- Text inputs, selects and textareas are sunken wells with an accent focus ring.
+- `.tb-seg` is a sunken track with a raised pill for the choice.
+- Tables lose hard rules; notices, badges, empty states and progress bars use wells and soft tones.
+- `.tb-modal`, `.pop`, `.tb-scrim`, the chat composer and suggestion chips get raised surfaces and soft shadows.
+
+Screens then only need local polish (stat tiles, card lists, charts) on top.
+
 ## 1. Principles
 
 1. **Shade, don't outline.** Separate things by surface level and shadow, never with a 1px border. Hairlines are allowed only inside a panel, faded at the ends, between rows.
