@@ -12,13 +12,14 @@
   font-family: var(--sans);
 }
 
-/* Tones, used by chips, amounts, notes and bars. */
-.tb-cards [data-tone] { --tone: var(--muted); }
-.tb-cards [data-tone="accent"] { --tone: var(--accent); }
-.tb-cards [data-tone="ok"] { --tone: var(--ok); }
-.tb-cards [data-tone="warn"] { --tone: var(--warn); }
-.tb-cards [data-tone="danger"] { --tone: var(--danger); }
-.tb-cards [data-tone="info"] { --tone: var(--tb-info); }
+/* Tones, used by chips, amounts, notes, bars and icon tiles (inside a card list or on their own). */
+.tb-cards [data-tone], .tb-chip, .tb-cards-bar, .tb-icon-tile { --tone: var(--muted); }
+.tb-cards-bar, .tb-icon-tile { --tone: var(--accent); }
+:is(.tb-cards, .tb-tones) [data-tone="accent"], [data-tone="accent"]:is(.tb-chip, .tb-cards-bar, .tb-icon-tile) { --tone: var(--accent); }
+:is(.tb-cards, .tb-tones) [data-tone="ok"], [data-tone="ok"]:is(.tb-chip, .tb-cards-bar, .tb-icon-tile) { --tone: var(--ok); }
+:is(.tb-cards, .tb-tones) [data-tone="warn"], [data-tone="warn"]:is(.tb-chip, .tb-cards-bar, .tb-icon-tile) { --tone: var(--warn); }
+:is(.tb-cards, .tb-tones) [data-tone="danger"], [data-tone="danger"]:is(.tb-chip, .tb-cards-bar, .tb-icon-tile) { --tone: var(--danger); }
+:is(.tb-cards, .tb-tones) [data-tone="info"], [data-tone="info"]:is(.tb-chip, .tb-cards-bar, .tb-icon-tile) { --tone: var(--s1); }
 
 /* A group: one raised panel with its header and its cards. */
 .tb-cards-group {
@@ -107,12 +108,12 @@
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .12), 0 3px 8px -4px rgba(0, 0, 0, .25);
 }
 .tb-card-lead img { width: 26px; height: 26px; object-fit: contain; border-radius: 4px; }
-.tb-card-lead svg { width: 24px; height: 24px; }
+.tb-card-lead > svg:not(.tb-icon) { width: 24px; height: 24px; }
 
 .tb-cards.tb-large { --tb-lead: 56px; }
 .tb-cards.tb-large .tb-card-lead { border-radius: 14px; font-size: 16px; }
 .tb-cards.tb-large .tb-card-lead img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-.tb-cards.tb-large .tb-card-lead svg { width: 100%; height: 100%; }
+.tb-cards.tb-large .tb-card-lead > svg:not(.tb-icon) { width: 100%; height: 100%; }
 .tb-card-main { grid-area: main; display: grid; gap: 3px; min-width: 0; }
 .tb-card-title { color: var(--ink); font-weight: 550; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb-card-details { display: flex; align-items: center; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
