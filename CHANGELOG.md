@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0 (draft)
+- List groups (`docs/LIST.md`, "Groups"): `group` on `TbList` shows rows under headers (such as days) with an optional total lined up under a column; flat when sorted by a column the groups don't follow. `groupActive` and `groupRuns` in `js/tb-list.js`, tested by `scripts/test-list.mjs`; `.tb-list-group` styles in `css/list.css`. First used by Golden's Transactions (by day).
+- Design 2.0 skin `css/design2.css` (see `docs/DESIGN-2.md`).
+
 ## 2.0.0 (draft) - Design 2.0
 - `docs/DESIGN-2.md`: the Design 2.0 guide (principles, depth tokens and recipes, shapes and type, components, icons, how to move a screen, rollout), with mockups in `docs/design-2/`. Builds on 0.11 (depth tokens, card list) and 0.12 (icons).
 
