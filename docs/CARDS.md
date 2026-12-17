@@ -39,7 +39,7 @@ Rules: a raised thing is `background: var(--raised); box-shadow: var(--sheen), v
 
 ## Tones
 
-`neutral`, `accent` (gold), `ok`, `warn`, `danger`, `info`. Progress defaults to accent, and ok once it reaches 1. Values above 1 draw the part past the target as a striped ok segment.
+`neutral`, `accent` (gold), `ok`, `warn`, `danger`, `info`. Progress defaults to accent, and ok once it reaches 1. Values above 1 draw the part past the target as a striped segment: ok (green) by default, or the bar's own tone when it is warn or danger (a budget that went over).
 
 ## Accessibility
 
