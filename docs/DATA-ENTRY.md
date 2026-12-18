@@ -23,7 +23,8 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 - Click it or press `N`, then type. The first field autocompletes from past entries and shows what it will fill in ("Groceries · usually $38").
 - Everything else gets a sensible default: today, the account used last, the usual category. `Tab` moves between cells.
 - `Enter` adds the row (this is the explicit accept for a new item), flashes it green with Undo for a moment, and leaves a fresh blank row focused. `Esc` clears it.
-- `⌘ Enter` / `Ctrl Enter`, or the row's ↗, opens the same item in the side sheet for the rest (split, receipt, tags).
+- Its cells line up exactly with the columns below: same widths, the date and amount text in the same place as the rows' text, the payee after an empty logo slot. Cells are plain text on a thin accent underline (thicker on the focused cell), not wells.
+- No extra buttons on the blank row. Details come after entry: click the added row (any row) to open its side sheet for split, receipt and tags.
 - Use it for 2 to 4 fields with good defaults. Anything longer uses the sheet.
 
 ## Side sheet
@@ -32,9 +33,13 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 
 - Slides in from the right, about 420px wide, 12px from the window edges, `--canvas` background, `--sheen, --elev-3`, 20px radius. The screen beside it stays visible and usable, and updates live.
 - Header: icon tile, the thing's name as the title (a "New mortgage" placeholder until it has one), a one-line subtitle, the save status tag, and ✕. `Esc` closes.
-- A new item's sheet starts with **Fill this in for me**: Import a statement, Scan, Connect a bank. Every one of these leads somewhere real.
 - Common fields first, Advanced folded at the bottom, Delete in the footer.
-- Clicking a row in a list opens the same sheet that Add opens. One form per kind of thing, wherever it is opened from.
+- It opens from the screen's **+ Add** button (a new item) and from clicking any row (that item). One form per kind of thing, wherever it is opened from.
+- A sheet may offer a document for that one item (Upload mortgage statement). Bulk import never lives in a sheet.
+
+## Import
+
+Import a statement, Scan and Connect a bank sit in one **Import ▾** button at the top of each list screen, beside + Add. Imports bring in many lines at once, so they belong to the screen, not to a row or a sheet. Empty states link to the same button.
 
 ## Picker dialog
 

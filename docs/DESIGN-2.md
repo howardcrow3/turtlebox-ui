@@ -100,10 +100,11 @@ Phosphor, bundled offline (`docs/ICONS.md`). Regular weight for controls, duoton
 
 One way to add and edit things, approved 2026-12-17; full rules in `docs/DATA-ENTRY.md`.
 
-- **Blank row** at the top of a list for simple items: type, `Tab`, `Enter` adds it and opens a fresh blank row.
-- **Side sheet** from the right for anything with many fields, and for opening one thing in full. New items start with Import, Scan and Connect.
+- **Blank row** at the top of a list for simple items: type, `Tab`, `Enter` adds it and opens a fresh blank row. Its cells line up with the list's columns; click a row after adding it for details.
+- **Side sheet** from the right for anything with many fields, and for opening one thing in full.
 - **Picker dialog** only to choose what kind of thing to add; it hands off to the sheet.
 - **In place** for single fields and for screens that are forms.
+- **Import ▾** (statement, scan, bank) at the top of each list screen, never inside a sheet.
 - Everything autosaves (about 0.6 s). "Save" only appears on Export buttons.
 
 ![Blank row](design-2/data-entry-blank-row-light.webp)
