@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.13.0 (draft)
+- Data entry pattern (`docs/DATA-ENTRY.md`, `docs/DESIGN-2.md` section 6): blank row for quick adds, side sheet for detailed items, picker dialog only for choosing a kind, in-place edits, one set of autosave rules, no Save buttons except Export. Mockups in `docs/design-2/data-entry-*.webp`.
 - List groups (`docs/LIST.md`, "Groups"): `group` on `TbList` shows rows under headers (such as days) with an optional total lined up under a column; flat when sorted by a column the groups don't follow. `groupActive` and `groupRuns` in `js/tb-list.js`, tested by `scripts/test-list.mjs`; `.tb-list-group` styles in `css/list.css`. First used by Golden's Transactions (by day).
 - Design 2.0 skin `css/design2.css` (see `docs/DESIGN-2.md`).
 

@@ -1,0 +1,69 @@
+# Data entry (Design 2.0)
+
+One way to add and edit things in every Turtlebox app. Howard approved it on 2026-12-17 for Golden, then CeeVee and Backer. It replaces the mix of centred form dialogs, inline panels above lists, cards that expand with a Save button and page forms with "Save and run" buttons.
+
+Proposal with mockups: https://claude.ai/artifact/27ox6X9fooo4CJa2o6Rwhu
+
+## The rule
+
+Ask what the person is doing. The answer picks the surface, and nothing else gets its own style.
+
+| The person is... | Surface |
+| --- | --- |
+| Adding a simple item to a list (a cash purchase, a holding, a planned event, a check-in, a budget line) | **Blank row** at the top of the list |
+| Adding a thing with many fields or math, or opening one thing to see and change all of it (account, debt, mortgage, goal, rule, category, transaction details) | **Side sheet** |
+| Choosing what kind of thing to add, or agreeing to something before going on | **Picker dialog** |
+| Changing one field in a list, or filling a screen that is itself a form (Family, Retirement assumptions) | **In place** |
+
+## Blank row
+
+![Blank row](design-2/data-entry-blank-row-light.webp)
+
+- The first row of the list is always an empty row. Idle, it is quiet: "+ New transaction: type a payee" with an `N` key hint. In an empty list it is the first thing shown, beside Import and Connect.
+- Click it or press `N`, then type. The first field autocompletes from past entries and shows what it will fill in ("Groceries · usually $38").
+- Everything else gets a sensible default: today, the account used last, the usual category. `Tab` moves between cells.
+- `Enter` adds the row (this is the explicit accept for a new item), flashes it green with Undo for a moment, and leaves a fresh blank row focused. `Esc` clears it.
+- `⌘ Enter` / `Ctrl Enter`, or the row's ↗, opens the same item in the side sheet for the rest (split, receipt, tags).
+- Use it for 2 to 4 fields with good defaults. Anything longer uses the sheet.
+
+## Side sheet
+
+![Side sheet](design-2/data-entry-sheet-light.webp)
+
+- Slides in from the right, about 420px wide, 12px from the window edges, `--canvas` background, `--sheen, --elev-3`, 20px radius. The screen beside it stays visible and usable, and updates live.
+- Header: icon tile, the thing's name as the title (a "New mortgage" placeholder until it has one), a one-line subtitle, the save status tag, and ✕. `Esc` closes.
+- A new item's sheet starts with **Fill this in for me**: Import a statement, Scan, Connect a bank. Every one of these leads somewhere real.
+- Common fields first, Advanced folded at the bottom, Delete in the footer.
+- Clicking a row in a list opens the same sheet that Add opens. One form per kind of thing, wherever it is opened from.
+
+## Picker dialog
+
+![Picker](design-2/data-entry-picker-light.webp)
+
+- Centred `.tb-modal`, small, holds tiles or a yes/no. Never a long form.
+- Picking a tile closes it and opens that kind's side sheet.
+- The only other modals: terms, cloud consent, camera scan and the command palette.
+
+## In place
+
+- The field itself becomes the editor: a list cell, a name, a row of a page form.
+- "+ Add …" adds a row right where it will live. `Enter` or leaving the field keeps it; `Esc` puts it back.
+- Screens that recalculate (a retirement plan, a survivor plan) rerun on their own a moment after the last change and show what moved. There is no "Save and run" button.
+
+## Autosave
+
+| State | What happens |
+| --- | --- |
+| Draft | A new item in a sheet exists only in the sheet until its required fields are valid (a transaction needs an amount, a payee and an account). Then it is created and the tag turns to Saved. |
+| Saved | Every change saves itself: typing about 0.6 s after the last key, switches, pickers and dates at once. Closing the sheet or leaving the screen saves anything still waiting. Status tag: "Saving…", "✓ Saved", or the error with Retry. |
+| Problem | A field that doesn't make sense gets a short note under it and is not saved. Every other field still saves. |
+| Undo | Delete and closing an unfinished draft act at once, with an Undo toast for 8 seconds. Deleted items also go to Recently deleted. No "Are you sure?". |
+| Export | "Save" appears only on buttons that write a file, and those are called Export (Export PDF, Export plan file). No other button says Save. |
+
+Risky changes that can't be undone (erasing all data, sending something outside the app) still ask first.
+
+## Checking an app
+
+- No `<button>Save</button>` outside Export buttons.
+- No hand-made `role="dialog"` outside the side sheet, the picker and the listed modals.
+- Golden adds a test that fails on either.
