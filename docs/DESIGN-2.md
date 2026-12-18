@@ -96,16 +96,30 @@ Type: screen title 22px/600, -0.02em. Panel title 15px/600, sentence case (never
 
 Phosphor, bundled offline (`docs/ICONS.md`). Regular weight for controls, duotone for things. `iconFor(kind)` gives the same picture for the same meaning across apps.
 
-## 6. Moving a screen to 2.0
+## 6. Data entry
+
+One way to add and edit things, approved 2026-12-17; full rules in `docs/DATA-ENTRY.md`.
+
+- **Blank row** at the top of a list for simple items: type, `Tab`, `Enter` adds it and opens a fresh blank row.
+- **Side sheet** from the right for anything with many fields, and for opening one thing in full. New items start with Import, Scan and Connect.
+- **Picker dialog** only to choose what kind of thing to add; it hands off to the sheet.
+- **In place** for single fields and for screens that are forms.
+- Everything autosaves (about 0.6 s). "Save" only appears on Export buttons.
+
+![Blank row](design-2/data-entry-blank-row-light.webp)
+![Side sheet, dark](design-2/data-entry-sheet-dark.webp)
+
+## 7. Moving a screen to 2.0
 
 1. Put the screen on `--canvas`.
 2. Replace bordered `--surface` boxes with panels (`--raised`, `--sheen`, `--elev-1`, 18px), and remove the borders.
 3. Lists of typed things become `TbCardList`. Tables of many same-shape rows stay `TbList`, inside a panel.
 4. Swap hand-drawn icons for `TbIcon`.
 5. Add stat tiles for the screen's headline numbers, with at most one inverse tile.
-6. Check light and dark, and reduced motion.
+6. Move its data entry to the blank row, side sheet, picker or in place (section 6), and remove Save buttons.
+7. Check light and dark, and reduced motion.
 
-## 7. Rollout
+## 8. Rollout
 
 | App | Status |
 | --- | --- |

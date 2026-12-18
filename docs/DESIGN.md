@@ -57,7 +57,7 @@ A job type is a saved search with its own rules: role (titles, level, function, 
 ## Chat and forms
 
 - Both edit the same object. Chat changes are shown in the form: changed fields get a gold dot and the old value. In a create flow, the bar shows the count of unsaved changes and nothing saves until the user accepts.
-- **Editing an existing record has no Save button.** It autosaves about 0.8 s after the last change and shows a small status ("Saving…", "Saved", or an error with Retry) beside the form. Leaving the page saves first. Create flows and risky changes still wait for an explicit accept.
+- **Editing an existing record has no Save button.** It autosaves about 0.6 s after the last change and shows a small status ("Saving…", "Saved", or an error with Retry) beside the form. Leaving the page saves first. Create flows and risky changes still wait for an explicit accept. In Design 2.0 apps, see `docs/DATA-ENTRY.md` for the blank row, side sheet and picker.
 - **One chat beside every form.** Every page with a form uses the same pane: the form on the left, the chat pane (320px, "Ask <app>") on the right, hideable, remembered per viewer, told which record is open. Chat and form stay in sync both ways, so the same fields never get two layouts.
 - Manual edits are visible to chat. The chat pane shows a context chip with what it is looking at.
 - In chat, results are three to five compact rows with "Show all in <list>", which opens the full list with the same filters applied.
