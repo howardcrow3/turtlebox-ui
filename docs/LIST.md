@@ -166,3 +166,8 @@ Options are the Svelte props, with functions in place of snippets: `tools(el)`, 
 4. Write the empty state for a first-time user ("Import a statement or add one by hand"), and the Nothing matches state for someone who filtered too hard.
 5. Amounts align right; dates are `YYYY-MM-DD` or the app's short date, never both in one list.
 6. Bulk actions act on every selected row, including ones hidden by the search, and say so in the bar.
+
+
+## Blank row (new items)
+
+`newRow` is a snippet `(ids: string[])` rendered as the first row of the body whenever the list isn't loading, empty lists included. Render one `<td>` per column id, in order, so the blank row lines up with the columns below; give inputs the class `tb-list-new-in` (plain text on a thin accent underline). Enter adds, Esc clears, and details come after: clicking the added row opens it. See `docs/DATA-ENTRY.md`. Add `tb-list-just` to a row's class for a moment after it's added to flash it. First used by Golden's Transactions.
