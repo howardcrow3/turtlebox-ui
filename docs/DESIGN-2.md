@@ -100,7 +100,7 @@ Phosphor, bundled offline (`docs/ICONS.md`). Regular weight for controls, duoton
 
 One way to add and edit things, approved 2026-12-17; full rules in `docs/DATA-ENTRY.md`.
 
-- **Blank row** at the top of a list for simple items: type, `Tab`, `Enter` adds it and opens a fresh blank row.
+- **Blank row** at the top of a list for simple items: type, `Tab`, `Enter` adds it and opens a fresh blank row. A separate Details › button beside it opens the side sheet.
 - **Side sheet** from the right for anything with many fields, and for opening one thing in full. New items start with Import, Scan and Connect.
 - **Picker dialog** only to choose what kind of thing to add; it hands off to the sheet.
 - **In place** for single fields and for screens that are forms.

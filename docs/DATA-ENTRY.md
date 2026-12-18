@@ -23,7 +23,8 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 - Click it or press `N`, then type. The first field autocompletes from past entries and shows what it will fill in ("Groceries · usually $38").
 - Everything else gets a sensible default: today, the account used last, the usual category. `Tab` moves between cells.
 - `Enter` adds the row (this is the explicit accept for a new item), flashes it green with Undo for a moment, and leaves a fresh blank row focused. `Esc` clears it.
-- `⌘ Enter` / `Ctrl Enter`, or the row's ↗, opens the same item in the side sheet for the rest (split, receipt, tags).
+- A separate **Details ›** button sits beside the row, outside every cell so it never reads as part of a field. It, or `⌘ Enter` / `Ctrl Enter`, opens the same item in the side sheet for the rest (split, receipt, tags), carrying over what was typed.
+- The last line of the row's suggestions is "Import a statement · Scan a receipt" (`⌘ I`), so importing is one step away while typing.
 - Use it for 2 to 4 fields with good defaults. Anything longer uses the sheet.
 
 ## Side sheet
@@ -34,7 +35,8 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 - Header: icon tile, the thing's name as the title (a "New mortgage" placeholder until it has one), a one-line subtitle, the save status tag, and ✕. `Esc` closes.
 - A new item's sheet starts with **Fill this in for me**: Import a statement, Scan, Connect a bank. Every one of these leads somewhere real.
 - Common fields first, Advanced folded at the bottom, Delete in the footer.
-- Clicking a row in a list opens the same sheet that Add opens. One form per kind of thing, wherever it is opened from.
+- It opens from the screen's **+ Add** button, from clicking any row, and from the blank row's Details ›. One form per kind of thing, wherever it is opened from.
+- Import, Scan and Connect are reachable three ways on a list screen: the header's **Import ▾** button, the blank row's suggestions, and the sheet's Fill this in for me row. All three open the same import flow.
 
 ## Picker dialog
 
