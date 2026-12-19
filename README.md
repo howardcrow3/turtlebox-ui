@@ -20,6 +20,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `css/list.css`, `js/tb-list.js`, `svelte/TbList.svelte`, `js/tb-list-dom.js` | One list and table control for every app: columns, sort, search, selection and bulk bar, keys, inline edit, detail panel, sticky header, virtual scrolling, loading, empty, no-match and error states (see `docs/LIST.md`) |
 | `css/sheet.css`, `svelte/TbSheet.svelte`, `js/tb-autosave.js`, `svelte/tb-autosave.svelte.js` | Data entry: the side sheet with its save tag, and one autosave timing for every form (see `docs/DATA-ENTRY.md`) |
 | `css/tiles.css`, `svelte/TbStatTiles.svelte`, `svelte/TbPanelHead.svelte` | Design 2.0 stat tile row and panel heading (see `docs/DESIGN-2.md` section 4) |
+| `js/tb-go.js`, `svelte/TbGoLink.svelte` | Links for the actions empty states and hints name, and a sweep helper for tests (see `docs/DESIGN-2.md` section 6a) |
 | `css/shell.css` | Generated: app shell only, for apps whose screens already use short class names |
 | `css/extensions.css` | Segmented control, field, notice, badge, empty state, progress, data table, section (see `docs/EXTENSIONS.md`) |
 | `css/components.css` | Framework-neutral styles for buttons, toggle, select, input, chip, nav, rows, modal, chat composer, result list, approval card, data table, board and chat dock |
