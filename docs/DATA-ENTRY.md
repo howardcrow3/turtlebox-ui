@@ -67,6 +67,32 @@ Import a statement, Scan and Connect a bank sit in one **Import ▾** button at 
 
 Risky changes that can't be undone (erasing all data, sending something outside the app) still ask first.
 
+## Code (v0.14)
+
+| File | What |
+| --- | --- |
+| `js/tb-autosave.js` (+ `.d.ts`) | Framework-free `Autosave`: `schedule()` for typing, `schedule(true)` for choices, `flush()` on close, `draft()` for a new item that isn't valid yet, `pending`, `onchange(state, error)`. `save` resolving to `false` keeps a draft; throwing sets the error. `saveStateText(state)` gives the tag words. Tests: `scripts/test-autosave.mjs`. |
+| `svelte/tb-autosave.svelte.js` | The same class for Svelte 5, with `state` and `error` as reactive state. Copy it with `svelte/tb-autosave.js` (a re-export of `js/tb-autosave.js`; in an app copy the real file under that name). |
+| `svelte/TbSheet.svelte`, `css/sheet.css` | The side sheet: `title`, `sub`, `icon`, `saveState`, `error`, `onretry`, `onclose`, `testid`, `children`, `footer` snippet. Esc closes unless a listbox or menu has focus; the first field gets focus. Plain-HTML apps use the `.tb-sheet` classes documented at the top of `css/sheet.css`. |
+| `svelte/TbList.svelte` `newRow` | The blank row (`docs/LIST.md`). |
+
+```svelte
+<script>
+  import TbSheet from './turtlebox/TbSheet.svelte';
+  import { Autosave } from './turtlebox/tb-autosave.svelte.js';
+  let debt = $state(load());
+  const saver = new Autosave(() => saveDebt(debt));
+</script>
+
+<TbSheet title={debt.name || 'New loan'} icon="bank" saveState={saver.state} error={saver.error}
+         onretry={() => saver.flush()} onclose={() => { saver.flush(); close(); }}>
+  <label>Balance <input bind:value={debt.balance} oninput={() => saver.schedule()} /></label>
+  <label>Kind <select bind:value={debt.kind} onchange={() => saver.schedule(true)}>…</select></label>
+</TbSheet>
+```
+
+First used in Golden (Transactions, debts, goals, estate heirs, 2026-12-18).
+
 ## Checking an app
 
 - No `<button>Save</button>` outside Export buttons.
