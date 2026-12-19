@@ -123,6 +123,10 @@ Howard, 2026-12-17: every action an empty state or hint names must be a working 
 
 Code: `js/tb-go.js` (+ `.d.ts`; tests `scripts/test-go.mjs`), `svelte/TbGoLink.svelte` (with `svelte/tb-go.js`). It renders `button.link.tb-link`, which `design2.css` keeps flat.
 
+## 6b. Onboarding
+
+Staged setup with section answers and a reveal after each stage: `docs/ONBOARDING.md`.
+
 ## 7. Moving a screen to 2.0
 
 1. Put the screen on `--canvas`.
