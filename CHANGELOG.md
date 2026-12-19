@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.15.0 (draft)
+- Chat toggle moves to the top right of the content area (`.tb-topbar`, `docs/DESIGN-2.md` components), next to the chat panel, not the sidebar footer (Howard 2026-12-19). Applied in CeeVee and Golden.
 - Category picker (`docs/CATEGORY-PICKER.md`): `svelte/TbCategoryPicker.svelte`, `js/tb-category-picker.js` (tested by `scripts/test-category-picker.mjs`), `css/category-picker.css`. Searchable, grouped by kind (Income, Transfers, Spending, the amount's kind first) and parent > child, recent picks, create inline (`Parent > Name` for a subcategory), full keyboard. Replaces native selects and datalists for categories. First used by Golden.
 - Category picker `suggested` prop: an app's guess shows as the chosen value with a quiet "Suggested" tag until the person confirms or changes it (Golden, Howard 2026-12-19: no "Insurance?" pseudo-options).
 
