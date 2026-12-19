@@ -21,6 +21,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `css/sheet.css`, `svelte/TbSheet.svelte`, `js/tb-autosave.js`, `svelte/tb-autosave.svelte.js` | Data entry: the side sheet with its save tag, and one autosave timing for every form (see `docs/DATA-ENTRY.md`) |
 | `css/tiles.css`, `svelte/TbStatTiles.svelte`, `svelte/TbPanelHead.svelte` | Design 2.0 stat tile row and panel heading (see `docs/DESIGN-2.md` section 4) |
 | `js/tb-go.js`, `svelte/TbGoLink.svelte` | Links for the actions empty states and hints name, and a sweep helper for tests (see `docs/DESIGN-2.md` section 6a) |
+| `css/setup.css`, `js/tb-setup.js`, `svelte/TbSectionList.svelte`, `TbStageBars`, `TbStepDots`, `TbLaterCard`, `TbRevealedSoFar`, `TbReveal` | Staged onboarding: stage bars, section answers, Left for later, Revealed so far and the reveal after each stage (see `docs/ONBOARDING.md`) |
 | `css/shell.css` | Generated: app shell only, for apps whose screens already use short class names |
 | `css/extensions.css` | Segmented control, field, notice, badge, empty state, progress, data table, section (see `docs/EXTENSIONS.md`) |
 | `css/components.css` | Framework-neutral styles for buttons, toggle, select, input, chip, nav, rows, modal, chat composer, result list, approval card, data table, board and chat dock |
