@@ -163,9 +163,10 @@ Options are the Svelte props, with functions in place of snippets: `tools(el)`, 
 1. One list per screen region. Filters that are not text search go in `tools` as chips or menus and in `filter`, never as a wall of buttons above the list.
 2. Screen-level actions (Import, Export, Add) sit in the page header, not in the list toolbar.
 3. Never show a list as empty without saying why and how to change it.
-4. Write the empty state for a first-time user ("Import a statement or add one by hand"), and the Nothing matches state for someone who filtered too hard.
+4. Write the empty state for a first-time user ("Import a statement or add one by hand"), and the Nothing matches state for someone who filtered too hard. Every action it names is a link (`TbGoLink`, `docs/DESIGN-2.md` section 6a).
 5. Amounts align right; dates are `YYYY-MM-DD` or the app's short date, never both in one list.
 6. Bulk actions act on every selected row, including ones hidden by the search, and say so in the bar.
+7. Inline cell editors stay transparent until the row is hovered or the editor focused, even under Design 2.0, which makes other text boxes sunken wells (`css/list.css`).
 
 
 ## Blank row (new items)

@@ -112,6 +112,17 @@ One way to add and edit things, approved 2026-12-17; full rules in `docs/DATA-EN
 ![Blank row](design-2/data-entry-blank-row-light.webp)
 ![Side sheet, dark](design-2/data-entry-sheet-dark.webp)
 
+## 6a. Empty states and hints
+
+Howard, 2026-12-17: every action an empty state or hint names must be a working link. "Import a statement, connect a bank, or add one by hand" makes all three phrases links, not only the last.
+
+- Put the link on the words themselves, inside the sentence: `<TbGoLink to="Documents">Import a statement</TbGoLink>`. No separate "Go" button beside text that already names the action.
+- Targets are the app's own names: a screen ("Documents"), a settings tab ("Settings > Family"), or an add flow ("Add account"). The app calls `setGoHandler(fn)` once at start; without one, `goTo` fires a `tb:navigate` event on `window`.
+- An empty list keeps its header and puts its message and links in one row (`docs/LIST.md`).
+- Guard it with a sweep test: `unlinkedActions(source, phrases)` from `js/tb-go.js` returns the action phrases in a file that aren't inside a link. Golden's `emptyActions.test.ts` runs it over every screen.
+
+Code: `js/tb-go.js` (+ `.d.ts`; tests `scripts/test-go.mjs`), `svelte/TbGoLink.svelte` (with `svelte/tb-go.js`). It renders `button.link.tb-link`, which `design2.css` keeps flat.
+
 ## 7. Moving a screen to 2.0
 
 1. Put the screen on `--canvas`.
