@@ -2,6 +2,7 @@
 
 ## 0.15.0 (draft)
 - Category picker (`docs/CATEGORY-PICKER.md`): `svelte/TbCategoryPicker.svelte`, `js/tb-category-picker.js` (tested by `scripts/test-category-picker.mjs`), `css/category-picker.css`. Searchable, grouped by kind (Income, Transfers, Spending, the amount's kind first) and parent > child, recent picks, create inline (`Parent > Name` for a subcategory), full keyboard. Replaces native selects and datalists for categories. First used by Golden.
+- Category picker `suggested` prop: an app's guess shows as the chosen value with a quiet "Suggested" tag until the person confirms or changes it (Golden, Howard 2026-12-19: no "Insurance?" pseudo-options).
 
 ## 0.13.0 (draft)
 - List blank row: `newRow` snippet on `TbList` and `.tb-list-new`/`.tb-list-new-in`/`.tb-list-just` in `css/list.css` (`docs/LIST.md`, "Blank row"). From Golden PR 431.
