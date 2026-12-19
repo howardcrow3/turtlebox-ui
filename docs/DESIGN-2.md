@@ -76,7 +76,9 @@ Type: screen title 22px/600, -0.02em. Panel title 15px/600, sentence case (never
 ## 4. Components
 
 - **Stat tile**: icon tile (duotone, toned), big value, label, one note line in a tone. Four in a row at the top of a screen. The first or last may be the inverse tile.
+  Code: `svelte/TbStatTiles.svelte` (`tiles: StatTile[]` with `key, icon, tone, value, label, note, noteTone, inverse, onclick, action`), styles in `css/tiles.css` (`.tb-stat-tiles`, `.tb-stat-tile`). A tile with `onclick` is a button and shows its `action` word in the corner.
 - **Panel**: title left, one quiet link or segmented control right ("Recurring ›", "1M 1Y 5Y All").
+- **Panel heading** (`svelte/TbPanelHead.svelte`, `.tb-phead` in `css/tiles.css`): duotone icon tile, `h2` title, one muted line under it, a `tools` snippet on the right.
 - **Segmented control**: sunken track, raised white thumb with `--sheen, --elev-1`, icon + word.
 - **Primary button**: gold, top-lit gradient (`accent` mixed with white at the top), soft gold glow below. One per screen.
 - **Icon tile** (`.tb-icon-tile`, `docs/ICONS.md`): tinted square, duotone icon in the tone colour.
