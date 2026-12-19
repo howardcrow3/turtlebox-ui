@@ -88,6 +88,7 @@ Type: screen title 22px/600, -0.02em. Panel title 15px/600, sentence case (never
 - **Card list** (`TbCardList`, `docs/CARDS.md`): grouped raised panels with header totals; rows lie flat and lift on hover; opening shows detail in a sunken well in place.
 - **Charts**: gradient area fading to nothing, 2.5px line with a soft drop shadow, dashed gridlines in `--grid`, a floating raised tooltip with value and date, a hollow dot on the line. Stacked areas get a 1px `--raised` gap between layers.
 - **Sidebar**: a raised panel on the canvas. The active item is raised (`--raised-2`, `--elev-1`) with its icon in duotone gold. The account footer is a sunken well.
+- **Chat toggle**: one button in a slim bar (`.tb-topbar`) at the top right of the content area, directly above the chat panel it opens and closes ("Ask CeeVee" / "Hide chat", or a "Chat" switch). Never in the sidebar footer: it was too far from the panel. The panel's own header may also carry a close button.
 
 ![Goals, pay down](design-2/goals-paydown-light.webp)
 ![Goals, save up, dark](design-2/goals-saveup-dark.webp)

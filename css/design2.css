@@ -127,4 +127,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--raised-2) 70%, var(--su
 .tb-sug { border: 0; background: var(--raised-2); box-shadow: var(--sheen), var(--elev-1); }
 .tb-msg-u { background: var(--raised-2); box-shadow: var(--sheen), var(--elev-1); border-radius: 16px 16px 4px 16px; }
 
+/* Slim bar at the top right of the content area holding the chat toggle, level with the chat panel's top. */
+.tb-topbar { flex: none; display: flex; justify-content: flex-end; align-items: center; padding: 12px 16px 0; }
+
 @media (prefers-reduced-motion: reduce) { button, input, select, textarea { transition: none; } }
