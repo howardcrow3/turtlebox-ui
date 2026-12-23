@@ -25,7 +25,7 @@
 .tb-stat-note[data-tone="warn"]{color:var(--warn)}
 .tb-stat-note[data-tone="danger"]{color:var(--danger)}
 .tb-stat-act{position:absolute;top:16px;right:16px;font-size:12px;font-weight:600;color:var(--ink);padding:4px 10px;border-radius:999px;background:var(--raised-2);box-shadow:var(--sheen),var(--elev-1)}
-.tb-stat-tiles .tb-stat-tile.inverse,.tb-stat-tiles button.tb-stat-tile.inverse:hover:not(:disabled),.tb-stat-tiles button.tb-stat-tile.inverse:active:not(:disabled){background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--inverse) 82%,#fff),var(--inverse));--ink:var(--on-inverse);--body:var(--on-inverse);--muted:color-mix(in srgb,var(--on-inverse) 65%,var(--inverse));color:var(--on-inverse)}
+.tb-stat-tiles .tb-stat-tile.inverse,.tb-stat-tiles button.tb-stat-tile.inverse:hover:not(:disabled),.tb-stat-tiles button.tb-stat-tile.inverse:active:not(:disabled){background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--inverse) 82%,#fff),var(--inverse));--ink:var(--on-inverse);--body:var(--on-inverse);--muted:color-mix(in srgb,var(--on-inverse) 74%,var(--inverse));color:var(--on-inverse)}
 .tb-stat-tiles .tb-stat-tile.inverse{box-shadow:var(--elev-2)}
 .tb-stat-tile.inverse .tb-icon-tile{background:color-mix(in srgb,var(--accent) 22%,var(--inverse));box-shadow:none;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.tb-stat-tiles .tb-stat-tile{transition:none}.tb-stat-tiles button.tb-stat-tile:hover:not(:disabled){transform:none}}

@@ -60,7 +60,7 @@
 .tb-cards-total { color: var(--ink); font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
 .tb-cards-headbar { margin: 0 20px 8px 46px; }
 
-.tb-cards-group.tb-inverse { background: var(--inverse); --ink: var(--on-inverse); --body: var(--on-inverse); --muted: color-mix(in srgb, var(--on-inverse) 62%, var(--inverse)); --grid: color-mix(in srgb, var(--on-inverse) 12%, var(--inverse)); --raised-2: color-mix(in srgb, var(--on-inverse) 8%, var(--inverse)); --sunken: color-mix(in srgb, #000 22%, var(--inverse)); }
+.tb-cards-group.tb-inverse { background: var(--inverse); --ink: var(--on-inverse); --body: var(--on-inverse); --muted: color-mix(in srgb, var(--on-inverse) 74%, var(--inverse)); --grid: color-mix(in srgb, var(--on-inverse) 12%, var(--inverse)); --raised-2: color-mix(in srgb, var(--on-inverse) 8%, var(--inverse)); --sunken: color-mix(in srgb, #000 22%, var(--inverse)); }
 
 /* Cards sit flat on the group until hovered or opened, then rise as their own tile. */
 .tb-cards-list { list-style: none; margin: 0; padding: 2px 8px 10px; display: grid; gap: 4px; }
@@ -160,7 +160,7 @@
 /* Chips: a soft tint of the tone with a hairline, like a pressed pill. */
 .tb-chip {
   display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: var(--r-pill);
-  font: 500 11px/1 var(--sans); white-space: nowrap; color: var(--tone, var(--body));
+  font: 500 11px/1 var(--sans); white-space: nowrap; color: color-mix(in srgb, var(--tone, var(--body)) 60%, var(--ink));
   background: color-mix(in srgb, var(--tone, var(--muted)) 14%, transparent);
   box-shadow: var(--sheen);
 }
