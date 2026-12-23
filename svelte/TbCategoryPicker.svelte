@@ -231,7 +231,7 @@
   aria-expanded={open}
   aria-controls={open ? `${id}-list` : undefined}
   aria-label={label}
-  title={shown ? (suggested ? `${shown} (suggested: choose to confirm or change)` : shown) : undefined}
+  title={shown ? (suggested ? `${shown} (suggested: choose to confirm or change)` : shown) : placeholder}
   {disabled}
   data-testid={testid}
   data-value={value}
