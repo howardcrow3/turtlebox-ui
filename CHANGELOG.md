@@ -3,6 +3,7 @@
 ## 0.16.0 (draft)
 - Readable text: `muted` is darker in light mode (#655d52) and lighter in dark mode (#ada595), so small text is at least 4.5:1 on every ground, sunken and selected included. New `link` token for text links: `accent` gold is 1.9 to 2.2:1 on the light grounds, so use it for fills and marks, never for words. Tested by `scripts/test-contrast.mjs`.
 - Chips, and small text on the dark tiles, are readable too: chip words mix the tone with ink. The category picker shows its placeholder in full on hover when a narrow cell cuts it off.
+- Category picker `pinned` prop: "All categories" and "Uncategorized" on top when the picker filters a list.
 
 ## 0.15.0 (draft)
 - Category picker (`docs/CATEGORY-PICKER.md`): `svelte/TbCategoryPicker.svelte`, `js/tb-category-picker.js` (tested by `scripts/test-category-picker.mjs`), `css/category-picker.css`. Searchable, grouped by kind (Income, Transfers, Spending, the amount's kind first) and parent > child, recent picks, create inline (`Parent > Name` for a subcategory), full keyboard. Replaces native selects and datalists for categories. First used by Golden.

@@ -17,7 +17,14 @@ export interface NewCategory {
   parent: string | null;
 }
 
+/** A choice that isn't a category, listed first ("All categories" with name "" in a filter). */
+export interface PickerPin {
+  name: string;
+  title: string;
+}
+
 export type PickerRow =
+  | { type: 'pin'; key: string; name: string; title: string; score: number }
   | { type: 'head'; key: string; title: string }
   | { type: 'option'; key: string; name: string; kind: CategoryKind; parent: string | null; depth: 0 | 1; isParent: boolean; score: number }
   | { type: 'create'; key: string; name: string; kind: CategoryKind; parent: string | null; title: string };
@@ -50,6 +57,7 @@ export function pickerRows(opts: {
   titles?: Titles;
   allowCreate?: boolean;
   maxRecent?: number;
+  pinned?: PickerPin[];
 }): { rows: PickerRow[]; active: number };
 export function moveActive(rows: PickerRow[], i: number, delta: number): number;
 export function edgeActive(rows: PickerRow[], last?: boolean): number;

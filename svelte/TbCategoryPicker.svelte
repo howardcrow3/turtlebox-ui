@@ -8,12 +8,13 @@
   import TbIcon from './TbIcon.svelte';
   import {
     edgeActive, loadRecents, moveActive, pathText, pickerRows, pushRecent, saveRecents,
-    type PickerItem, type PickerRow, type NewCategory,
+    type PickerItem, type PickerPin, type PickerRow, type NewCategory,
   } from './tb-category-picker.js';
 
   let {
     value = '',
     items = [],
+    pinned = [],
     sign = 0,
     placeholder = 'Choose…',
     label = 'Category',
@@ -32,6 +33,9 @@
     value?: string;
     /** Every category: name, kind (income, transfer, expense), parent, hidden. In display order. */
     items?: PickerItem[];
+    /** Choices that aren't categories, listed first: a filter's "All categories" (name "") and
+     *  "Uncategorized". Picking one calls onpick with its name. */
+    pinned?: PickerPin[];
     /** The amount's sign (+1 money in, -1 money out, 0 unknown): its kind is listed first. */
     sign?: number;
     placeholder?: string;
@@ -69,7 +73,7 @@
   let search = $state<HTMLInputElement | null>(null);
   let pos = $state({ left: 0, top: 0, width: 280, maxH: 360, up: false });
 
-  let view = $derived(open ? pickerRows({ items, query, sign, recents, value, titles, allowCreate }) : { rows: [] as PickerRow[], active: -1 });
+  let view = $derived(open ? pickerRows({ items, query, sign, recents, value, titles, allowCreate, pinned }) : { rows: [] as PickerRow[], active: -1 });
   // A new list (typing, opening) puts the highlight on its best row.
   $effect(() => {
     active = view.active;
@@ -130,7 +134,7 @@
       }
       busy = false;
     }
-    remember(r.name);
+    if (r.type !== 'pin') remember(r.name);
     close();
     // Picking the current value again still reports it: a merchant row can file its unsorted lines.
     onpick(r.name);
@@ -292,13 +296,16 @@
             class:tb-cpick-child={r.type === 'option' && r.depth === 1}
             class:tb-cpick-parent={r.type === 'option' && r.isParent}
             class:tb-cpick-create={r.type === 'create'}
-            data-kind={r.kind}
+            data-kind={r.type === 'pin' ? undefined : r.kind}
             onpointerdown={(e) => e.preventDefault()}
             onpointermove={() => (active = i)}
             onclick={() => void choose(r)}
           >
             {#if r.type === 'create'}
               <TbIcon name="plus" size={14} /><span class="tb-cpick-name" title="Type Parent > Name to make a subcategory">{r.title}</span>
+            {:else if r.type === 'pin'}
+              <span class="tb-cpick-name">{r.title}</span>
+              {#if r.name === value}<span class="tb-cpick-tick"><TbIcon name="check" size={14} /></span>{/if}
             {:else}
               <i class="tb-cpick-dot" aria-hidden="true"></i>
               <span class="tb-cpick-name">{r.name}</span>
