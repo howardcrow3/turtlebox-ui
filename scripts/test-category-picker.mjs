@@ -104,6 +104,21 @@ assert.deepEqual(three.expense.map((n) => n.name), ['A', 'C']);
   assert.equal(pickerRows({ items, query: 'zzz', allowCreate: false }).active, -1);
 }
 
+// Pinned choices (a filter): first in the list, found by typing, current one active
+{
+  const pinned = [{ name: '', title: 'All categories' }, { name: 'Uncategorized', title: 'Uncategorized' }];
+  const open = pickerRows({ items, pinned, recents: ['Gas'] });
+  assert.deepEqual(open.rows.slice(0, 3).map((r) => r.title), ['All categories', 'Uncategorized', 'Recent']);
+  assert.equal(open.active, 0);
+  const on = pickerRows({ items, pinned, value: 'Uncategorized' });
+  assert.equal(on.active, 1);
+  const typed = pickerRows({ items, pinned, query: 'uncat', allowCreate: false });
+  assert.deepEqual(typed.rows.map((r) => r.name), ['Uncategorized']);
+  assert.equal(typed.active, 0);
+  const food = pickerRows({ items, pinned, query: 'food', allowCreate: false });
+  assert.equal(food.rows[food.active].name, 'Food');
+}
+
 // Create
 assert.equal(parseCreate('', items), null);
 assert.equal(parseCreate('groceries', items), null);

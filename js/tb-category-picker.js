@@ -128,16 +128,20 @@ export function parseCreate(query, items, sign = 0) {
 /**
  * The rows the open picker shows, in order:
  *   { type: 'head', key, title }
+ *   { type: 'pin', key, name, title, score }  (a filter's "All categories" and "Uncategorized")
  *   { type: 'option', key, name, kind, parent, depth: 0|1, isParent, score }
  *   { type: 'create', key, name, kind, parent, title }
  * and `active`, the index of the option Enter would pick (the best match, else the current value,
  * else the first option; -1 when there is none).
  *
+ * `pinned` ({ name, title }) are choices that aren't categories; they come before everything else,
+ * and with a query only when they match it.
+ *
  * With no query: Recent (up to `maxRecent` that still exist), then each kind's tree in
  * sectionOrder(sign). With a query: only matches, a matching parent with all its children and a
  * matching child under its parent, sections and groups ordered by their best match.
  */
-export function pickerRows({ items = [], query = '', sign = 0, recents = [], value = '', titles = {}, allowCreate = true, maxRecent = 5 } = {}) {
+export function pickerRows({ items = [], query = '', sign = 0, recents = [], value = '', titles = {}, allowCreate = true, maxRecent = 5, pinned = [] } = {}) {
   const T = { ...KIND_TITLES, ...titles };
   const tree = buildTree(items, value);
   const rows = [];
@@ -152,6 +156,10 @@ export function pickerRows({ items = [], query = '', sign = 0, recents = [], val
     isParent: n.children.length > 0,
     score: extra.score ?? 0,
   });
+  for (const p of pinned) {
+    const score = q ? matchScore(p.title, q) : 0;
+    if (!q || score) rows.push({ type: 'pin', key: `p:${p.name}`, name: p.name, title: p.title, score });
+  }
   let order = sectionOrder(sign);
   if (!q) {
     const all = new Map();
@@ -212,11 +220,11 @@ function initialActive(rows, q, value) {
   let best = -1;
   let bestScore = 0;
   rows.forEach((r, i) => {
-    if (r.type === 'option' && r.score > bestScore) { best = i; bestScore = r.score; }
+    if ((r.type === 'option' || r.type === 'pin') && r.score > bestScore) { best = i; bestScore = r.score; }
   });
   if (q && best >= 0) return best;
   if (!q && value) {
-    const i = rows.findIndex((r) => r.type === 'option' && r.name === value && !r.key.startsWith('r:'));
+    const i = rows.findIndex((r) => (r.type === 'option' || r.type === 'pin') && r.name === value && !r.key.startsWith('r:'));
     if (i >= 0) return i;
   }
   return rows.findIndex((r) => r.type !== 'head');
