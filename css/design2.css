@@ -56,7 +56,7 @@ button.primary:hover:not(:disabled), button.tb-primary:hover:not(:disabled) {
 :is(.nav, nav button, .pop button, [role="menuitem"], [role="tab"], [role="option"]):hover:not(:disabled) { box-shadow: none; }
 /* Text-style buttons stay flat. */
 button.link, button.tb-link {
-  height: auto; padding: 0; background: transparent; box-shadow: none; color: var(--accent); text-decoration: underline; text-underline-offset: 2px;
+  height: auto; padding: 0; background: transparent; box-shadow: none; color: var(--link); text-decoration: underline; text-underline-offset: 2px;
 }
 button.link:hover:not(:disabled), button.tb-link:hover:not(:disabled) { background: transparent; box-shadow: none; color: var(--ink); }
 button.ghost { background: transparent; box-shadow: none; }
@@ -81,7 +81,7 @@ input[type="file"]::file-selector-button { border: 0; border-radius: 10px; heigh
 .tb-seg { border: 0; padding: 3px; gap: 2px; border-radius: 12px; background: var(--sunken); box-shadow: var(--well); overflow: visible; }
 .tb-seg > button { height: 26px; border-radius: 9px; background: transparent; box-shadow: none; color: var(--muted); }
 .tb-seg > button + button { border-left: 0; }
-.tb-seg > button:hover:not(:disabled) { background: transparent; box-shadow: none; color: var(--ink); }
+.tb-seg > button:hover:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) { background: transparent; box-shadow: none; color: var(--ink); }
 .tb-seg > button[aria-pressed="true"], .tb-seg > button[aria-selected="true"] { background: var(--raised-2); color: var(--ink); font-weight: 600; box-shadow: var(--sheen), var(--elev-1); }
 
 /* ---------- Tables ---------- */
