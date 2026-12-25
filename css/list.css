@@ -75,7 +75,7 @@ th[aria-sort="descending"] .tb-list-sort::after{opacity:1}
 .tb-list-edit::placeholder{color:var(--muted)}
 .tb-list-row:hover .tb-list-edit,.tb-list-edit:hover{border-color:var(--line);background:var(--surface)}
 .tb-list-edit:focus,.tb-list-edit:focus-visible{outline:none;border-color:var(--ink);background:var(--surface)}
-select.tb-list-edit{appearance:auto;padding-right:2px}
+select.tb-list-edit{appearance:auto;-webkit-appearance:auto;padding-right:2px;background-image:none}
 
 /* Spacers for virtual scrolling. */
 .tb-list-spacer td{height:auto;padding:0;border:0}
