@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.16.0 (draft)
+- Drop-downs (`select`) in the Design 2.0 skin draw their own box and arrow, so they match the fields beside them in every browser (WebKit drew its own corners, shade and double arrow). An app rule that recolours a select sets `background-color`, not `background`, or the arrow goes.
 - Readable text: `muted` is darker in light mode (#655d52) and lighter in dark mode (#ada595), so small text is at least 4.5:1 on every ground, sunken and selected included. New `link` token for text links: `accent` gold is 1.9 to 2.2:1 on the light grounds, so use it for fills and marks, never for words. Tested by `scripts/test-contrast.mjs`.
 - Chips, and small text on the dark tiles, are readable too: chip words mix the tone with ink. The category picker shows its placeholder in full on hover when a narrow cell cuts it off.
 - Category picker `pinned` prop: "All categories" and "Uncategorized" on top when the picker filters a list.
