@@ -42,7 +42,7 @@
 .tb-cards-group:hover .tb-cards-handle, .tb-cards-handle:focus-visible { opacity: 1; }
 .tb-cards .tb-cards-toggle, .tb-cards .tb-cards-toggle:hover {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 50px;
-  padding-left: 6px; cursor: pointer; font-size: 13px; color: var(--body); border-radius: var(--r-md);
+  padding-left: 10px; cursor: pointer; font-size: 13px; color: var(--body); border-radius: var(--r-md);
 }
 .tb-cards-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 .tb-cards-toggle[aria-disabled="true"] { cursor: default; }
@@ -68,7 +68,8 @@
   position: relative;
   display: grid;
   grid-template-columns: var(--tb-lead, 40px) minmax(0, 1fr) auto auto auto;
-  grid-template-areas: "lead main spark amount actions" ". bar bar bar bar" "detail detail detail detail detail";
+  /* The amount is last, so every amount ends on the group total's edge whatever actions its row has. */
+  grid-template-areas: "lead main spark actions amount" ". bar bar bar bar" "detail detail detail detail detail";
   align-items: center;
   gap: 4px 14px;
   padding: 10px 12px;
@@ -149,7 +150,10 @@
 .tb-card .tb-card-iconbtn:hover { background: var(--hover); color: var(--ink); }
 .tb-card-iconbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; opacity: 1; }
 .tb-card-iconbtn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.tb-card-go { width: 12px; height: 12px; opacity: 0; transform: translateX(-3px); transition: opacity .18s, transform .18s; }
+/* A row with no amount: its actions end on the edge instead. */
+.tb-card.tb-no-amount .tb-card-actions { grid-column: actions-start / amount-end; }
+/* The open arrow sits in the card's right padding: it shows on hover, so it holds no room open beside the amount. */
+.tb-card-go { grid-area: amount; justify-self: end; margin-right: -12px; width: 12px; height: 12px; opacity: 0; transform: translateX(-3px); transition: opacity .18s, transform .18s; }
 .tb-card-go path { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tb-card:hover .tb-card-go, .tb-card:focus-within .tb-card-go { opacity: 1; transform: none; }
 .tb-card.tb-open .tb-card-go { opacity: 1; transform: rotate(90deg); }
@@ -199,11 +203,23 @@
 .tb-card.tb-skel .tb-card-details { width: 30%; }
 @keyframes tb-cards-pulse { 50% { opacity: .5; } }
 
+/* The rows of a group share their columns, so sparklines, actions and rates line up down the list however wide
+   each amount is. An older browser without subgrid sizes each row on its own; amounts still end on the edge. */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 561px) {
+    /* The first column also holds the card's 12px left padding. */
+    .tb-cards-list { grid-template-columns: calc(var(--tb-lead, 40px) + 12px) minmax(0, 1fr) auto auto auto; column-gap: 14px; }
+    .tb-card { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  }
+}
+
 /* Narrow windows: amount under the title, actions stay right. */
 @media (max-width: 560px) {
   .tb-card { grid-template-columns: var(--tb-lead, 40px) minmax(0, 1fr) auto; grid-template-areas: "lead main actions" ". amount amount" ". bar bar" "detail detail detail"; }
   .tb-card-trend { display: none; }
   .tb-card-side { justify-items: start; text-align: left; }
+  .tb-card.tb-no-amount .tb-card-actions { grid-column: actions; }
+  .tb-card-go { grid-area: actions; }
 }
 
 @media (prefers-reduced-motion: reduce) {

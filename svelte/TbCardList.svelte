@@ -218,6 +218,7 @@
                     class:tb-open={opened}
                     class:tb-muted={item.muted}
                     class:tb-openable={openable}
+                    class:tb-no-amount={!item.amount && !item.amountNote}
                     data-key={item.key}
                   >
                     {#if openable}
@@ -251,16 +252,12 @@
                         <svg class="tb-card-spark" viewBox="0 0 84 26" aria-hidden="true" preserveAspectRatio="none"><path class="tb-area" d={sp.area} /><path d={sp.line} /></svg>
                       </span>
                     {/if}
-                    <span class="tb-card-side">
+                    {#if item.amount || item.amountNote}<span class="tb-card-side">
                       {#if item.amount}<span class="tb-card-amount" data-tone={item.amountTone ? tone(item.amountTone) : undefined}>{item.amount}</span>{/if}
                       {#if item.amountNote}<span class="tb-card-amountnote">{item.amountNote}</span>{/if}
-                    </span>
-                    {#if actions || openable}
-                      <span class="tb-card-actions">
-                        {@render actions?.(item)}
-                        {#if openable}<svg class="tb-card-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>{/if}
-                      </span>
-                    {/if}
+                    </span>{/if}
+                    {#if actions}<span class="tb-card-actions">{@render actions(item)}</span>{/if}
+                    {#if openable}<svg class="tb-card-go" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>{/if}
                     {#if item.progress}
                       <span class="tb-card-bar">
                         {@render bar(item.progress, `${item.title} progress`)}
