@@ -31,7 +31,8 @@ Rules: a raised thing is `background: var(--raised); box-shadow: var(--sheen), v
 ## Anatomy
 
 - **Group**: raised panel. Header: chevron (collapsible), colour dot, title, count ("3 accounts"), optional note with a tone ("↑ $2,140 (4.6%)"), header tools snippet, total on the right. Optional header bar (`group.progress`). `group.inverse` makes it the dark emphasis tile.
-- **Card** (one row): medallion (logo `image`, `lead` snippet for an illustration, or initials on a steady colour), title with optional `badge`, a details line that starts with the status `chip` then dot-separated facts, optional `spark`, amount with a note under it, actions (22-26px icon buttons, `tb-hover` hides them until hover or focus), then an optional full-width progress bar with a label.
+- **Card** (one row): medallion (logo `image`, `lead` snippet for an illustration, or initials on a steady colour), title with optional `badge`, a details line that starts with the status `chip` then dot-separated facts, optional `spark`, actions (22-26px icon buttons, `tb-hover` hides them until hover or focus), amount with a note under it, then an optional full-width progress bar with a label.
+- **Right edge**: the amount is always last, so every amount ends exactly under the group total, whatever actions each row has. Actions go to its left. The open arrow shows on hover in the card's right padding and takes no room. Rows of a group share their columns (subgrid), so actions and sparklines line up too.
 - **Open**: with a `detail` snippet, clicking a card or pressing Enter opens its detail in place, in a sunken well. Without one, `onopen(item)` gets the item. One stretched button covers the card, so the whole card is a target and actions stay separate buttons.
 - **Sizes**: `size="large"` makes the medallion 56px for illustrated goals.
 - **Reorder**: `reorder` shows a grip on group hover; drag, or arrow keys on the grip. `storageKey` remembers order and closed groups.
