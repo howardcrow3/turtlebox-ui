@@ -37,6 +37,8 @@
   $effect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
+      // On a screen kept out of sight behind another: not this sheet's Esc.
+      if (el?.closest('[inert]')) return;
       // Esc inside an open suggestion list or menu belongs to that first.
       const t = e.target as HTMLElement | null;
       if (t?.closest("[role='listbox'],[role='menu']")) return;
