@@ -289,3 +289,76 @@ export function groupRuns(rows, by) {
   });
   return out;
 }
+
+/* ---------- Column widths ----------
+ * A list sizes its columns to their content until someone drags one. From then on every column has a
+ * set width (kept per list, by name) and the last one takes the room that is left. Saved widths are
+ * { [column id]: px }, with '#pick' and '#acts' for the checkbox and actions columns. */
+
+/** The narrowest a column can be dragged, in px. */
+export const MIN_COLUMN = 48;
+/** The last column gives up its spare room, down to this, before the list scrolls sideways. */
+const LAST_COLUMN = 160;
+const FALLBACK = { '#pick': 38, '#acts': 60 };
+
+const isPx = (v) => typeof v === 'number' && Number.isFinite(v) && v > 0;
+const ownWidth = (column) => (/^\d+(\.\d+)?px$/.test(column.width ?? '') ? parseFloat(column.width) : 140);
+
+/** The widths a drag starts from: the saved ones, or else what is on screen (`measured`), so nothing jumps. */
+export function startWidths(columns, saved, measured) {
+  const out = { ...saved };
+  const last = columns[columns.length - 1];
+  for (const c of columns) {
+    if (isPx(out[c.id])) continue;
+    const w = isPx(measured[c.id]) ? measured[c.id] : ownWidth(c);
+    out[c.id] = Math.round(c === last ? Math.min(w, LAST_COLUMN) : w);
+  }
+  for (const id of ['#pick', '#acts']) if (!isPx(out[id]) && isPx(measured[id])) out[id] = Math.round(measured[id]);
+  return out;
+}
+
+/** The widths with one column changed, never narrower than MIN_COLUMN. */
+export function resizeColumn(widths, id, px) {
+  return { ...widths, [id]: Math.max(MIN_COLUMN, Math.round(px)) };
+}
+
+/** One width per drawn column (null = takes what is left) and the least the table can be, or null while nothing is saved. */
+export function widthPlan(columns, saved, { pick = false, acts = false } = {}) {
+  if (!saved || columns.length === 0) return null;
+  const px = columns.map((c) => (isPx(saved[c.id]) ? saved[c.id] : ownWidth(c)));
+  const cols = px.map((w, i) => (i === px.length - 1 ? null : w));
+  let min = px.reduce((a, w) => a + w, 0);
+  if (pick) { const w = saved['#pick'] ?? FALLBACK['#pick']; cols.unshift(w); min += w; }
+  if (acts) { const w = saved['#acts'] ?? FALLBACK['#acts']; cols.push(w); min += w; }
+  return { cols, min };
+}
+
+const widthsKey = (name) => `tb-list.widths.${name}`;
+const store = () => { try { return globalThis.localStorage ?? null; } catch { return null; } };
+
+/** The widths saved for a list on this computer, or null. */
+export function loadWidths(name) {
+  if (!name) return null;
+  try {
+    const v = JSON.parse(store()?.getItem(widthsKey(name)) ?? 'null');
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    const ok = Object.entries(v).filter(([, w]) => isPx(w));
+    return ok.length ? Object.fromEntries(ok) : null;
+  } catch { return null; }
+}
+
+/** Keeps a list's widths on this computer; null forgets them. */
+export function saveWidths(name, widths) {
+  if (!name) return;
+  try {
+    if (widths) store()?.setItem(widthsKey(name), JSON.stringify(widths));
+    else store()?.removeItem(widthsKey(name));
+  } catch { /* no room or no storage: the widths last until the list closes */ }
+}
+
+/** What a key does on a column's edge: a change in px, 'reset', or null. */
+export function widthKey(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return null;
+  const step = e.shiftKey ? 48 : 12;
+  return e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : e.key === 'Enter' ? 'reset' : null;
+}

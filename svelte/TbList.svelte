@@ -7,9 +7,10 @@
 <script lang="ts" generics="T">
   import { tick, type Snippet } from 'svelte';
   import {
-    ROW_HEIGHT, VIRTUAL_THRESHOLD, ariaSort, cellText, columnValue, countText, groupActive, groupRuns, keyAction, listState, moveIndex, nextSort,
+    MIN_COLUMN, ROW_HEIGHT, VIRTUAL_THRESHOLD, ariaSort, cellText, columnValue, countText, groupActive, groupRuns, keyAction, listState, moveIndex, nextSort,
     plural, pruneSelection, scrollToIndex, selectRange, sortRows, selectedText, selectionState, toggleAll, toggleKey, viewRows, windowRange,
-    type Column, type Density, type Group, type Key, type Sort,
+    loadWidths, resizeColumn, saveWidths, startWidths, widthKey, widthPlan,
+    type Column, type Density, type Group, type Key, type Sort, type Widths,
   } from './tb-list.js';
 
   type Noun = string | { one: string; many: string };
@@ -40,6 +41,7 @@
     density = 'compact',
     virtual = 'auto',
     maxHeight,
+    remember,
     rowClass,
     rowLabel,
     detailTitle,
@@ -81,6 +83,8 @@
     density?: Density;
     virtual?: boolean | 'auto';
     maxHeight?: string;
+    /** The name this list's column widths are kept under on this computer. Defaults to `label`; false keeps them only while it is open. */
+    remember?: string | false;
     rowClass?: (row: T) => string;
     rowLabel?: (row: T) => string;
     detailTitle?: (row: T) => string;
@@ -159,6 +163,50 @@
   $effect(() => {
     if (headBox) headBox.indeterminate = selState === 'some';
   });
+
+  // Column widths: sized by content until an edge is dragged, then set for every column and kept.
+  const widthsName = $derived(remember ?? label);
+  let widths = $state.raw<Widths | null>(null);
+  $effect.pre(() => {
+    widths = loadWidths(widthsName);
+  });
+  let table = $state<HTMLTableElement>();
+  let drag = $state.raw<{ id: string; x: number; from: number; base: Widths; moved: boolean } | null>(null);
+  const plan = $derived(widthPlan(cols, widths, { pick: selectable, acts: !!actions }));
+  const headWidth = (id: string) => [...(table?.tHead?.rows[0]?.cells ?? [])].find((th) => th.dataset.col === id)?.getBoundingClientRect().width ?? 0;
+  function sizeFrom(id: string) {
+    const measured = Object.fromEntries(['#pick', ...cols.map((c) => c.id), '#acts'].map((c) => [c, headWidth(c)]));
+    const base = startWidths(cols, widths, measured);
+    return { base, from: headWidth(id) || base[id] };
+  }
+  function edgeDown(e: PointerEvent, id: string) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    drag = { id, x: e.clientX, ...sizeFrom(id), moved: false };
+  }
+  function edgeMove(e: PointerEvent) {
+    if (!drag || (!drag.moved && Math.abs(e.clientX - drag.x) < 3)) return;
+    if (!drag.moved) drag = { ...drag, moved: true };
+    widths = resizeColumn(drag.base, drag.id, drag.from + e.clientX - drag.x);
+  }
+  function edgeUp() {
+    if (drag?.moved) saveWidths(widthsName, widths);
+    drag = null;
+  }
+  function resetWidths() {
+    widths = null;
+    saveWidths(widthsName, null);
+  }
+  function edgeKey(e: KeyboardEvent, id: string) {
+    const by = widthKey(e);
+    if (by == null) return;
+    e.preventDefault();
+    if (by === 'reset') return resetWidths();
+    const { base, from } = sizeFrom(id);
+    widths = resizeColumn(base, id, from + by);
+    saveWidths(widthsName, widths);
+  }
 
   const str = (k: Key) => String(k);
   function rowEl(k: Key) {
@@ -331,26 +379,37 @@
     <div class="tb-list-scroll" bind:this={scroller} style:--tb-list-max={height} onscroll={(e) => { scrollTop = e.currentTarget.scrollTop; viewport = e.currentTarget.clientHeight; }}>
       <table
         {id}
+        bind:this={table}
         class="tb-list-table"
+        data-sized={plan ? true : undefined}
+        style:width={plan ? `max(100%, ${plan.min}px)` : undefined}
         role="grid"
         aria-label={label}
         aria-rowcount={shown.length + 1}
         aria-multiselectable={selectable || undefined}
         aria-readonly={!editable || undefined}
         data-openable={openable}>
+        {#if plan}<colgroup>{#each plan.cols as w, i (i)}<col style:width={w == null ? undefined : `${w}px`} />{/each}</colgroup>{/if}
         <thead>
           <tr aria-rowindex={1}>
             {#if selectable}
-              <th class="tb-list-pick" scope="col">
+              <th class="tb-list-pick" scope="col" data-col="#pick">
                 <input type="checkbox" bind:this={headBox} aria-label={`Select all shown ${many(noun)}`} checked={selState === 'all'} disabled={keys.length === 0} title={keys.length === 0 ? `No ${many(noun)} to select` : undefined} onchange={(e) => (selected = toggleAll(selected, keys, e.currentTarget.checked))} />
               </th>
             {/if}
-            {#each cols as col (col.id)}
-              <th scope="col" class={align(col)} style:width={col.width} aria-sort={col.sortable === false ? undefined : ariaSort(sort, col)}>
+            {#each cols as col, i (col.id)}
+              <th scope="col" data-col={col.id} aria-label={col.label} class={align(col)} style:width={plan ? undefined : col.width} aria-sort={col.sortable === false ? undefined : ariaSort(sort, col)}>
                 {#if col.sortable === false}{col.label}{:else}<button type="button" class="tb-list-sort" onclick={() => (sort = nextSort(sort, col))}>{col.label}</button>{/if}
+                {#if i < cols.length - 1}
+                  <!-- A focusable separator is a splitter: arrows move it (docs/LIST.md, "Column widths"). -->
+                  <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+                  <span class="tb-list-edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label={`Width of ${col.label}`} aria-valuenow={widths?.[col.id]} aria-valuemin={MIN_COLUMN}
+                    title="Drag to change the width. Double-click to put every column back." data-dragging={drag?.id === col.id && drag.moved}
+                    onpointerdown={(e) => edgeDown(e, col.id)} onpointermove={edgeMove} onpointerup={edgeUp} onpointercancel={edgeUp} ondblclick={resetWidths} onkeydown={(e) => edgeKey(e, col.id)}></span>
+                {/if}
               </th>
             {/each}
-            {#if actions}<th class="tb-list-acts" scope="col"><span class="tb-list-sr">Actions</span></th>{/if}
+            {#if actions}<th class="tb-list-acts" scope="col" data-col="#acts"><span class="tb-list-sr">Actions</span></th>{/if}
           </tr>
         </thead>
         <!-- Keys bubble up from the focused row (role="row" inside role="grid"), so the body is the one place to handle them. -->
@@ -422,7 +481,7 @@
                   <td class="tb-list-pick"><input type="checkbox" tabindex="-1" aria-label={`Select ${rowLabel ? rowLabel(row) : cellText(cols[0], row)}`} checked={selected.has(k)} onclick={(e) => onPick(e, row)} /></td>
                 {/if}
                 {#each cols as col (col.id)}
-                  <td class={[align(col), col.nowrap !== false && !col.edit && !col.cell && 'tb-list-nowrap']} title={col.nowrap !== false && !col.edit && !col.cell ? cellText(col, row) : undefined}>
+                  <td class={[align(col), col.nowrap !== false && !col.edit && !col.cell && 'tb-list-nowrap']} style:--tb-list-cell-max={col.max} title={col.nowrap !== false && !col.edit && !col.cell ? cellText(col, row) : undefined}>
                     {#if col.cell}
                       {@render (col.cell as Snippet<[T]>)(row)}
                     {:else if col.edit && onedit}

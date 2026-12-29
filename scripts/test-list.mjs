@@ -4,7 +4,7 @@ import {
   columnValue, cellText, compareValues, sortRows, nextSort, ariaSort, parseQuery, matchRow, filterRows, viewRows,
   toggleKey, selectRange, toggleAll, selectionState, pruneSelection, isEditable, keyAction, moveIndex,
   windowRange, scrollToIndex, listState, plural, countText, selectedText, VIRTUAL_THRESHOLD, ROW_HEIGHT,
-  groupActive, groupRuns,
+  groupActive, groupRuns, startWidths, resizeColumn, widthPlan, loadWidths, saveWidths, widthKey, MIN_COLUMN,
 } from '../js/tb-list.js';
 
 const cols = [
@@ -185,5 +185,33 @@ const runs = groupRuns([{ day: 'a' }, { day: 'a' }, { day: 'b' }, { day: 'a' }],
 assert.deepEqual(runs.map((r) => [r.key, r.start, r.rows.length]), [['a', 0, 2], ['b', 2, 1], ['a', 3, 1]]);
 assert.deepEqual(groupRuns([], (r) => r), []);
 assert.equal(groupRuns([{ n: 1 }], (r) => r.n)[0].key, '1');
+
+// Column widths
+{
+  const wc = [{ id: 'a' }, { id: 'b', width: '96px' }, { id: 'c' }];
+  assert.equal(widthPlan(wc, null), null, 'sized by content until dragged');
+  assert.deepEqual(startWidths(wc, null, { a: 200.4, b: 100, c: 500, '#acts': 30 }), { a: 200, b: 100, c: 160, '#acts': 30 }, 'starts from the screen; the last gives up spare room');
+  assert.deepEqual(startWidths(wc, { a: 300 }, {}), { a: 300, b: 96, c: 140 }, 'a new column gets its own width');
+  assert.equal(resizeColumn({ a: 200 }, 'a', 10).a, MIN_COLUMN);
+  assert.deepEqual(widthPlan(wc, { a: 200, b: 100, c: 160 }), { cols: [200, 100, null], min: 460 });
+  assert.deepEqual(widthPlan(wc, { a: 200, b: 100, c: 160, '#pick': 38 }, { pick: true, acts: true }), { cols: [38, 200, 100, null, 60], min: 558 });
+  const m = new Map();
+  globalThis.localStorage = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+  saveWidths('Docs', { a: 200 });
+  assert.deepEqual(loadWidths('Docs'), { a: 200 });
+  assert.equal(loadWidths('Other'), null);
+  saveWidths('Docs', null);
+  assert.equal(loadWidths('Docs'), null);
+  m.set('tb-list.widths.Docs', '{broken');
+  assert.equal(loadWidths('Docs'), null, 'broken storage is ignored');
+  saveWidths(false, { a: 1 });
+  assert.equal(m.size, 1, 'false keeps nothing');
+  delete globalThis.localStorage;
+  const wk = (key, more = {}) => widthKey({ key, shiftKey: false, metaKey: false, ctrlKey: false, altKey: false, ...more });
+  assert.equal(wk('ArrowRight'), 12);
+  assert.equal(wk('ArrowLeft', { shiftKey: true }), -48);
+  assert.equal(wk('Enter'), 'reset');
+  assert.equal(wk('Tab'), null);
+}
 
 console.log('tb-list: all tests passed');

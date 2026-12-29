@@ -47,6 +47,7 @@ To adopt in a Svelte app, copy `svelte/TbList.svelte`, `js/tb-list.js` and `js/t
 12. **Density**: `compact` (30px rows, the default) or `comfortable` (38px).
 13. **Row actions** go in the `actions` snippet, in the last column. Use 22px `tb-list-iconbtn` buttons, add `tb-list-hover` to show them only on hover or focus, and give each an `aria-label`. Anything an action does must also be reachable some other way (the detail panel or the bulk bar).
 14. **Accessible**: `role="grid"` with `aria-rowcount` and `aria-rowindex` (so virtual lists announce true positions), `aria-selected` and `aria-multiselectable` when selectable, labelled checkboxes ("Select Safeway"), labelled editors ("Category for Safeway"), and a visible focus ring on the row.
+15. **Column widths.** Columns fit their content until someone drags the edge of a header. From then on every column has a set width, the last one takes the room that is left, and the list scrolls sideways when they don't fit. Widths are kept on the computer under the list's `label` (or `remember`), so they are there next time. Double-clicking an edge puts every column back. From the keyboard, Tab to an edge: Left and Right move it 12px (48px with Shift), Enter puts every column back. While widths are set, cells cut what doesn't fit, so a `cell` snippet should shrink with an ellipsis, and its own `min-width` or `max-width` should apply only under `.tb-list-table:not([data-sized])`.
 
 ## Svelte
 
@@ -101,6 +102,7 @@ To adopt in a Svelte app, copy `svelte/TbList.svelte`, `js/tb-list.js` and `js/t
 | `density` | `'compact'` | Or `'comfortable'`. |
 | `virtual` | `'auto'` | `true`, `false` or `'auto'` (over 200 rows). |
 | `maxHeight` | none (virtual: `calc(100vh - 220px)`) | Height cap of the scroll box, which is what makes the header stick. |
+| `remember` | `label` | The name the column widths are kept under. Two lists in one app must not share it. `false` forgets them when the list closes. |
 | `rowClass`, `rowLabel`, `detailTitle` | | Extra row class; the name used in "Select …" labels (defaults to the first column's text); the detail panel title. |
 | `expanded` | `null` | Bindable key of a row whose `expand` snippet shows under it, full width (for example a split editor). |
 
@@ -151,6 +153,7 @@ Options are the Svelte props, with functions in place of snippets: `tools(el)`, 
 | `kind` | `'number'` or `'date'` start sorting high first. |
 | `align` | `'right'` for amounts and counts (tabular figures), `'center'`. |
 | `width` | A CSS length for the column, such as `'96px'` or `'20%'`. |
+| `max` | The widest text can stretch the column before it is cut (default 280px). Use it for a column that is usually blank or short, so one long value doesn't take the room from the others. |
 | `sortable`, `sortFirst`, `compare` | Turn sorting off, pick the first direction, or compare values yourself. |
 | `searchable` | `false` leaves the column out of search. |
 | `nowrap` | Default `true`: one line, cut with an ellipsis, full text in the tooltip. |
