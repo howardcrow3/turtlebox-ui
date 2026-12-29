@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.16.0 (draft)
+- Side sheet: Esc is ignored while the sheet sits inside an `inert` part of the page, so a sheet on a screen kept waiting behind another stays open. From Golden's way back.
 - List column widths (`docs/LIST.md`, rule 15): drag the edge of any header, in `TbList` and `mountList`. Widths are kept per list on the computer; double-click puts them back. New column field `max` keeps one long value from stretching a column. From Golden's Documents (Howard, 2026-12-28).
 - Card list: row amounts end exactly under the group total. Actions moved to the left of the amount, and the open arrow, which only shows on hover, no longer holds room open beside it. The group header starts on the same left edge as its cards.
 - Drop-downs (`select`) in the Design 2.0 skin draw their own box and arrow, so they match the fields beside them in every browser (WebKit drew its own corners, shade and double arrow). An app rule that recolours a select sets `background-color`, not `background`, or the arrow goes.
