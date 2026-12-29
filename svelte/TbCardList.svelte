@@ -1,12 +1,12 @@
 <!-- Turtlebox card list (v0.11). Grouped, softly raised cards for accounts, loans, goals and banks. Rules and API: docs/CARDS.md.
      Svelte 5. Copy this file, js/tb-cards.js and js/tb-cards.d.ts into one folder of the app, with css/cards.css. -->
 <script lang="ts" generics="T extends CardItem">
-  import { untrack, type Snippet } from 'svelte';
+  import { tick, untrack, type Snippet } from 'svelte';
   import { slide } from 'svelte/transition';
   import { flip } from 'svelte/animate';
   import { cubicOut } from 'svelte/easing';
   import {
-    barSegments, countText, hue, initials, itemLabel, moveBefore, moveKey, percent, progressTone, readState, sparkPath,
+    barSegments, countText, hue, initials, itemLabel, moveKey, moveToGap, percent, progressTone, readState, sparkPath,
     toggleClosed, tone, writeState,
     type CardGroup, type CardItem, type CardProgress, type Key, type Noun,
   } from './tb-cards.js';
@@ -22,6 +22,8 @@
     open = $bindable(null),
     onopen,
     onorder,
+    reorderItems = false,
+    onitemorder,
     loading = false,
     emptyTitle = 'Nothing here yet',
     emptyBody = '',
@@ -38,7 +40,8 @@
     /** Remembers which groups are closed and their order (localStorage). */
     storageKey?: string;
     collapsible?: boolean;
-    /** Lets people drag groups (or use arrow keys on the handle) to reorder them. */
+    /** Lets people drag groups (or use arrow keys on the handle) to reorder them. The list remembers
+     *  the order under `storageKey`, unless the app keeps it itself by taking `onorder`. */
     reorder?: boolean;
     /** 'large' makes the medallion 56px, for illustrated goals. */
     size?: 'default' | 'large';
@@ -46,7 +49,11 @@
     open?: Key | null;
     /** Called when a card is clicked or Enter is pressed on it (and there is no `detail`). */
     onopen?: (item: T) => void;
-    onorder?: (keys: string[]) => void;
+    /** The app keeps the order: `groups` comes back in it. A promise that fails puts the list back. */
+    onorder?: (keys: string[]) => unknown;
+    /** Lets people move cards within their group the same way. Needs `onitemorder`. */
+    reorderItems?: boolean;
+    onitemorder?: (group: string, keys: Key[]) => unknown;
     loading?: boolean;
     emptyTitle?: string;
     emptyBody?: string;
@@ -59,19 +66,31 @@
 
   const store = typeof localStorage === 'undefined' ? null : localStorage;
   const saved = untrack(() => readState(store, storageKey));
-  let order = $state<string[]>(saved.order);
+  const keeps = untrack(() => !onorder);
+  let order = $state<string[]>(keeps ? saved.order : []);
   let closed = $state<string[]>(saved.closed);
+  /** Cards just moved, by group, shown at once while the app saves them. */
+  let itemOrder = $state<Record<string, Key[]>>({});
   function remember() {
-    writeState(store, storageKey, { order, closed });
+    writeState(store, storageKey, { order: keeps ? order : [], closed });
   }
 
-  let shown = $derived.by(() => {
-    if (!reorder || !order.length) return groups;
-    const rank = (k: string) => {
-      const i = order.indexOf(k);
+  function inOrder<R>(rows: R[], keys: Key[] | undefined, keyOf: (r: R) => Key): R[] {
+    if (!keys?.length) return rows;
+    const rank = (r: R) => {
+      const i = keys.indexOf(keyOf(r));
       return i < 0 ? Number.MAX_SAFE_INTEGER : i;
     };
-    return [...groups].sort((a, b) => rank(a.key) - rank(b.key));
+    return [...rows].sort((a, b) => rank(a) - rank(b));
+  }
+  let shown = $derived(
+    inOrder(groups, reorder ? order : [], (g) => g.key).map((g) => ({ ...g, items: inOrder(g.items, itemOrder[g.key], (i) => i.key) })),
+  );
+  // Once the app's own order has caught up, it leads again.
+  $effect(() => {
+    const same = (now: Key[], moved: Key[]) => now.length === moved.length && now.every((k, i) => k === moved[i]);
+    if (!keeps && order.length && same(groups.map((g) => g.key), order)) order = [];
+    for (const g of groups) if (itemOrder[g.key] && same(g.items.map((i) => i.key), itemOrder[g.key])) delete itemOrder[g.key];
   });
   let total = $derived(groups.reduce((n, g) => n + g.items.length, 0));
 
@@ -83,9 +102,103 @@
   function setOrder(keys: string[]) {
     order = keys;
     remember();
-    onorder?.(keys);
+    Promise.resolve(onorder?.(keys)).catch(() => (order = []));
   }
-  let dragging = $state<string | null>(null);
+  function setItemOrder(group: string, keys: Key[]) {
+    itemOrder[group] = keys;
+    Promise.resolve(onitemorder?.(group, keys)).catch(() => delete itemOrder[group]);
+  }
+
+  // Moving a group, or a card within its group. Pointer events, not HTML drag and drop, which app
+  // windows can swallow. A line shows where it lands; nothing shifts until it is let go.
+  let root: HTMLElement;
+  let drag = $state<{ group: string; item: Key | null; at: number } | null>(null);
+  let said = $state('');
+  const keysOf = (group: string, item: Key | null): Key[] =>
+    item === null ? shown.map((g) => g.key) : (shown.find((g) => g.key === group)?.items.map((i) => i.key) ?? []);
+  const rowsOf = (group: string, item: Key | null): HTMLElement[] => {
+    const groupEls = [...root.children].filter((el): el is HTMLElement => el instanceof HTMLElement && 'group' in el.dataset);
+    if (item === null) return groupEls;
+    return [...(groupEls.find((el) => el.dataset.group === group)?.querySelectorAll<HTMLElement>('.tb-card') ?? [])];
+  };
+  function commit(group: string, item: Key | null, keys: Key[]) {
+    if (item === null) setOrder(keys as string[]);
+    else setItemOrder(group, keys);
+  }
+  let pointerY = 0;
+  let scroller: Element | null = null;
+  function grab(e: PointerEvent, group: string, item: Key | null) {
+    if (e.button > 0) return;
+    e.preventDefault();
+    const handle = e.currentTarget as HTMLElement;
+    handle.focus();
+    handle.setPointerCapture?.(e.pointerId);
+    pointerY = e.clientY;
+    scroller = root.parentElement;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    scroller ??= document.scrollingElement;
+    drag = { group, item, at: keysOf(group, item).indexOf(item ?? group) };
+    requestAnimationFrame(follow);
+  }
+  function aim() {
+    if (!drag) return;
+    const rows = rowsOf(drag.group, drag.item);
+    const i = rows.findIndex((el) => {
+      const r = el.getBoundingClientRect();
+      return pointerY < r.top + r.height / 2;
+    });
+    drag.at = i < 0 ? rows.length : i;
+  }
+  /** Scrolls while the pointer is near the top or bottom, to reach places out of sight. */
+  function follow() {
+    if (!drag) return;
+    if (scroller) {
+      const page = scroller === document.scrollingElement;
+      const r = scroller.getBoundingClientRect();
+      const [top, bottom] = page ? [0, window.innerHeight] : [r.top, r.bottom];
+      const by = pointerY < top + 48 ? -10 : pointerY > bottom - 48 ? 10 : 0;
+      if (by) {
+        scroller.scrollTop += by;
+        aim();
+      }
+    }
+    requestAnimationFrame(follow);
+  }
+  function letGo() {
+    const d = drag;
+    drag = null;
+    if (!d) return;
+    const keys = keysOf(d.group, d.item);
+    const next = moveToGap(keys, d.item ?? d.group, d.at);
+    if (next.some((k, i) => k !== keys[i])) commit(d.group, d.item, next);
+  }
+  async function step(e: KeyboardEvent, group: string, item: Key | null, name: string) {
+    if (e.key === 'Escape' && drag) {
+      e.preventDefault();
+      e.stopPropagation();
+      drag = null;
+      return;
+    }
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    const handle = e.currentTarget as HTMLElement;
+    const keys = keysOf(group, item);
+    const next = moveKey(keys, item ?? group, e.key === 'ArrowUp' ? -1 : 1);
+    if (next.every((k, i) => k === keys[i])) return;
+    commit(group, item, next);
+    said = `${name}, ${next.indexOf(item ?? group) + 1} of ${next.length}`;
+    // Moving the row in the page can drop the focus.
+    await tick();
+    handle.focus();
+  }
+  /** Where the line shows: before a row, or after the last one. None where nothing would move. */
+  function dropMark(group: string, item: Key | null, i: number, n: number): 'before' | 'after' | undefined {
+    if (!drag || (item === null) !== (drag.item === null) || (item !== null && group !== drag.group)) return undefined;
+    const from = keysOf(drag.group, drag.item).indexOf(drag.item ?? drag.group);
+    if (drag.at === from || drag.at === from + 1) return undefined;
+    if (drag.at === i) return 'before';
+    return drag.at === n && i === n - 1 ? 'after' : undefined;
+  }
 
   function activate(item: T) {
     if (detail) open = open === item.key ? null : item.key;
@@ -98,6 +211,23 @@
     return `--v:${s.fill}`;
   }
 </script>
+
+{#snippet grip(kind: string, group: string, item: Key | null, name: string)}
+  <span
+    class={kind}
+    role="button"
+    tabindex="0"
+    title="Drag to move, or use the arrow keys"
+    aria-label={`Move ${name}`}
+    onpointerdown={(e) => grab(e, group, item)}
+    onpointermove={(e) => {
+      pointerY = e.clientY;
+      aim();
+    }}
+    onpointerup={letGo}
+    onpointercancel={() => (drag = null)}
+    onkeydown={(e) => step(e, group, item, name)}>⋮⋮</span>
+{/snippet}
 
 {#snippet bar(p: CardProgress, label: string)}
   {@const seg = barSegments(p.value)}
@@ -117,7 +247,7 @@
   </div>
 {/snippet}
 
-<div class="tb-cards" class:tb-large={size === 'large'} role="region" aria-label={label} aria-busy={loading || undefined}>
+<div bind:this={root} class="tb-cards" class:tb-large={size === 'large'} class:tb-dragging={drag} role="region" aria-label={label} aria-busy={loading || undefined}>
   {#if loading && total === 0}
     <section class="tb-cards-group" aria-hidden="true">
       <div class="tb-cards-head"><span class="tb-cards-toggle"><span class="tb-cards-title">Loading…</span></span></div>
@@ -134,53 +264,21 @@
       {@render empty?.()}
     </div>
   {:else}
-    {#each shown as g (g.key)}
+    {#each shown as g, gi (g.key)}
       {@const isOpen = !collapsible || !closed.includes(g.key)}
       <section
         class="tb-cards-group"
-        class:tb-lifted={dragging === g.key}
+        class:tb-lifted={drag?.item === null && drag.group === g.key}
+        data-drop={dropMark(g.key, null, gi, shown.length)}
         class:tb-inverse={g.inverse}
         aria-label={g.title}
         data-group={g.key}
         style={g.color ? `--spark:${g.color}` : undefined}
         animate:flip={{ duration: 260, easing: cubicOut }}
-        ondragover={reorder
-          ? (e) => {
-              e.preventDefault();
-              if (dragging && dragging !== g.key) order = moveBefore(shown.map((x) => x.key), dragging, g.key);
-            }
-          : undefined}
-        ondrop={reorder
-          ? (e) => {
-              e.preventDefault();
-              dragging = null;
-              setOrder(order);
-            }
-          : undefined}
       >
         <header class="tb-cards-head">
           {#if reorder}
-            <span
-              class="tb-cards-handle"
-              draggable="true"
-              role="button"
-              tabindex="0"
-              title="Drag to reorder, or use the arrow keys"
-              aria-label={`Move ${g.title}`}
-              ondragstart={(e) => {
-                dragging = g.key;
-                e.dataTransfer?.setData('text/plain', g.key);
-              }}
-              ondragend={() => {
-                dragging = null;
-                setOrder(order.length ? order : shown.map((x) => x.key));
-              }}
-              onkeydown={(e) => {
-                if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-                  e.preventDefault();
-                  setOrder(moveKey(shown.map((x) => x.key), g.key, e.key === 'ArrowUp' ? -1 : 1));
-                }
-              }}>⋮⋮</span>
+            {@render grip('tb-cards-handle', g.key, null, g.title)}
           {/if}
           <button
             type="button"
@@ -211,7 +309,7 @@
               <p class="tb-cards-empty-row">{g.emptyText ?? 'Nothing in this group yet.'}</p>
             {:else}
               <ul class="tb-cards-list" aria-label={g.title}>
-                {#each g.items as item (item.key)}
+                {#each g.items as item, ii (item.key)}
                   {@const opened = detail && open === item.key}
                   <li
                     class="tb-card"
@@ -219,7 +317,10 @@
                     class:tb-muted={item.muted}
                     class:tb-openable={openable}
                     class:tb-no-amount={!item.amount && !item.amountNote}
+                    class:tb-lifted={drag?.item === item.key}
+                    data-drop={dropMark(g.key, item.key, ii, g.items.length)}
                     data-key={item.key}
+                    animate:flip={{ duration: 200, easing: cubicOut }}
                   >
                     {#if openable}
                       <button
@@ -230,6 +331,7 @@
                         onclick={() => activate(item)}
                       ></button>
                     {/if}
+                    {#if reorderItems && g.items.length > 1}{@render grip('tb-card-handle', g.key, item.key, item.title)}{/if}
                     {#if lead}
                       <span class="tb-card-lead tb-plain">{@render lead(item)}</span>
                     {:else if item.image}
@@ -276,4 +378,5 @@
       </section>
     {/each}
   {/if}
+  {#if reorder || reorderItems}<span class="tb-cards-said" aria-live="polite">{said}</span>{/if}
 </div>
