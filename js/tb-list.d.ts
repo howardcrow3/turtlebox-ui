@@ -29,6 +29,8 @@ export interface Column<T = unknown> {
   searchable?: boolean;
   /** A CSS length for the column, such as '96px' or '20%'. */
   width?: string;
+  /** The widest text can stretch the column before it is cut, such as '140px'. Default 280px. Dragging can go wider. */
+  max?: string;
   /** Keep the text on one line and cut it with an ellipsis. Default true. */
   nowrap?: boolean;
   /** Hidden columns still search and sort. */
@@ -95,3 +97,12 @@ export interface Group<T = unknown> {
 }
 export function groupActive<T>(group: Group<T> | null | undefined, sort: Sort | null | undefined): boolean;
 export function groupRuns<T>(rows: readonly T[], by: (row: T) => string): { key: string; start: number; rows: T[] }[];
+
+export type Widths = Record<string, number>;
+export const MIN_COLUMN: number;
+export function startWidths(columns: readonly Column<never>[], saved: Widths | null, measured: Widths): Widths;
+export function resizeColumn(widths: Widths, id: string, px: number): Widths;
+export function widthPlan(columns: readonly Column<never>[], saved: Widths | null, extra?: { pick?: boolean; acts?: boolean }): { cols: (number | null)[]; min: number } | null;
+export function loadWidths(name: string | false): Widths | null;
+export function saveWidths(name: string | false, widths: Widths | null): void;
+export function widthKey(e: { key: string; shiftKey: boolean; metaKey: boolean; ctrlKey: boolean; altKey: boolean }): number | 'reset' | null;

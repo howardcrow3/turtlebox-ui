@@ -163,4 +163,28 @@ assert.equal($('.tb-list-count').textContent, '5,000 transactions');
 assert.equal($$('.tb-list-spacer').length, 1);
 list.destroy();
 
+// Column widths: drag an edge, kept for the next time, double-click puts them back
+const kept = new Map();
+globalThis.localStorage = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v), removeItem: (k) => kept.delete(k) };
+const wopts = { rows, columns, label: 'Widths', noun: 'transaction' };
+list = mountList(root, wopts);
+const edgeOf = (name) => $(`[aria-label="Width of ${name}"]`);
+const point = (el, type, x) => el.dispatchEvent(new MouseEvent(type, { bubbles: true, clientX: x, button: 0 }));
+assert.equal($$('.tb-list-edge').length, 2, 'every column but the last');
+assert.equal($('colgroup'), null);
+const e1 = edgeOf('Payee');
+point(e1, 'pointerdown', 100); point(e1, 'pointermove', 160); point(e1, 'pointerup', 160);
+assert.deepEqual($$('col').map((c) => c.style.width), ['200px', '140px', '']);
+assert.equal(JSON.parse(kept.get('tb-list.widths.Widths')).payee, 200);
+assert.equal($$('th')[0].getAttribute('aria-sort'), 'none', 'dragging does not sort');
+list.destroy();
+list = mountList(root, wopts);
+assert.equal($$('col')[0].style.width, '200px', 'there next time');
+key(edgeOf('Payee'), 'ArrowRight');
+assert.equal($$('col')[0].style.width, '212px');
+point(edgeOf('Payee'), 'dblclick', 0);
+assert.equal($('colgroup'), null);
+assert.equal(kept.size, 0);
+list.destroy();
+
 console.log('tb-list-dom: all tests passed');

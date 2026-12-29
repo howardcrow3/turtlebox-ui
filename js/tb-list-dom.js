@@ -12,6 +12,7 @@
 import {
   ROW_HEIGHT, VIRTUAL_THRESHOLD, ariaSort, cellText, columnValue, countText, keyAction, listState, moveIndex, nextSort,
   plural, pruneSelection, scrollToIndex, selectRange, sortRows, selectedText, selectionState, toggleAll, toggleKey, viewRows, windowRange,
+  MIN_COLUMN, loadWidths, resizeColumn, saveWidths, startWidths, widthKey, widthPlan,
 } from './tb-list.js';
 
 let uid = 0;
@@ -34,7 +35,7 @@ const many = (n) => (typeof n === 'string' ? `${n}s` : n.many);
 const DEFAULTS = {
   rows: [], columns: [], key: (r) => r.id, label: 'List', noun: 'row', sort: null, query: '', search: true, filter: null, match: null,
   selectable: false, selected: new Set(), open: null, onopen: null, onedit: null, onclearfilters: null, onretry: null,
-  loading: false, error: '', emptyTitle: null, emptyBody: '', density: 'compact', virtual: 'auto', maxHeight: null,
+  loading: false, error: '', emptyTitle: null, emptyBody: '', density: 'compact', virtual: 'auto', maxHeight: null, remember: null,
   rowClass: null, rowLabel: null, detailTitle: null, tools: null, bulk: null, empty: null, detail: null, actions: null,
   onchange: null,
 };
@@ -45,6 +46,8 @@ export function mountList(root, options) {
   const id = `tb-list-dom-${++uid}`;
   let active = null, anchor = null, scrollTop = 0;
   let shown = [], keys = [];
+  const widthsName = () => o.remember ?? o.label;
+  let widths = loadWidths(widthsName());
 
   const count = h('span', { class: 'tb-list-count', role: 'status', 'aria-live': 'polite' });
   const searchBox = h('input', { type: 'search', 'aria-controls': id });
@@ -55,6 +58,7 @@ export function mountList(root, options) {
   const bulkEl = h('div', { class: 'tb-list-bulk', role: 'region' });
   const head = h('thead');
   const body = h('tbody');
+  const colgroup = h('colgroup');
   const table = h('table', { id, class: 'tb-list-table', role: 'grid' }, head, body);
   const scroller = h('div', { class: 'tb-list-scroll' }, table);
   const aside = h('aside', { class: 'tb-list-detail' });
@@ -154,20 +158,79 @@ export function mountList(root, options) {
       box.disabled = keys.length === 0;
       if (box.disabled) box.title = `No ${many(o.noun)} to select`;
       box.addEventListener('change', () => set({ selected: toggleAll(o.selected, keys, box.checked) }));
-      tr.append(h('th', { class: 'tb-list-pick', scope: 'col' }, box));
+      tr.append(h('th', { class: 'tb-list-pick', scope: 'col', 'data-col': '#pick' }, box));
     }
-    for (const c of cols()) {
-      const th = h('th', { scope: 'col', class: c.align === 'right' ? 'tb-list-r' : c.align === 'center' ? 'tb-list-c' : null });
-      if (c.width) th.style.width = c.width;
+    const drawn = cols();
+    for (const c of drawn) {
+      const th = h('th', { scope: 'col', 'data-col': c.id, 'aria-label': c.label, class: c.align === 'right' ? 'tb-list-r' : c.align === 'center' ? 'tb-list-c' : null });
+      if (c.width && !widths) th.style.width = c.width;
       if (c.sortable === false) th.textContent = c.label;
       else {
         th.setAttribute('aria-sort', ariaSort(o.sort, c));
         th.append(h('button', { type: 'button', class: 'tb-list-sort', text: c.label, onclick: () => set({ sort: nextSort(o.sort, c) }) }));
       }
+      if (c !== drawn[drawn.length - 1]) th.append(edge(c));
       tr.append(th);
     }
-    if (o.actions) tr.append(h('th', { class: 'tb-list-acts', scope: 'col' }, h('span', { class: 'tb-list-sr', text: 'Actions' })));
+    if (o.actions) tr.append(h('th', { class: 'tb-list-acts', scope: 'col', 'data-col': '#acts' }, h('span', { class: 'tb-list-sr', text: 'Actions' })));
     head.replaceChildren(tr);
+    applyWidths();
+  }
+
+  // Column widths: sized by content until an edge is dragged, then set for every column and kept.
+  function applyWidths() {
+    const plan = widthPlan(cols(), widths, { pick: !!o.selectable, acts: !!o.actions });
+    if (!plan) {
+      delete table.dataset.sized;
+      table.style.width = '';
+      colgroup.remove();
+      return;
+    }
+    table.dataset.sized = 'true';
+    table.style.width = `max(100%, ${plan.min}px)`;
+    colgroup.replaceChildren(...plan.cols.map((w) => h('col', { style: w == null ? {} : { width: `${w}px` } })));
+    if (!colgroup.isConnected) table.prepend(colgroup);
+    for (const el of head.querySelectorAll('.tb-list-edge')) { const w = widths[el.parentElement.dataset.col]; if (w) el.setAttribute('aria-valuenow', String(w)); }
+  }
+  const headWidth = (col) => [...head.querySelectorAll('th')].find((th) => th.dataset.col === col)?.getBoundingClientRect().width ?? 0;
+  function sizeFrom(col) {
+    const base = startWidths(cols(), widths, Object.fromEntries(['#pick', ...cols().map((c) => c.id), '#acts'].map((c) => [c, headWidth(c)])));
+    return { base, from: headWidth(col) || base[col] };
+  }
+  function setWidths(next, keep = true) {
+    widths = next;
+    if (keep) saveWidths(widthsName(), widths);
+    if (widths) applyWidths(); else drawHead();
+  }
+  function edge(c) {
+    let drag = null;
+    const up = () => { if (drag?.moved) saveWidths(widthsName(), widths); drag = null; delete el.dataset.dragging; };
+    const el = h('span', {
+      class: 'tb-list-edge', role: 'separator', tabindex: 0, 'aria-orientation': 'vertical', 'aria-label': `Width of ${c.label}`, 'aria-valuemin': MIN_COLUMN,
+      title: 'Drag to change the width. Double-click to put every column back.',
+      onpointerdown: (e) => { if (e.button !== 0) return; e.preventDefault(); el.setPointerCapture?.(e.pointerId); drag = { x: e.clientX, ...sizeFrom(c.id), moved: false }; },
+      onpointermove: (e) => {
+        if (!drag || (!drag.moved && Math.abs(e.clientX - drag.x) < 3)) return;
+        drag.moved = true;
+        el.dataset.dragging = 'true';
+        setWidths(resizeColumn(drag.base, c.id, drag.from + e.clientX - drag.x), false);
+      },
+      onpointerup: up, onpointercancel: up,
+      ondblclick: () => setWidths(null),
+      onkeydown: (e) => {
+        const by = widthKey(e);
+        if (by == null) return;
+        e.preventDefault();
+        if (by === 'reset') {
+          setWidths(null);
+          [...head.querySelectorAll('th')].find((th) => th.dataset.col === c.id)?.querySelector('.tb-list-edge')?.focus();
+          return;
+        }
+        const { base, from } = sizeFrom(c.id);
+        setWidths(resizeColumn(base, c.id, from + by));
+      },
+    });
+    return el;
   }
 
   function message(phase, filtered) {
@@ -235,6 +298,7 @@ export function mountList(root, options) {
     for (const c of cols()) {
       const plain = c.nowrap !== false && !c.edit && !c.render;
       const td = h('td', { class: [c.align === 'right' ? 'tb-list-r' : c.align === 'center' ? 'tb-list-c' : '', plain ? 'tb-list-nowrap' : ''].filter(Boolean).join(' ') || null });
+      if (c.max) td.style.setProperty('--tb-list-cell-max', c.max);
       if (c.render) c.render(td, row);
       else if (c.edit && o.onedit) td.append(editor(c, row));
       else { td.textContent = cellText(c, row); if (plain) td.title = td.textContent; }

@@ -123,3 +123,16 @@ select.tb-list-edit{appearance:auto;-webkit-appearance:auto;padding-right:2px;ba
 .tb-list-row.tb-list-just td{animation:tb-list-just 1.6s ease-out}
 @keyframes tb-list-just{from{background:color-mix(in srgb,var(--ok,#2f7a4a) 18%,transparent)}}
 @media (prefers-reduced-motion:reduce){.tb-list-row.tb-list-just td{animation:none}}
+/* Column widths. The edge of each header drags; from then on the table has set widths (data-sized)
+   and cells cut what doesn't fit. A cell being edited isn't cut, so its focus ring and menu show. */
+.tb-list-edge{position:absolute;top:0;right:0;z-index:2;width:9px;height:100%;cursor:col-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.tb-list-edge::after{content:"";position:absolute;right:0;top:25%;bottom:25%;width:1px;background:var(--line)}
+.tb-list-table thead:hover .tb-list-edge::after{background:var(--control)}
+.tb-list-table .tb-list-edge:hover::after,.tb-list-edge[data-dragging="true"]::after,.tb-list-edge:focus-visible::after{top:0;bottom:0;width:2px;background:var(--accent)}
+.tb-list-edge:focus{outline:none}
+.tb-list-table[data-sized="true"]{table-layout:fixed}
+.tb-list-table[data-sized="true"] thead th:not(.tb-list-acts){overflow:hidden;text-overflow:ellipsis}
+.tb-list-table[data-sized="true"] .tb-list-sort{max-width:100%}
+.tb-list-table[data-sized="true"] .tb-list-row td{max-width:none}
+.tb-list-table[data-sized="true"] .tb-list-row td:not(.tb-list-pick,.tb-list-acts,:focus-within){overflow:hidden;text-overflow:ellipsis}
+.tb-list-table[data-sized="true"] .tb-list-edit{min-width:0}
