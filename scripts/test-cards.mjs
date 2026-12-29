@@ -1,7 +1,7 @@
 // Run: node scripts/test-cards.mjs
 import assert from 'node:assert/strict';
 import {
-  clamp01, tone, barSegments, progressTone, percent, initials, hue, countText, sum, groupItems, moveKey, moveBefore, toggleClosed,
+  clamp01, tone, barSegments, progressTone, percent, initials, hue, countText, sum, groupItems, moveKey, moveBefore, moveToGap, toggleClosed,
   readState, writeState, itemLabel,
 } from '../js/tb-cards.js';
 
@@ -53,6 +53,12 @@ assert.deepEqual(moveKey(['a', 'b'], 'x', 1), ['a', 'b']);
 assert.deepEqual(moveBefore(['a', 'b', 'c'], 'c', 'a'), ['c', 'a', 'b']);
 assert.deepEqual(moveBefore(['a', 'b', 'c'], 'a', 'c'), ['b', 'c', 'a']);
 assert.deepEqual(moveBefore(['a', 'b'], 'a', 'a'), ['a', 'b']);
+assert.deepEqual(moveToGap(['a', 'b', 'c'], 'c', 0), ['c', 'a', 'b'], 'to the front');
+assert.deepEqual(moveToGap(['a', 'b', 'c'], 'a', 3), ['b', 'c', 'a'], 'to the end');
+assert.deepEqual(moveToGap([1, 2, 3], 1, 2), [2, 1, 3], 'down past one, with number keys');
+assert.deepEqual(moveToGap(['a', 'b', 'c'], 'b', 1), ['a', 'b', 'c'], 'the gap above it changes nothing');
+assert.deepEqual(moveToGap(['a', 'b', 'c'], 'b', 2), ['a', 'b', 'c'], 'nor the gap below it');
+assert.deepEqual(moveToGap(['a', 'b'], 'x', 0), ['a', 'b']);
 assert.deepEqual(toggleClosed(['a'], 'a'), []);
 assert.deepEqual(toggleClosed([], 'a'), ['a']);
 

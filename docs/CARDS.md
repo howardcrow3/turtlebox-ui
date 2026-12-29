@@ -35,7 +35,9 @@ Rules: a raised thing is `background: var(--raised); box-shadow: var(--sheen), v
 - **Right edge**: the amount is always last, so every amount ends exactly under the group total, whatever actions each row has. Actions go to its left. The open arrow shows on hover in the card's right padding and takes no room. Rows of a group share their columns (subgrid), so actions and sparklines line up too.
 - **Open**: with a `detail` snippet, clicking a card or pressing Enter opens its detail in place, in a sunken well. Without one, `onopen(item)` gets the item. One stretched button covers the card, so the whole card is a target and actions stay separate buttons.
 - **Sizes**: `size="large"` makes the medallion 56px for illustrated goals.
-- **Reorder**: `reorder` shows a grip on group hover; drag, or arrow keys on the grip. `storageKey` remembers order and closed groups.
+- **Reorder groups**: `reorder` shows a grip on group hover; drag it, or use the arrow keys on it. The list remembers the order under `storageKey`, with the closed groups. When the app keeps the order itself (in its database, shared with other screens), take `onorder(keys)` and give `groups` back in that order: the list then stores no order of its own.
+- **Reorder cards**: `reorderItems` with `onitemorder(group, keys)` does the same for the cards of a group, with a grip in the card's left padding. A card can't be dragged into another group, and a group of one has no grip.
+- **How a move behaves**: a line shows where it will land and nothing shifts until it is let go. The window scrolls near its top and bottom edge, and Esc cancels. The new order shows at once; if `onorder` or `onitemorder` returns a promise that fails, the list goes back, and the app says why. Dragging uses pointer events, never HTML drag and drop, which app windows (Tauri) can swallow. Test it in a real browser: jsdom can't tell that a grip is covered by something else.
 - **States**: `loading` shows three skeleton cards. No groups shows a sunken empty panel with `emptyTitle`, `emptyBody` and the `empty` snippet (a button). An empty group keeps its header and shows `emptyText`.
 
 ## Tones
@@ -44,4 +46,4 @@ Rules: a raised thing is `background: var(--raised); box-shadow: var(--sheen), v
 
 ## Accessibility
 
-Region labelled by `label`; each group is a labelled section with a list. The card button's name reads the whole row ("Visa, 22.99% APR, $1,200.00 owed, Pay first"). Bars are `role="progressbar"` with `aria-valuetext`. Group toggles have `aria-expanded`. Motion is dropped under `prefers-reduced-motion`.
+Region labelled by `label`; each group is a labelled section with a list. The card button's name reads the whole row ("Visa, 22.99% APR, $1,200.00 owed, Pay first"). Bars are `role="progressbar"` with `aria-valuetext`. Group toggles have `aria-expanded`. Grips are buttons named "Move Visa"; a move with the arrow keys keeps the focus and is read out ("Visa, 2 of 5"). Motion is dropped under `prefers-reduced-motion`.

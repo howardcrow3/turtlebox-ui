@@ -111,6 +111,15 @@ export function moveKey(keys, key, by) {
   return out;
 }
 
+/** Moves `key` into the gap `at` (0 is before the first, keys.length after the last); returns a new array. */
+export function moveToGap(keys, key, at) {
+  const from = keys.indexOf(key);
+  if (from < 0) return [...keys];
+  const out = keys.filter((k) => k !== key);
+  out.splice(at > from ? at - 1 : at, 0, key);
+  return out;
+}
+
 /** Puts `key` where `target` is (drag and drop); returns a new array. */
 export function moveBefore(keys, key, target) {
   if (key === target || !keys.includes(key) || !keys.includes(target)) return [...keys];

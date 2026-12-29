@@ -37,9 +37,26 @@
 .tb-cards-head { display: flex; align-items: center; gap: 6px; min-height: 54px; padding: 4px 20px 0 8px; }
 .tb-cards-handle {
   cursor: grab; color: var(--muted); opacity: 0; font-size: 11px; letter-spacing: -2px; padding: 4px; border-radius: 4px;
-  transition: opacity .15s; user-select: none;
+  transition: opacity .15s; user-select: none; touch-action: none;
 }
-.tb-cards-group:hover .tb-cards-handle, .tb-cards-handle:focus-visible { opacity: 1; }
+.tb-cards-group:hover .tb-cards-handle, .tb-cards-handle:focus-visible, .tb-lifted .tb-cards-handle { opacity: 1; }
+/* A card's own handle sits in its left padding, so rows look the same with and without one. */
+.tb-cards .tb-card > .tb-card-handle {
+  position: absolute; left: -4px; top: 10px; width: 16px; height: var(--tb-lead, 40px); display: grid; place-items: center; pointer-events: auto;
+  cursor: grab; color: var(--muted); opacity: 0; font-size: 11px; line-height: 1; letter-spacing: -3px; border-radius: 4px;
+  transition: opacity .15s; user-select: none; touch-action: none;
+}
+.tb-cards :is(.tb-card:hover, .tb-card.tb-lifted) > .tb-card-handle, .tb-cards .tb-card > .tb-card-handle:focus-visible { opacity: 1; }
+:is(.tb-card-handle, .tb-cards-handle):focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.tb-cards.tb-dragging, .tb-cards.tb-dragging * { cursor: grabbing; }
+.tb-card.tb-lifted { background: var(--raised-2); box-shadow: var(--sheen), var(--elev-2), 0 0 0 2px var(--accent); z-index: 2; }
+/* Where a moved group or card will land. */
+[data-drop]::after { content: ""; position: absolute; left: 8px; right: 8px; height: 3px; border-radius: 2px; background: var(--accent); z-index: 3; pointer-events: none; }
+.tb-card[data-drop="before"]::after { top: -4px; }
+.tb-card[data-drop="after"]::after { bottom: -4px; }
+.tb-cards-group[data-drop="before"]::after { top: -11px; }
+.tb-cards-group[data-drop="after"]::after { bottom: -11px; }
+.tb-cards-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tb-cards .tb-cards-toggle, .tb-cards .tb-cards-toggle:hover {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 50px;
   padding-left: 10px; cursor: pointer; font-size: 13px; color: var(--body); border-radius: var(--r-md);

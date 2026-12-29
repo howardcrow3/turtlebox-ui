@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.16.0 (draft)
+- Card list: cards can be moved within their group (`reorderItems`, `onitemorder`), and an app can keep the order itself by taking `onorder`. Dragging now uses pointer events with a line where the item lands, scrolling at the edges, Esc to cancel, arrow keys and a spoken position (`docs/CARDS.md`). New `moveToGap` in `js/tb-cards.js`. `onorder` used to be told about an order the list also stored; now the app that takes it owns the order. From Golden's All accounts (Howard, 2026-12-28).
 - Side sheet: Esc is ignored while the sheet sits inside an `inert` part of the page, so a sheet on a screen kept waiting behind another stays open. From Golden's way back.
 - List column widths (`docs/LIST.md`, rule 15): drag the edge of any header, in `TbList` and `mountList`. Widths are kept per list on the computer; double-click puts them back. New column field `max` keeps one long value from stretching a column. From Golden's Documents (Howard, 2026-12-28).
 - Card list: row amounts end exactly under the group total. Actions moved to the left of the amount, and the open arrow, which only shows on hover, no longer holds room open beside it. The group header starts on the same left edge as its cards.
