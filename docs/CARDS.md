@@ -2,6 +2,9 @@
 
 One pattern for every list of typed things a person owns or owes: accounts (Net worth, Investments, Banks), loans, goals. A plain table is for many rows of the same shape (transactions, jobs, files: use the List, `docs/LIST.md`). A card list is for a few dozen things that each deserve a picture, a status and a bar.
 
+
+A card's title goes on to a second line before it is cut, so two accounts whose names differ only at the end can be told apart.
+
 ## Depth tokens (tokens.json 0.3)
 
 Depth comes from layered shades and very soft shadows, never hard outlines (Howard's reference, 2026-12-17). Use these on any screen, not just card lists.

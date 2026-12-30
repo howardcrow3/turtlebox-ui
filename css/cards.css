@@ -136,7 +136,8 @@
 .tb-cards.tb-large .tb-card-lead img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 .tb-cards.tb-large .tb-card-lead > svg:not(.tb-icon) { width: 100%; height: 100%; }
 .tb-card-main { grid-area: main; display: grid; gap: 3px; min-width: 0; }
-.tb-card-title { color: var(--ink); font-weight: 550; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A long name goes on to a second line before it is cut: a name's end is often what tells two apart. */
+.tb-card-title { color: var(--ink); font-weight: 550; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .tb-card-details { display: flex; align-items: center; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tb-card-details .tb-chip { margin-right: 8px; }
 .tb-card-details > span:not(.tb-chip) + span::before { content: "·"; margin: 0 6px; opacity: .7; }
