@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.16.0 (draft)
+- Switch (`docs/SWITCH.md`): `css/switch.css` draws any `<input type="checkbox" role="switch">` as a slider, light, dark and high contrast, with `.tb-switch-row` for a setting on its own line. Everything that is on or off uses it; picking from a list and agreeing stay checkboxes. First used by Golden (Howard, 2026-12-30).
 - Category picker: an item can carry `also`, other words that find it ("Paycheck" and "Salary" find Net pay). From Golden, 2026-12-30.
 - Search boxes: every `input[type="search"]` in the Design 2.0 skin, and the list's own, has a magnifying glass and the hint "Search", nothing more. The category picker's hint is "Search" too. From Golden (Howard, 2026-12-29).
 - Split button (`docs/SPLIT-BUTTON.md`): `svelte/TbSplitButton.svelte`, `css/split-button.css`, `js/tb-split-button.js` (tested by `scripts/test-split-button.mjs`). The usual action plus an arrow with the other ways to do it, with full keyboard support. First used by Golden's Add buttons, which gained Upload a statement (Howard, 2026-12-29).
