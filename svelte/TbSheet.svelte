@@ -2,8 +2,19 @@
      from the right while the screen beside it stays usable. Title is the thing's name, the save state
      sits beside it, Esc or ✕ closes. Everything inside autosaves (tb-autosave.svelte.js); no Save button.
      Svelte 5. Copy this file and TbIcon.svelte (with tb-icon.js, tb-icons.js) into one folder, with css/sheet.css. -->
+<script module lang="ts">
+  /** Every sheet that is open, the newest last. */
+  const open: { el: () => HTMLElement | null; close: () => void }[] = [];
+  /** Whether the last click was inside a sheet: what it opens goes on top of that sheet. */
+  let fromSheet = false;
+  if (typeof window !== 'undefined')
+    window.addEventListener('click', (e) => (fromSheet = Boolean((e.target as Element | null)?.closest?.('.tb-sheet'))), true);
+  /** On a screen kept out of sight behind another. */
+  const away = (el: HTMLElement | null) => Boolean(el?.closest('[inert]'));
+</script>
+
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
   import TbIcon from './TbIcon.svelte';
   import { saveStateText, type SaveState } from './tb-autosave.js';
 
@@ -16,6 +27,8 @@
     onretry,
     onclose,
     testid = 'side-sheet',
+    wide = false,
+    alone = true,
     children,
     footer,
   }: {
@@ -29,23 +42,37 @@
     onretry?: () => void;
     onclose: () => void;
     testid?: string;
+    /** 600px instead of 420, for a long form; "table" is 860px, for a table that is edited. */
+    wide?: boolean | "table";
+    /** Opening something else from the screen closes this one. Off for a panel read beside others, such as help. */
+    alone?: boolean;
     children: Snippet;
     footer?: Snippet;
   } = $props();
 
   let el = $state<HTMLElement | null>(null);
+  // One thing at a time: a sheet opened from the screen takes the place of the one there, and a
+  // sheet opened from a sheet goes on top of it. Esc closes only the one on top.
   $effect(() => {
+    const me = { el: () => el, close: () => { if (alone) onclose(); } };
+    untrack(() => {
+      if (alone && !fromSheet) for (const o of [...open]) if (!away(o.el())) o.close();
+      open.push(me);
+    });
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      // On a screen kept out of sight behind another: not this sheet's Esc.
-      if (el?.closest('[inert]')) return;
+      if (away(el) || open.filter((o) => !away(o.el())).at(-1) !== me) return;
       // Esc inside an open suggestion list or menu belongs to that first.
       const t = e.target as HTMLElement | null;
       if (t?.closest("[role='listbox'],[role='menu']")) return;
+      e.preventDefault();
       onclose();
     };
     window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
+    return () => {
+      window.removeEventListener('keydown', key);
+      open.splice(open.indexOf(me), 1);
+    };
   });
   // Focus the first field when it opens.
   $effect(() => {
@@ -53,7 +80,7 @@
   });
 </script>
 
-<div class="tb-sheet" role="dialog" aria-modal="false" aria-labelledby={`${testid}-title`} data-testid={testid} bind:this={el}>
+<div class="tb-sheet" class:tb-wide={!!wide} class:tb-table={wide === "table"} role="dialog" aria-modal="false" aria-labelledby={`${testid}-title`} data-testid={testid} bind:this={el}>
   <header class="tb-sheet-head">
     {#if icon}<span class="tb-sheet-tile"><TbIcon name={icon} size={18} /></span>{/if}
     <div class="tb-sheet-title">
@@ -63,8 +90,8 @@
     <span class="tb-save-tag" data-state={saveState} role="status" data-testid={`${testid}-state`}>{saveStateText(saveState)}</span>
     <button type="button" class="tb-sheet-x" aria-label="Close" onclick={onclose}><TbIcon name="x" size={16} /></button>
   </header>
-  {#if saveState === 'error' && error}
-    <p class="tb-sheet-err" role="alert">{error}{#if onretry} <button type="button" class="link" onclick={onretry}>Try again</button>{/if}</p>
+  {#if error}
+    <p class="tb-sheet-err" role="alert">{error}{#if onretry && saveState === 'error'} <button type="button" class="link" onclick={onretry}>Try again</button>{/if}</p>
   {/if}
   <div class="tb-sheet-body">{@render children()}</div>
   {#if footer}<footer class="tb-sheet-foot">{@render footer()}</footer>{/if}

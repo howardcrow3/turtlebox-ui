@@ -36,6 +36,9 @@ In one line: **whatever you open to edit or add opens in the side sheet on the r
 - Slides in from the right, about 420px wide, 12px from the window edges, `--canvas` background, `--sheen, --elev-3`, 20px radius. The screen beside it stays visible and usable, and updates live.
 - Header: icon tile, the thing's name as the title (a "New mortgage" placeholder until it has one), a one-line subtitle, the save status tag, and ✕. `Esc` closes.
 - Common fields first, Advanced folded at the bottom, Delete in the footer.
+- Three widths: 420px; `wide` (600px) for a long form or a form with two columns; `wide="table"` (860px) for a table that is edited, such as a column for each stage of life. Nothing inside may be wider than the sheet; a table that can grow scrolls sideways on its own.
+- One at a time. A sheet opened from the screen takes the place of the one there. A sheet opened from inside a sheet goes on top of it, and `Esc` or ✕ closes only the one on top. `alone={false}` is for a panel that is read beside others, such as help: it neither closes another sheet nor is closed by one.
+- An app keeps the sheet at the end of `<body>`, so no card or scrolling part of the screen can cut it off. Typing in it then never reaches a form it was opened from, so autosave handlers go on an element inside the sheet.
 - It opens from the screen's **+ Add** button (a new item) and from clicking any row (that item). One form per kind of thing, wherever it is opened from.
 - A sheet may offer a document for that one item (Upload mortgage statement). Bulk import never lives in a sheet.
 
@@ -77,7 +80,7 @@ Risky changes that can't be undone (erasing all data, sending something outside 
 | --- | --- |
 | `js/tb-autosave.js` (+ `.d.ts`) | Framework-free `Autosave`: `schedule()` for typing, `schedule(true)` for choices, `flush()` on close, `draft()` for a new item that isn't valid yet, `pending`, `onchange(state, error)`. `save` resolving to `false` keeps a draft; throwing sets the error. `saveStateText(state)` gives the tag words. Tests: `scripts/test-autosave.mjs`. |
 | `svelte/tb-autosave.svelte.js` | The same class for Svelte 5, with `state` and `error` as reactive state. Copy it with `svelte/tb-autosave.js` (a re-export of `js/tb-autosave.js`; in an app copy the real file under that name). |
-| `svelte/TbSheet.svelte`, `css/sheet.css` | The side sheet: `title`, `sub`, `icon`, `saveState`, `error`, `onretry`, `onclose`, `testid`, `children`, `footer` snippet. Esc closes unless a listbox or menu has focus; the first field gets focus. Plain-HTML apps use the `.tb-sheet` classes documented at the top of `css/sheet.css`. |
+| `svelte/TbSheet.svelte`, `css/sheet.css` | The side sheet: `title`, `sub`, `icon`, `saveState`, `error`, `onretry`, `onclose`, `testid`, `children`, `footer` snippet. `wide` and `alone` as above. Esc closes the top sheet unless a listbox or menu has focus; an `error` shows whenever there is one, with Try again when the save failed; the first field gets focus. Plain-HTML apps use the `.tb-sheet` classes documented at the top of `css/sheet.css`. |
 | `svelte/TbList.svelte` `newRow` | The blank row (`docs/LIST.md`). |
 
 ```svelte
