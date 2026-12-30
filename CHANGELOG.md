@@ -5,6 +5,7 @@
 - Pattern register: `patterns/patterns.json` and the page written from it, `docs/PATTERNS.md`.
 - Design check: `js/tb-design-check.js` and `scripts/design-check.mjs` find Save buttons, hand-made dialogs, editors that open in a fold-out or under a row, browser alert boxes, colours written into a screen, drawn outlines, capital-letter labels, home-made switches and segmented controls, and long search hints. A baseline lets old places be.
 - `scripts/sync-app.mjs` copies shared files into an app with their fingerprints, so an app notices an edit made to its copy.
+- Side sheet: `wide` (600px, or `"table"` for 860px), sheets that open on top of the sheet they came from with Esc closing only the top one, `alone` for a panel read beside others, and an `error` that shows whenever there is one. From Golden, where every editor moved into the sheet (Howard, 2026-12-30).
 - Data entry: what you open to edit opens in the side sheet, said in one line, with what stays in place.
 
 ## 0.16.0 (draft)
