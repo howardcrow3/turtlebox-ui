@@ -2,6 +2,7 @@
 
 ## 0.16.0 (draft)
 - Search boxes: every `input[type="search"]` in the Design 2.0 skin, and the list's own, has a magnifying glass and the hint "Search", nothing more. The category picker's hint is "Search" too. From Golden (Howard, 2026-12-29).
+- Split button (`docs/SPLIT-BUTTON.md`): `svelte/TbSplitButton.svelte`, `css/split-button.css`, `js/tb-split-button.js` (tested by `scripts/test-split-button.mjs`). The usual action plus an arrow with the other ways to do it, with full keyboard support. First used by Golden's Add buttons, which gained Upload a statement (Howard, 2026-12-29).
 - Card list: cards can be moved within their group (`reorderItems`, `onitemorder`), and an app can keep the order itself by taking `onorder`. Dragging now uses pointer events with a line where the item lands, scrolling at the edges, Esc to cancel, arrow keys and a spoken position (`docs/CARDS.md`). New `moveToGap` in `js/tb-cards.js`. `onorder` used to be told about an order the list also stored; now the app that takes it owns the order. From Golden's All accounts (Howard, 2026-12-28).
 - Side sheet: Esc is ignored while the sheet sits inside an `inert` part of the page, so a sheet on a screen kept waiting behind another stays open. From Golden's way back.
 - List column widths (`docs/LIST.md`, rule 15): drag the edge of any header, in `TbList` and `mountList`. Widths are kept per list on the computer; double-click puts them back. New column field `max` keeps one long value from stretching a column. From Golden's Documents (Howard, 2026-12-28).

@@ -17,6 +17,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `css/charts.css` | Chart chrome, tooltip, tables, stat tiles, time bar and dashboard cards |
 | `js/tb-charts.js` | Dependency-free chart kit: columns, lines, bands, bars, sparklines, time window overview, table view |
 | `css/downloads.css`, `js/tb-downloads.js` | Downloads panel: toolbar button with count badge, popover with filter, Ongoing and Completed, progress rows (see `docs/DOWNLOADS.md`) |
+| `svelte/TbSplitButton.svelte`, `css/split-button.css`, `js/tb-split-button.js` | Split button: the usual action plus an arrow with the other ways to do it (see `docs/SPLIT-BUTTON.md`) |
 | `css/list.css`, `js/tb-list.js`, `svelte/TbList.svelte`, `js/tb-list-dom.js` | One list and table control for every app: columns, sort, search, selection and bulk bar, keys, inline edit, detail panel, sticky header, virtual scrolling, loading, empty, no-match and error states (see `docs/LIST.md`) |
 | `css/sheet.css`, `svelte/TbSheet.svelte`, `js/tb-autosave.js`, `svelte/tb-autosave.svelte.js` | Data entry: the side sheet with its save tag, and one autosave timing for every form (see `docs/DATA-ENTRY.md`) |
 | `css/category-picker.css`, `js/tb-category-picker.js`, `svelte/TbCategoryPicker.svelte` | Category picker: searchable, grouped by kind and parent > child, recent picks, create inline, keyboard (see `docs/CATEGORY-PICKER.md`) |
