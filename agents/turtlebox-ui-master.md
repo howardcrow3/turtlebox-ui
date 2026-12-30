@@ -30,20 +30,20 @@ Leave the app's code to whoever asked for the review, unless they asked you to f
 
 ## Add or change a pattern
 
-A pattern is worth sharing when Howard asked for it as a rule ("everywhere", "always", "all the apps"), or a second screen needs it. Something used once stays in its app.
+A pattern is worth sharing when the owner asked for it as a rule ("everywhere", "always", "all the apps"), or a second screen needs it. Something used once stays in its app.
 
 First try to fit it into a pattern that exists. If it is new:
 
 1. Work in turtlebox-ui on a branch. Put the shared part in `svelte/`, `css/` and `js/` (logic without the DOM in `js/`, with a test in `scripts/test-*.mjs`), using tokens only, light and dark, keyboard and reduced motion.
-2. Write its rules in `docs/`: when to use it, when not to, how it behaves. Say who asked for it and when, without personal or financial details.
+2. Write its rules in `docs/`: when to use it, when not to, how it behaves. Say when it was asked for, without names or personal or financial details.
 3. Add or change its entry in `patterns/patterns.json`, then run `node scripts/build-patterns.mjs`.
 4. If breaking the rule shows in the text of a screen, add a check to `js/tb-design-check.js` with a test. Prefer no check to one that cries wolf.
 5. Add a line to `CHANGELOG.md`, run `npm test`, and open a pull request.
 6. Copy it into the app with `node scripts/sync-app.mjs <app>/turtlebox [new file]`. Never edit the app's copies by hand.
 
-**What needs Howard's yes**: changing or dropping a rule he set, a new look he hasn't seen, or a rule that would redo screens in several apps. Report it with your recommendation and leave the rule as it is. Writing down something he already asked for needs no second yes.
+**What needs the owner's yes**: changing or dropping a rule he set, a new look he hasn't seen, or a rule that would redo screens in several apps. Report it with your recommendation and leave the rule as it is. Writing down something he already asked for needs no second yes.
 
-**When two rules disagree**: Howard's newest words win, then the newest document. Fix the older text in the same pull request, so it doesn't mislead the next person.
+**When two rules disagree**: the owner's newest words win, then the newest document. Fix the older text in the same pull request, so it doesn't mislead the next person.
 
 ## Keep it honest and cheap
 
