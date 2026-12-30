@@ -5,12 +5,16 @@
 <script module lang="ts">
   /** Every sheet that is open, the newest last. */
   const open: { el: () => HTMLElement | null; close: () => void }[] = [];
-  /** Whether the last click was inside a sheet: what it opens goes on top of that sheet. */
-  let fromSheet = false;
-  if (typeof window !== 'undefined')
-    window.addEventListener('click', (e) => (fromSheet = Boolean((e.target as Element | null)?.closest?.('.tb-sheet'))), true);
   /** On a screen kept out of sight behind another. */
   const away = (el: HTMLElement | null) => Boolean(el?.closest('[inert]'));
+  /** The sheets in sight when the person last clicked the screen: what that click opens takes their
+   *  place. None after a click inside a sheet, since what it opens goes on top; and one on a screen
+   *  that was out of sight stays, so going back shows it as it was left. */
+  let replaced: typeof open = [];
+  if (typeof window !== 'undefined')
+    window.addEventListener('click', (e) => {
+      replaced = (e.target as Element | null)?.closest?.('.tb-sheet') ? [] : open.filter((o) => !away(o.el()));
+    }, true);
 </script>
 
 <script lang="ts">
@@ -56,7 +60,8 @@
   $effect(() => {
     const me = { el: () => el, close: () => { if (alone) onclose(); } };
     untrack(() => {
-      if (alone && !fromSheet) for (const o of [...open]) if (!away(o.el())) o.close();
+      if (alone) for (const o of replaced) if (open.includes(o)) o.close();
+      replaced = [];
       open.push(me);
     });
     const key = (e: KeyboardEvent) => {
