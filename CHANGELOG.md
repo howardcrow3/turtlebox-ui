@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.0 (draft)
+- Menu (`docs/MENU.md`): `svelte/TbMenu.svelte`, `css/menu.css`. A button that opens a short list of actions, with the split button's keyboard. Replaces the menus Golden drew itself, which missed the arrow keys. New design check `own-menu`.
 - Design master (Howard, 2026-12-30): `agents/turtlebox-ui-master.md`, an agent every app's threads run before a change to a screen. It reviews against the patterns and adds new ones here.
 - Pattern register: `patterns/patterns.json` and the page written from it, `docs/PATTERNS.md`.
 - Design check: `js/tb-design-check.js` and `scripts/design-check.mjs` find Save buttons, hand-made dialogs, editors that open in a fold-out or under a row, browser alert boxes, colours written into a screen, drawn outlines, capital-letter labels, home-made switches and segmented controls, and long search hints. A baseline lets old places be.

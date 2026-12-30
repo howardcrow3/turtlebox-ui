@@ -18,6 +18,7 @@ export const RULES = {
   outline: 'Separate things by shade and shadow (--raised, --sheen, --elev-1), not a drawn outline.',
   capitals: 'Headings and labels are in sentence case.',
   'own-control': 'Use the shared control (.tb-seg, the shared switch) instead of drawing one here.',
+  'own-menu': 'Use the shared menu (TbMenu) or split button (TbSplitButton). One drawn here tends to miss the arrow keys and Esc.',
   'search-hint': 'The hint in a search box is "Search" and nothing more.',
 };
 
@@ -52,6 +53,7 @@ export function checkFile(file, source) {
     if (/\bSave\b/.test(m[1].replace(/Save up/g, ''))) add('save-button', m.index, m[1]);
   }
   for (const m of markup.matchAll(/role="dialog"/g)) add('dialog', m.index, m[0]);
+  for (const m of markup.matchAll(/role="menu"/g)) add('own-menu', m.index, m[0]);
   // Boxes to fill in, inside a fold-out or the part of a list that opens under a row. Text can't see into
   // a component used there, so the design master still looks.
   const field = /<textarea\b|<select\b|<input\b(?![^>]*type="(?:search|checkbox|radio|range|file)")/;

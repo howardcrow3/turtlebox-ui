@@ -15,6 +15,8 @@ const css = (s) => rules(`<style>${s}</style>`);
 assert.deepEqual(rules('<button onclick={() => go()}>Save changes</button>'), ['save-button']);
 assert.deepEqual(rules('<button>Save up</button><button>Export plan</button>'), []);
 assert.deepEqual(rules('<div role="dialog">'), ['dialog']);
+assert.deepEqual(rules('<div role="menu">'), ['own-menu']);
+assert.deepEqual(rules('<button role="menuitem">Rules</button>'), []);
 assert.deepEqual(rules('<details><summary>Edit</summary><input bind:value={x} /></details>'), ['inline-editor']);
 assert.deepEqual(rules('{#snippet detail(d)}<label>Rate <input /></label>{/snippet}'), ['inline-editor']);
 assert.deepEqual(rules('<details><p>How it works</p><input type="checkbox" /></details>{#snippet cell(d)}<input />{/snippet}'), []);
