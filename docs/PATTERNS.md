@@ -18,6 +18,7 @@ Written by `scripts/build-patterns.mjs` from `patterns/patterns.json`. Change th
 | Switch between two to four views of the same thing | **Segmented control: a sunken track with a raised choice** | .tb-seg in extensions.css | The screen's own version of it | EXTENSIONS.md |
 | Turn something on or off, or answer yes or no in a form | **A slider switch; a setting that takes effect at once has its own line** | switch.css (<input type="checkbox" role="switch">) | A checkbox, or an "On" badge beside it. Picking rows from a list and agreeing to terms stay checkboxes | SWITCH.md |
 | There is one usual way and a few other ways to reach the same result | **Split button** | TbSplitButton.svelte | Two buttons side by side for the same result; unrelated actions in its menu | SPLIT-BUTTON.md |
+| A screen has less-used actions, or a few ready-made things to add | **A button that opens a menu, with full keyboard** | TbMenu.svelte | A menu the screen draws itself; the screen's usual action hidden inside one | MENU.md |
 | Choose a category, or filter by one | **The searchable category picker** | TbCategoryPicker.svelte | A plain drop-down of categories | CATEGORY-PICKER.md |
 | A search box | **Magnifying glass and the hint "Search", nothing more** | `<input type="search">` | A long hint in the box | DESIGN-2.md |
 | A list or screen has nothing in it yet, or a hint names an action | **The words that name the action are the link** | TbGoLink.svelte | Naming an action that can't be clicked | DESIGN-2.md |
@@ -45,4 +46,5 @@ First ask whether one of these fits with a small addition. If not, it is a new p
 | `outline` | Separate things by shade and shadow (--raised, --sheen, --elev-1), not a drawn outline. |
 | `capitals` | Headings and labels are in sentence case. |
 | `own-control` | Use the shared control (.tb-seg, the shared switch) instead of drawing one here. |
+| `own-menu` | Use the shared menu (TbMenu) or split button (TbSplitButton). One drawn here tends to miss the arrow keys and Esc. |
 | `search-hint` | The hint in a search box is "Search" and nothing more. |
