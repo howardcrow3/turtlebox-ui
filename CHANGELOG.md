@@ -6,6 +6,7 @@
 - Design check: `js/tb-design-check.js` and `scripts/design-check.mjs` find Save buttons, hand-made dialogs, editors that open in a fold-out or under a row, browser alert boxes, colours written into a screen, drawn outlines, capital-letter labels, home-made switches and segmented controls, and long search hints. A baseline lets old places be.
 - `scripts/sync-app.mjs` copies shared files into an app with their fingerprints, so an app notices an edit made to its copy.
 - Data entry: what you open to edit opens in the side sheet, said in one line, with what stays in place.
+- Switch (`docs/SWITCH.md`): `css/switch.css` draws any `<input type="checkbox" role="switch">` as a slider, light, dark and high contrast, with `.tb-switch-row` for a setting on its own line. Everything that is on or off uses it; picking from a list and agreeing stay checkboxes. First used by Golden (Howard, 2026-12-30), and a row in the pattern register.
 
 ## 0.16.0 (draft)
 - Category picker: an item can carry `also`, other words that find it ("Paycheck" and "Salary" find Net pay). From Golden, 2026-12-30.
