@@ -60,7 +60,7 @@
     noun?: Noun;
     sort?: Sort | null;
     query?: string;
-    /** true for a search box, a string for its placeholder, false for none. */
+    /** true for a search box, false for none. A string replaces its "Search" hint: rarely needed. */
     search?: boolean | string;
     /** The app's own filters (dates, chips, menus). Rows it rejects count as hidden, not missing. */
     filter?: (row: T) => boolean;
