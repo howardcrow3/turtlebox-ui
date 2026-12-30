@@ -274,7 +274,7 @@
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
         aria-label={`Search ${label.toLowerCase()}`}
-        placeholder={allowCreate ? 'Search or create a category' : 'Search categories'}
+        placeholder="Search"
         autocomplete="off"
         spellcheck="false"
         data-plain

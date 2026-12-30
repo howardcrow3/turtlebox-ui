@@ -72,6 +72,13 @@ textarea { height: auto; padding: 8px 10px; }
 input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]):focus-visible, select:focus-visible, textarea:focus-visible {
   outline: none; background-color: var(--raised-2); box-shadow: var(--well), 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent);
 }
+/* Every search box has a magnifying glass, so its hint is just "Search". What it searches goes in aria-label.
+   A component that recolours one must set background-color, so the glass stays. */
+input[type="search"] {
+  appearance: none; -webkit-appearance: none; padding-left: 32px;
+  background: var(--sunken) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 256 256' fill='%238a8278'%3E%3Cpath d='M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z'/%3E%3C/svg%3E") no-repeat 11px center;
+}
+input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
 /* One look for drop-downs: without this, WebKit draws its own box and double arrow, unlike the fields beside it.
    A component that recolours a select must set background-color, so the arrow stays. */
 select {

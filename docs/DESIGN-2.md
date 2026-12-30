@@ -16,6 +16,7 @@ Import `css/design2.css` last (after tokens, base, shell, extensions and any app
 - Empty states are sunken wells with no outline, dashed or solid.
 - Buttons are raised; `button.primary` is the accent gradient; `aria-pressed` buttons sit in a well; `button.link` and `button.ghost` stay flat.
 - Text inputs, selects and textareas are sunken wells with an accent focus ring.
+- Search boxes are `<input type="search">`: the skin draws the magnifying glass, the hint is "Search" and nothing more, and `aria-label` says what is searched. Tips such as `-word` go in `title` and in help.
 - `.tb-seg` is a sunken track with a raised pill for the choice.
 - Tables lose hard rules; notices, badges, empty states and progress bars use wells and soft tones.
 - `.tb-modal`, `.pop`, `.tb-scrim`, the chat composer and suggestion chips get raised surfaces and soft shadows.
