@@ -55,10 +55,16 @@
   } = $props();
 
   let el = $state<HTMLElement | null>(null);
+  /** Leaves the box being typed in first: its change event saves it, and not every browser sends one for a box that goes away. */
+  function shut() {
+    const at = document.activeElement as HTMLElement | null;
+    if (at && el?.contains(at)) at.blur();
+    onclose();
+  }
   // One thing at a time: a sheet opened from the screen takes the place of the one there, and a
   // sheet opened from a sheet goes on top of it. Esc closes only the one on top.
   $effect(() => {
-    const me = { el: () => el, close: () => { if (alone) onclose(); } };
+    const me = { el: () => el, close: () => { if (alone) shut(); } };
     untrack(() => {
       if (alone) for (const o of replaced) if (open.includes(o)) o.close();
       replaced = [];
@@ -69,9 +75,9 @@
       if (away(el) || open.filter((o) => !away(o.el())).at(-1) !== me) return;
       // Esc inside an open suggestion list or menu belongs to that first.
       const t = e.target as HTMLElement | null;
-      if (t?.closest("[role='listbox'],[role='menu']")) return;
+      if (t?.closest?.("[role='listbox'],[role='menu']")) return;
       e.preventDefault();
-      onclose();
+      shut();
     };
     window.addEventListener('keydown', key);
     return () => {
@@ -93,7 +99,7 @@
       {#if sub}<small>{sub}</small>{/if}
     </div>
     <span class="tb-save-tag" data-state={saveState} role="status" data-testid={`${testid}-state`}>{saveStateText(saveState)}</span>
-    <button type="button" class="tb-sheet-x" aria-label="Close" onclick={onclose}><TbIcon name="x" size={16} /></button>
+    <button type="button" class="tb-sheet-x" aria-label="Close" onclick={shut}><TbIcon name="x" size={16} /></button>
   </header>
   {#if error}
     <p class="tb-sheet-err" role="alert">{error}{#if onretry && saveState === 'error'} <button type="button" class="link" onclick={onretry}>Try again</button>{/if}</p>
