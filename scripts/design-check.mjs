@@ -4,6 +4,7 @@
  *
  *   node scripts/design-check.mjs <screens folder>                          everything
  *   node scripts/design-check.mjs <screens folder> --baseline <file>        only what is new
+ *   node scripts/design-check.mjs <screens folder> --files A.svelte,B.svelte   every place in these files, known or not
  *   node scripts/design-check.mjs <screens folder> --baseline <file> --write   take today's count as the baseline
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -13,6 +14,7 @@ import { checkDesign, countDesign, explainDesign, overBaseline } from '../js/tb-
 const args = process.argv.slice(2);
 const at = args.indexOf('--baseline');
 const baselineFile = at >= 0 ? args[at + 1] : null;
+const only = args.includes('--files') ? (args[args.indexOf('--files') + 1] ?? '').split(',') : null;
 const src = args[0];
 if (!src || src.startsWith('--')) {
   console.error('Usage: node scripts/design-check.mjs <screens folder> [--baseline <file>] [--write]');
@@ -34,8 +36,8 @@ if (args.includes('--write') && baselineFile) {
   console.log(`Wrote ${baselineFile}: ${found.length} known places.`);
 } else {
   const baseline = baselineFile && existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, 'utf8')) : {};
-  const show = overBaseline(found, baseline);
+  const show = only ? found.filter((f) => only.some((o) => f.file === o || f.file.endsWith(`/${o}`))) : overBaseline(found, baseline);
   if (show.length) console.log(explainDesign(show).join('\n'));
-  console.log(`${show.length} to look at, ${found.length - show.length} already known, in ${Object.keys(files).length} files.`);
+  console.log(`${show.length} to look at, ${found.length - show.length} ${only ? 'elsewhere' : 'already known'}, in ${Object.keys(files).length} files.`);
   if (show.length) process.exitCode = 1;
 }

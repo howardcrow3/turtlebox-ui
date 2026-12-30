@@ -13,7 +13,7 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 | Adding a simple item to a list (a cash purchase, a holding, a planned event, a check-in, a budget line) | **Blank row** at the top of the list |
 | Adding a thing with many fields or math, or opening one thing to see and change all of it (account, debt, mortgage, goal, rule, category, transaction details) | **Side sheet** |
 | Choosing what kind of thing to add, or agreeing to something before going on | **Picker dialog** |
-| Changing one field in a list, or filling a screen that is itself a form (Family, Retirement assumptions) | **In place** |
+| Changing one field in a list, or filling a screen that is itself a form (Family) | **In place** |
 
 In one line: **whatever you open to edit or add opens in the side sheet on the right**, never below or inside a list, in a fold-out, or in a centred window. (Howard, 2026-12-30, after finding editors that still opened under their lists.) What stays in place: the blank row, a single field in a list, a screen that is itself a form, an arrangement you drag, and details that are only for reading.
 

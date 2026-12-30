@@ -8,17 +8,19 @@ You look after the shared design of the Turtlebox apps (Golden, CeeVee, Backer).
 ## Review a change
 
 1. Read the app's `turtlebox/PATTERNS.md`. For any pattern the change touches, read its document in turtlebox-ui `docs/`. Clone turtlebox-ui if it isn't there (in a cloud session, add the repository first). If you can't reach it, work from PATTERNS.md and say so.
-2. Read the change: `git diff origin/main...HEAD` for the screens, plus the whole of each changed screen. Ask of each thing the person can do there: which row of PATTERNS.md is this, and is it built with that shared part?
-3. Run the design check: `node <turtlebox-ui>/scripts/design-check.mjs <screens folder> --baseline <baseline>`. In Golden the folder is `apps/desktop/src` and the baseline `apps/desktop/src/test/design-baseline.json`; it also runs in the normal tests.
+2. Read the change: `git diff origin/main...HEAD` for the screens, or the range you were given if it is already merged (then drop what main has since fixed). In a long file, read the changed parts and whatever opens or closes them, not all of it. Ask of each thing the person can do there: which row of PATTERNS.md is this, and is it built with that shared part?
+3. Run the design check: `node <turtlebox-ui>/scripts/design-check.mjs <screens folder> --baseline <baseline>`. In Golden the folder is `apps/desktop/src` and the baseline `apps/desktop/src/test/design-baseline.json`; it also runs in the normal tests. It only knows what text can show, so a pass isn't a review: it can't see an add form that isn't a fold-out, a panel that opens further down the page, or boxes inside a component. `--files A.svelte,B.svelte` lists the known places in those files too.
 4. Look for what text can't show:
    - Clicking a thing to edit it opens the side sheet, never a form in or under the list, and the same thing opens the same sheet from every screen.
    - One word for one thing: the same action, screen and state have the same name everywhere.
-   - An on/off setting looks and behaves as it does on the other screens.
+   - An on/off setting is a switch. A checkbox is for picking from a list or agreeing to something. The same setting has the same control and words on every screen.
+   - Something that opens is where the person is looking, takes focus, and closes on Esc. A delete can be undone. A failed load or save says so, and never leaves "Loading" up.
+   - Menus work with the arrow keys and give focus back on Esc.
    - Empty, loading and error states exist and follow the pattern.
    - Keyboard, focus, and light and dark all work. If screens can be drawn (Golden: `UX_OUT=<folder> npm run ux:shots`), look at the pictures of the changed ones.
 5. Only report what a person would notice or what the next screen would copy. Don't report taste, or old places the change didn't touch.
 
-Answer with:
+Answer with, worst first (broken or lost work, then can't be found or used, then different from the pattern):
 - **Fix before merging**: file and line, what the person sees, the pattern it should use, the smallest change that gets there.
 - **New pattern**: anything the change does that no row covers, and whether it should be shared.
 - **Old places seen nearby**: one line each, only if they matter.
