@@ -47,12 +47,15 @@ export function matchScore(name, query) {
   return words.every(starts) ? 2 : 1;
 }
 
+/** The best match of an item's name or any of the other words that find it (`also`). */
+const itemScore = (n, q) => Math.max(matchScore(n.name, q), ...n.also.map((w) => matchScore(w, q)));
+
 /**
  * Group items into a two-level tree per kind, keeping the order they came in. An item whose
  * parent isn't in the list (or is hidden) is shown at the top level. Hidden items are left out
  * unless they are `keep` (the current value).
  * Returns { income: Node[], transfer: Node[], expense: Node[] } where Node is
- * { name, kind, parent: string|null, children: Node[] }.
+ * { name, kind, parent: string|null, also: string[], children: Node[] }.
  */
 export function buildTree(items, keep = '') {
   const shown = items.filter((i) => i && i.name && (!i.hidden || i.name === keep));
@@ -63,14 +66,14 @@ export function buildTree(items, keep = '') {
   for (const i of shown) {
     const p = i.parent && i.parent !== i.name ? byName.get(i.parent) : null;
     if (p && !(p.parent && byName.has(p.parent))) continue; // a child; placed below
-    const node = { name: i.name, kind: kindOf(i), parent: null, children: [] };
+    const node = { name: i.name, kind: kindOf(i), parent: null, also: i.also ?? [], children: [] };
     nodes.set(i.name, node);
     out[node.kind].push(node);
   }
   for (const i of shown) {
     if (nodes.has(i.name)) continue;
     const parent = nodes.get(i.parent);
-    const node = { name: i.name, kind: parent ? parent.kind : kindOf(i), parent: parent ? parent.name : null, children: [] };
+    const node = { name: i.name, kind: parent ? parent.kind : kindOf(i), parent: parent ? parent.name : null, also: i.also ?? [], children: [] };
     if (parent) parent.children.push(node);
     else out[node.kind].push(node);
   }
@@ -182,8 +185,8 @@ export function pickerRows({ items = [], query = '', sign = 0, recents = [], val
     for (const [i, k] of order.entries()) {
       const groups = [];
       for (const n of tree[k]) {
-        const ps = matchScore(n.name, q);
-        const kids = n.children.map((c) => ({ c, s: matchScore(c.name, q) }));
+        const ps = itemScore(n, q);
+        const kids = n.children.map((c) => ({ c, s: itemScore(c, q) }));
         // A matching parent brings all its children; otherwise only the children that match.
         const shownKids = ps ? kids : kids.filter((x) => x.s > 0);
         if (!ps && !shownKids.length) continue;

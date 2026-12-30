@@ -9,6 +9,8 @@ export interface PickerItem {
   parent?: string | null;
   /** Left out of the list unless it is the current value. */
   hidden?: boolean;
+  /** Other words people type for it ("Salary" for Net pay). They find it and are never shown. */
+  also?: string[];
 }
 
 export interface NewCategory {
@@ -33,6 +35,7 @@ export interface PickerNode {
   name: string;
   kind: CategoryKind;
   parent: string | null;
+  also: string[];
   children: PickerNode[];
 }
 

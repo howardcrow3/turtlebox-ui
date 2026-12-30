@@ -129,6 +129,22 @@ assert.equal(parseCreate('Food > Groceries', items), null);
 assert.deepEqual(parseCreate('Nope > Snacks', items), { name: 'Nope > Snacks', kind: 'expense', parent: null });
 assert.equal(pickerRows({ items, query: 'Pay > Tips' }).rows.at(-1).title, 'Create “Tips” under Pay');
 
+// Other words that find a category
+{
+  const pay = [
+    { name: 'Paycheck deductions', kind: 'expense' },
+    { name: 'Pay', kind: 'income' },
+    { name: 'Net pay', kind: 'income', parent: 'Pay', also: ['Paycheck', 'Salary'] },
+  ];
+  for (const [q, sign] of [['Paycheck', -1], ['paycheck', 1], ['Salary', 0], ['sal', 1]]) {
+    const { rows, active } = pickerRows({ items: pay, query: q, sign });
+    assert.equal(rows[active].name, 'Net pay', q);
+  }
+  const { rows, active } = pickerRows({ items: pay, query: 'deductions', sign: 1 });
+  assert.equal(rows[active].name, 'Paycheck deductions');
+  assert.ok(!rows.some((r) => r.title === 'Salary'));
+}
+
 // Keys
 {
   const { rows } = pickerRows({ items, sign: 1 });
