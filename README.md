@@ -8,6 +8,10 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 
 | Path | What |
 | --- | --- |
+| `docs/PATTERNS.md` | **Start here for a screen**: what the person is doing, the pattern to use, its shared part. Written from `patterns/patterns.json` by `scripts/build-patterns.mjs` |
+| `agents/turtlebox-ui-master.md` | The design master: a Claude agent that reviews changes against the patterns and adds new ones here |
+| `js/tb-design-check.js`, `scripts/design-check.mjs` | The rules text can show, checked in each app's own tests against a baseline of old places |
+| `scripts/sync-app.mjs` | Copies the shared files and the agent into an app, and lists copies that differ |
 | `tokens/tokens.json` | Source of truth for color (light and dark), type, radius, density, space and motion |
 | `css/tokens.css` | Generated from `tokens.json` by `scripts/build-tokens.py`. Do not edit by hand |
 | `css/tokens-light.css` | Generated. Light only, plus web spacing and sizes, for websites |

@@ -39,7 +39,7 @@
     /** The amount's sign (+1 money in, -1 money out, 0 unknown): its kind is listed first. */
     sign?: number;
     placeholder?: string;
-    /** Accessible name of the field and the list ("Category for Deposit Microsoft"). */
+    /** Accessible name of the field and the list ("Category for Deposit Contoso"). */
     label?: string;
     /** localStorage key for recent choices; one per app is usual. Empty: no recents. */
     recentKey?: string;
