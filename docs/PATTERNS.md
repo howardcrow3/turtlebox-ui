@@ -1,0 +1,47 @@
+# Patterns
+
+Look here before building or changing a screen. Find what the person is doing, use the pattern, and use its shared part instead of drawing one. The full rules are in the document named in the last column (turtlebox-ui `docs/`).
+
+Written by `scripts/build-patterns.mjs` from `patterns/patterns.json`. Change that file, not this one.
+
+| The person needs to... | Use | Shared part | Never | Rules |
+| --- | --- | --- | --- | --- |
+| Open one thing to see or change it, or add a thing with several fields (account, holding, loan, goal, rule) | **Side sheet from the right, saves as you type** | TbSheet.svelte, tb-autosave.svelte.js | A form that opens inside or below a list, a centred form, a fold-out ("Edit balances"), a page of its own | DATA-ENTRY.md |
+| Add a simple item with 2 to 4 fields to a list | **Blank first row of the list; click the row afterwards for details in the side sheet** | TbList.svelte (newRow) | An "Add" form above or below the list | DATA-ENTRY.md |
+| Change a single field in a list, or fill a screen that is itself a form (Family, Retirement assumptions) | **The field becomes the editor where it is** | TbList.svelte (inline cells) | Two or more fields opening under a row: that is a side sheet | DATA-ENTRY.md |
+| Choose what kind of thing to add, or agree to something before going on | **Small centred dialog with tiles or a yes/no, which then opens the side sheet** | Design 2.0 skin, .tb-modal | Fields to fill in inside it | DATA-ENTRY.md |
+| Anything is edited | **Saves by itself about 0.6 s after typing, at once for choices; Undo after a delete** | tb-autosave.svelte.js | A Save button (files say Export), "Are you sure?" for something Undo covers, the browser's own alert or confirm box | DATA-ENTRY.md |
+| Many rows of the same shape | **The shared list: sort, search, select, resize columns, keyboard** | TbList.svelte | A hand-made table that needs sorting, searching or selecting | LIST.md |
+| Things a person owns or owes, in groups with totals | **Card list: rows lift on hover, amounts end under the group total** | TbCardList.svelte | Outlined boxes, or a table for a handful of accounts | CARDS.md |
+| A screen's headline numbers | **Up to four tiles in a row, at most one dark one** | TbStatTiles.svelte | A tile row drawn by the screen itself | DESIGN-2.md |
+| A panel needs a title | **Icon tile, title, one quiet line, tools on the right** | TbPanelHead.svelte | Capital-letter headings | DESIGN-2.md |
+| Switch between two to four views of the same thing | **Segmented control: a sunken track with a raised choice** | .tb-seg in extensions.css | The screen's own version of it | EXTENSIONS.md |
+| There is one usual way and a few other ways to reach the same result | **Split button** | TbSplitButton.svelte | Two buttons side by side for the same result; unrelated actions in its menu | SPLIT-BUTTON.md |
+| Choose a category, or filter by one | **The searchable category picker** | TbCategoryPicker.svelte | A plain drop-down of categories | CATEGORY-PICKER.md |
+| A search box | **Magnifying glass and the hint "Search", nothing more** | `<input type="search">` | A long hint in the box | DESIGN-2.md |
+| A list or screen has nothing in it yet, or a hint names an action | **The words that name the action are the link** | TbGoLink.svelte | Naming an action that can't be clicked | DESIGN-2.md |
+| A picture for a thing or a control | **Phosphor: duotone for things, regular for controls** | TbIcon.svelte | Hand-drawn icons or emoji | ICONS.md |
+| A chart | **The chart kit, always with a scale and a tooltip** | tb-charts.js | Colours written into the screen | CHARTS.md |
+| Something long downloads | **The Downloads button and panel** | tb-downloads.js | A progress box of the screen's own | DOWNLOADS.md |
+| First setup, or coming back to a step left for later | **Stages with answers and a reveal after each** | TbSectionList.svelte, TbReveal.svelte and friends | One long form | ONBOARDING.md |
+| Anything needs to stand apart from what is around it | **Shade and soft shadow: canvas, raised, raised-2, sunken** | tokens.css, design2.css | A drawn outline, or a colour written into the screen instead of a token | DESIGN-2.md |
+
+## Nothing here fits?
+
+First ask whether one of these fits with a small addition. If not, it is a new pattern: it goes into turtlebox-ui first (shared part, document, a row here, and a check when text can show it), then into the app. The `turtlebox-ui-master` agent does this.
+
+## Checked automatically
+
+`tb-design-check.js` reads every screen in the app's tests. Places that were there before are listed in the app's baseline and let be; a new one fails.
+
+| Check | What to do instead |
+| --- | --- |
+| `save-button` | Forms save as you type (tb-autosave). A button that writes a file says Export. |
+| `dialog` | Open a form in the side sheet (TbSheet). A dialog is only for choosing a kind or agreeing to something. |
+| `inline-editor` | What you open to edit goes in the side sheet (TbSheet), not in a fold-out or under a row. |
+| `browser-box` | Don't use the browser's alert, confirm or prompt box. Act at once and offer Undo. |
+| `raw-colour` | Use a colour token (tokens.css). A colour written here is wrong in light or dark. |
+| `outline` | Separate things by shade and shadow (--raised, --sheen, --elev-1), not a drawn outline. |
+| `capitals` | Headings and labels are in sentence case. |
+| `own-control` | Use the shared control (.tb-seg, the shared switch) instead of drawing one here. |
+| `search-hint` | The hint in a search box is "Search" and nothing more. |

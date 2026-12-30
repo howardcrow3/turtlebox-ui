@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.17.0 (draft)
+- Design master (Howard, 2026-12-30): `agents/turtlebox-ui-master.md`, an agent every app's threads run before a change to a screen. It reviews against the patterns and adds new ones here.
+- Pattern register: `patterns/patterns.json` and the page written from it, `docs/PATTERNS.md`.
+- Design check: `js/tb-design-check.js` and `scripts/design-check.mjs` find Save buttons, hand-made dialogs, editors that open in a fold-out or under a row, browser alert boxes, colours written into a screen, drawn outlines, capital-letter labels, home-made switches and segmented controls, and long search hints. A baseline lets old places be.
+- `scripts/sync-app.mjs` copies shared files into an app with their fingerprints, so an app notices an edit made to its copy.
+- Data entry: what you open to edit opens in the side sheet, said in one line, with what stays in place.
+
 ## 0.16.0 (draft)
 - Category picker: an item can carry `also`, other words that find it ("Paycheck" and "Salary" find Net pay). From Golden, 2026-12-30.
 - Search boxes: every `input[type="search"]` in the Design 2.0 skin, and the list's own, has a magnifying glass and the hint "Search", nothing more. The category picker's hint is "Search" too. From Golden (Howard, 2026-12-29).

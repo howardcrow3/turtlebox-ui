@@ -15,6 +15,8 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 | Choosing what kind of thing to add, or agreeing to something before going on | **Picker dialog** |
 | Changing one field in a list, or filling a screen that is itself a form (Family, Retirement assumptions) | **In place** |
 
+In one line: **whatever you open to edit or add opens in the side sheet on the right**, never below or inside a list, in a fold-out, or in a centred window. (Howard, 2026-12-30, after finding editors that still opened under their lists.) What stays in place: the blank row, a single field in a list, a screen that is itself a form, an arrangement you drag, and details that are only for reading.
+
 ## Blank row
 
 ![Blank row](design-2/data-entry-blank-row-light.webp)
@@ -99,4 +101,5 @@ First used in Golden (Transactions, debts, goals, estate heirs, 2026-12-18).
 
 - No `<button>Save</button>` outside Export buttons.
 - No hand-made `role="dialog"` outside the side sheet, the picker and the listed modals.
-- Golden adds a test that fails on either.
+- No boxes to fill in inside a fold-out (`<details>`) or the part of a list that opens under a row.
+- `js/tb-design-check.js` finds all three, in every app (`docs/PATTERNS.md`).
