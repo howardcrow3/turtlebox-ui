@@ -1,0 +1,32 @@
+/* Turtlebox split button (Design 2.0, docs/SPLIT-BUTTON.md): the usual action, with an arrow that opens
+ * the other ways to do it. Used by svelte/TbSplitButton.svelte; plain-HTML apps use the same classes:
+ *   <span class="tb-split primary">
+ *     <button type="button" class="tb-split-main primary">+ Add debt</button>
+ *     <button type="button" class="tb-split-more primary" aria-haspopup="menu" aria-expanded="false" aria-label="More ways: Add debt">…caret-down icon…</button>
+ *     <div class="tb-split-menu" role="menu" aria-label="…" data-side="end">
+ *       <button type="button" role="menuitem" tabindex="-1">…icon…<span><b>Upload a statement</b><small>PDF, CSV or a photo</small></span></button></div>
+ *   </span>
+ * The two halves share one shadow, so they read as one button. Selectors start at .tb-split so they
+ * outrank design2.css's element button rules (hover, active). */
+.tb-split{position:relative;display:inline-flex;border-radius:10px;box-shadow:var(--sheen),var(--elev-1);transition:box-shadow .15s}
+.tb-split:hover{box-shadow:var(--sheen),var(--elev-2)}
+.tb-split.primary,.tb-split.primary:hover{box-shadow:0 2px 6px -1px color-mix(in srgb,var(--accent) 60%,transparent),0 8px 18px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+.tb-split>button.tb-split-main:is(*,:hover,:active):not(:disabled),.tb-split>button.tb-split-more:is(*,:hover,:active):not(:disabled){box-shadow:var(--sheen);transform:none}
+.tb-split.primary>button.tb-split-main:is(*,:hover,:active):not(:disabled),.tb-split.primary>button.tb-split-more:is(*,:hover,:active):not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.tb-split>button.tb-split-main{border-radius:10px 0 0 10px;padding-right:12px;white-space:nowrap}
+.tb-split>button.tb-split-more{position:relative;display:inline-grid;place-items:center;width:28px;min-width:28px;padding:0;border-radius:0 10px 10px 0}
+/* The line between the halves, short of the edges. */
+.tb-split>button.tb-split-more::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:1px;background:currentColor;opacity:.28}
+.tb-split>button.tb-split-more svg{transition:transform .15s}
+.tb-split>button.tb-split-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tb-split>button:focus-visible{z-index:1}
+.tb-split-menu{position:absolute;top:calc(100% + 6px);z-index:30;display:grid;gap:2px;width:max-content;min-width:100%;max-width:min(320px,calc(100vw - 32px));padding:6px;border-radius:14px;background:var(--raised-2);box-shadow:var(--sheen),var(--elev-3);text-align:left}
+.tb-split-menu[data-side="end"]{right:0}
+.tb-split-menu[data-side="start"]{left:0}
+.tb-split-menu>button[role="menuitem"]{display:flex;align-items:center;gap:10px;width:100%;height:auto;min-height:32px;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:500 13px/1.3 var(--sans);text-align:left;cursor:pointer;transform:none}
+.tb-split-menu>button[role="menuitem"]:is(:hover,:focus):not(:disabled){background:var(--hover);box-shadow:none}
+.tb-split-menu>button[role="menuitem"] svg{flex:none;color:var(--muted)}
+.tb-split-menu span{display:grid;gap:1px;min-width:0}
+.tb-split-menu b{font-weight:500}
+.tb-split-menu small{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.tb-split,.tb-split>button.tb-split-more svg{transition:none}}

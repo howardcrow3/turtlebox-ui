@@ -41,6 +41,8 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 
 Import a statement, Scan and Connect a bank sit in one **Import ▾** button at the top of each list screen, beside + Add. Imports bring in many lines at once, so they belong to the screen, not to a row or a sheet. Empty states link to the same button.
 
+Where a statement can create the thing itself (a debt, a loan, an account), the **+ Add** button is a split button (`docs/SPLIT-BUTTON.md`) whose arrow offers **Upload a statement**. The files go through the app's normal import.
+
 ## Picker dialog
 
 ![Picker](design-2/data-entry-picker-light.webp)
