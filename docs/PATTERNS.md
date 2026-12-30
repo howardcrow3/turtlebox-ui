@@ -16,6 +16,7 @@ Written by `scripts/build-patterns.mjs` from `patterns/patterns.json`. Change th
 | A screen's headline numbers | **Up to four tiles in a row, at most one dark one** | TbStatTiles.svelte | A tile row drawn by the screen itself | DESIGN-2.md |
 | A panel needs a title | **Icon tile, title, one quiet line, tools on the right** | TbPanelHead.svelte | Capital-letter headings | DESIGN-2.md |
 | Switch between two to four views of the same thing | **Segmented control: a sunken track with a raised choice** | .tb-seg in extensions.css | The screen's own version of it | EXTENSIONS.md |
+| Turn something on or off, or answer yes or no in a form | **A slider switch; a setting that takes effect at once has its own line** | switch.css (<input type="checkbox" role="switch">) | A checkbox, or an "On" badge beside it. Picking rows from a list and agreeing to terms stay checkboxes | SWITCH.md |
 | There is one usual way and a few other ways to reach the same result | **Split button** | TbSplitButton.svelte | Two buttons side by side for the same result; unrelated actions in its menu | SPLIT-BUTTON.md |
 | A screen has less-used actions, or a few ready-made things to add | **A button that opens a menu, with full keyboard** | TbMenu.svelte | A menu the screen draws itself; the screen's usual action hidden inside one | MENU.md |
 | Choose a category, or filter by one | **The searchable category picker** | TbCategoryPicker.svelte | A plain drop-down of categories | CATEGORY-PICKER.md |
