@@ -23,6 +23,7 @@ Written by `scripts/build-patterns.mjs` from `patterns/patterns.json`. Change th
 | Choose a category, or filter by one | **The searchable category picker** | TbCategoryPicker.svelte | A plain drop-down of categories | CATEGORY-PICKER.md |
 | A search box | **Magnifying glass and the hint "Search", nothing more** | `<input type="search">` | A long hint in the box | DESIGN-2.md |
 | A list or screen has nothing in it yet, or a hint names an action | **The words that name the action are the link** | TbGoLink.svelte | Naming an action that can't be clicked | DESIGN-2.md |
+| A figure is the app's own estimate or starting value, not something the person gave or a document says | **The estimate mark beside it: used without asking, and one click from the place to make it more precise** | TbEstimate.svelte, estimate.css | Asking first whether to use it; "assumed", "guess" or a pill of the screen's own; a "Yours" tag on real figures | ESTIMATE.md |
 | A picture for a thing or a control | **Phosphor: duotone for things, regular for controls** | TbIcon.svelte | Hand-drawn icons or emoji | ICONS.md |
 | A chart | **The chart kit, always with a scale and a tooltip** | tb-charts.js | Colours written into the screen | CHARTS.md |
 | Something long downloads | **The Downloads button and panel** | tb-downloads.js | A progress box of the screen's own | DOWNLOADS.md |

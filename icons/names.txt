@@ -224,3 +224,4 @@ contactless-payment
 receipt-x
 strategy
 pulse
+approximate-equals
