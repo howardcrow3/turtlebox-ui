@@ -22,6 +22,8 @@
     testid?: string;
   } = $props();
 
+  // Read out where the mark is not a button: a hover title alone isn't.
+  const aside = $derived(`${of ? ` of ${of}` : ''}${why ? `. ${why}` : ''}`);
   const words = $derived([why, onclick ? action : ''].filter(Boolean).join(' '));
   const label = $derived(`Estimate${of ? ` of ${of}` : ''}${words ? `. ${words}` : ''}`);
   /** The mark can sit in a row or a label that does something of its own when clicked. */
@@ -35,5 +37,5 @@
 {#if onclick}
   <button type="button" class="tb-estimate" title={words} aria-label={label} onclick={press} data-testid={testid}><TbIcon name="approximate-equals" size={12} />Estimate</button>
 {:else}
-  <span class="tb-estimate" title={words || undefined} data-testid={testid}><TbIcon name="approximate-equals" size={12} />Estimate</span>
+  <span class="tb-estimate" title={words || undefined} data-testid={testid}><TbIcon name="approximate-equals" size={12} />Estimate{#if aside}<span class="tb-estimate-why">{aside}</span>{/if}</span>
 {/if}

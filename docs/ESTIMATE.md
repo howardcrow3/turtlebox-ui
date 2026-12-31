@@ -10,7 +10,10 @@ A small gold pill, "≈ Estimate", beside a figure the app worked out or filled 
 - **Say why in one sentence** (`why`): what it comes from, such as "From your pay, as if earned for 35 years". It shows on hover and is read out.
 - **Only the figure it is about.** Put it on the estimated input, where a person can do something about it, not on every total that uses it. A screen where everything is a projection says so once.
 - **Nothing marks a real figure.** No "Yours" or "Actual" beside it: no mark means it came from the person or a document. The line under it can say which.
-- A choice that isn't a figure (which account to spend first) has no mark.
+- A fact about the person that the app had to fill in (their state, how they file) is marked too. A preference (which account to spend first) is not.
+- Where only plain text fits (a line of facts in `TbCardList`), write "(estimate)" after the figure. The row must open the place to fix it.
+- A card or row with its own `aria-label` says "estimate" in it, because the label replaces the mark inside.
+- Not on a gold background (`--accent-soft`): the pill would vanish.
 - Never colour alone: the word and the sign carry it.
 
 ## Code
