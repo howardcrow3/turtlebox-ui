@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.0 (draft)
+- Side sheet: a long title goes on to another line instead of being cut.
 - Rows with a long name beside several figures: `docs/LIST.md` rule 16 and a row in the pattern register. A card's title goes on to a second line before it is cut. From Golden (Howard, 2026-12-30).
 - Menu (`docs/MENU.md`): `svelte/TbMenu.svelte`, `css/menu.css`. A button that opens a short list of actions, with the split button's keyboard. Replaces the menus Golden drew itself, which missed the arrow keys. New design check `own-menu`.
 - Design master (Howard, 2026-12-30): `agents/turtlebox-ui-master.md`, an agent every app's threads run before a change to a screen. It reviews against the patterns and adds new ones here.
