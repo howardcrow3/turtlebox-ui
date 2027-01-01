@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.0 (draft)
+- Dialog: `svelte/TbDialog.svelte`, the small box for choosing a kind or agreeing to something, looks after the keyboard by itself. The design check's new `dialog-keys` finds a dialog that covers the page without it. The setup reveal has it too.
 - Dialogs that cover the page: `dialogFocus` in `js/tb-sheet-focus.js` starts the keyboard in the dialog, keeps Tab inside it, and puts the keyboard back when it closes.
 - Side sheet: the keyboard starts in the first field again. An app that moves the sheet to the end of the page as it opens (Golden does) lost it, and it stayed on the screen behind. It also goes back to where it was when the sheet closes. New file to copy: `tb-sheet-focus.js`.
 - Dialogs: in dark mode the page behind one is dimmed. `.tb-scrim` used `--inverse`, which is cream in dark, so it turned light and milky; it now uses `--scrim`.

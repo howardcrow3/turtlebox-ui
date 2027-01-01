@@ -54,10 +54,11 @@ Where a statement can create the thing itself (a debt, a loan, an account), the 
 
 ![Picker](design-2/data-entry-picker-light.webp)
 
-- The keyboard starts in the dialog, Tab stays inside it, and closing it puts the keyboard back: `use:dialogFocus={'.tile'}` from `js/tb-sheet-focus.js`. Every dialog that covers the page (`aria-modal="true"`) does the same; Settings starts at the chosen tab.
+- `svelte/TbDialog.svelte` draws it and looks after the keyboard: that starts in the dialog (`start`: the first tile, or the answer that changes nothing), Tab stays inside, Esc closes only the one on top, and closing it puts the keyboard back. Leave `onclose` out when there has to be an answer; `outside={false}` when a stray click shouldn't count as one.
+- A dialog that covers the page but is drawn another way (Settings, the command palette) uses the same `dialogFocus` from `js/tb-sheet-focus.js`. The design check finds one that doesn't.
 - Centred `.tb-modal`, small, holds tiles or a yes/no. Never a long form.
 - Picking a tile closes it and opens that kind's side sheet.
-- The only other modals: terms, cloud consent, camera scan and the command palette.
+- Other than tiles, it is for a question before going on: the terms, where AI runs, cloud consent, going back to a backup, a one-time tip. Drawn another way: Settings, camera scan, the command palette and Golden's Customize dashboard.
 
 ## In place
 

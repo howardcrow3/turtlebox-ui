@@ -109,6 +109,7 @@
  * Kicker, heading, the app's own hero (big number, bars or chart), up to three findings, then the
  * screens that just opened and one button on. */
 .tb-reveal-scrim{position:fixed;inset:0;z-index:200;background:#171614;overflow:auto;display:flex;justify-content:center}
+.tb-reveal:focus{outline:none}
 .tb-reveal-ring{position:fixed;border-radius:50%;border:1px solid #2c2925;pointer-events:none}
 .tb-reveal-ring.r1{width:760px;height:760px;top:-260px;right:-200px}
 .tb-reveal-ring.r2{width:560px;height:560px;top:-120px;right:-60px}
