@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.0 (draft)
+- Dialogs that cover the page: `dialogFocus` in `js/tb-sheet-focus.js` starts the keyboard in the dialog, keeps Tab inside it, and puts the keyboard back when it closes.
 - Side sheet: the keyboard starts in the first field again. An app that moves the sheet to the end of the page as it opens (Golden does) lost it, and it stayed on the screen behind. It also goes back to where it was when the sheet closes. New file to copy: `tb-sheet-focus.js`.
 - Dialogs: in dark mode the page behind one is dimmed. `.tb-scrim` used `--inverse`, which is cream in dark, so it turned light and milky; it now uses `--scrim`.
 - Movable cards (`docs/MOVABLE-CARDS.md`): `svelte/TbMovableCards.svelte`, `css/movable-cards.css`, `js/tb-movable-cards.js`. A page's own cards in the order the person drags them into, with the arrow keys too. From Golden's Budget and Payments.
