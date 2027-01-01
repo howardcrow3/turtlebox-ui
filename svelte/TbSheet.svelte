@@ -1,7 +1,8 @@
 <!-- Turtlebox side sheet (Design 2.0, docs/DATA-ENTRY.md "Side sheet"). One thing up close, sliding in
      from the right while the screen beside it stays usable. Title is the thing's name, the save state
      sits beside it, Esc or ✕ closes. Everything inside autosaves (tb-autosave.svelte.js); no Save button.
-     Svelte 5. Copy this file and TbIcon.svelte (with tb-icon.js, tb-icons.js) into one folder, with css/sheet.css. -->
+     Svelte 5. Copy this file, TbIcon.svelte (with tb-icon.js, tb-icons.js), tb-autosave.js and tb-sheet-focus.js
+     into one folder, with css/sheet.css. -->
 <script module lang="ts">
   /** Every sheet that is open, the newest last. */
   const open: { el: () => HTMLElement | null; close: () => void }[] = [];
@@ -21,6 +22,7 @@
   import { untrack, type Snippet } from 'svelte';
   import TbIcon from './TbIcon.svelte';
   import { saveStateText, type SaveState } from './tb-autosave.js';
+  import { sheetFocus } from './tb-sheet-focus.js';
 
   let {
     title,
@@ -85,13 +87,17 @@
       open.splice(open.indexOf(me), 1);
     };
   });
-  // Focus the first field when it opens.
+  // The keyboard goes into the sheet when it opens, and back where it was when it closes.
+  const focus = sheetFocus();
   $effect(() => {
-    el?.querySelector<HTMLElement>('input,select,textarea')?.focus();
+    const sheet = el;
+    if (!sheet) return;
+    untrack(() => focus.enter(sheet));
+    return () => focus.leave(sheet);
   });
 </script>
 
-<div class="tb-sheet" class:tb-wide={!!wide} class:tb-table={wide === "table"} role="dialog" aria-modal="false" aria-labelledby={`${testid}-title`} data-testid={testid} bind:this={el}>
+<div class="tb-sheet" class:tb-wide={!!wide} class:tb-table={wide === "table"} role="dialog" tabindex="-1" aria-modal="false" aria-labelledby={`${testid}-title`} data-testid={testid} bind:this={el}>
   <header class="tb-sheet-head">
     {#if icon}<span class="tb-sheet-tile"><TbIcon name={icon} size={18} /></span>{/if}
     <div class="tb-sheet-title">

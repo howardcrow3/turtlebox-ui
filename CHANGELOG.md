@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.0 (draft)
+- Side sheet: the keyboard starts in the first field again. An app that moves the sheet to the end of the page as it opens (Golden does) lost it, and it stayed on the screen behind. It also goes back to where it was when the sheet closes. New file to copy: `tb-sheet-focus.js`.
 - Dialogs: in dark mode the page behind one is dimmed. `.tb-scrim` used `--inverse`, which is cream in dark, so it turned light and milky; it now uses `--scrim`.
 - Movable cards (`docs/MOVABLE-CARDS.md`): `svelte/TbMovableCards.svelte`, `css/movable-cards.css`, `js/tb-movable-cards.js`. A page's own cards in the order the person drags them into, with the arrow keys too. From Golden's Budget and Payments.
 - Dark wells (text boxes, tracks) are darker: `--sunken` is #100f0e. It had been the same shade as a side sheet, so an empty text box hardly showed. `scripts/test-contrast.mjs` now holds it to the step light mode has. A table row under the pointer no longer takes its shade from the well.
