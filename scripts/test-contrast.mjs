@@ -32,4 +32,10 @@ for (const theme of ["light", "dark"]) {
   const hover = "#" + [1, 3, 5].map((i) => Math.round(parseInt(ink.slice(i, i + 2), 16) * share + parseInt(raised.slice(i, i + 2), 16) * (1 - share)).toString(16).padStart(2, "0")).join("");
   assert.ok(ratio(hover, raised) >= 1.05, `${theme}: a hovered row is ${ratio(hover, raised).toFixed(3)}:1 on a panel`);
 }
+// The page behind a dialog is dimmed, never lightened.
+assert.match(css, /\n\.tb-scrim \{ background: var\(--scrim\);/);
+for (const theme of ["light", "dark"]) {
+  const [r, g, b] = color[theme].scrim.match(/\d+/g).map(Number);
+  assert.ok(Math.max(r, g, b) < 40, `${theme}: the scrim is ${color[theme].scrim}`);
+}
 console.log("contrast: words are at least 4.5:1 on every ground");
