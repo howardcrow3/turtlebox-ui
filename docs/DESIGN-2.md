@@ -39,7 +39,7 @@ Screens then only need local polish (stat tiles, card lists, charts) on top.
 | `--canvas` | #f1ede4 | #1a1917 | The page behind panels |
 | `--raised` | #fffdf9 | #262421 | Panels, cards, tiles, the sidebar |
 | `--raised-2` | #ffffff | #2f2d29 | Raised inside raised: hovered or opened rows, selected segment, tooltips, the top of a panel's gradient |
-| `--sunken` | #e9e3d6 | #1d1c1a | Wells: segmented-control track, bar tracks, sliders, opened-row detail, the account footer, empty states |
+| `--sunken` | #e9e3d6 | #100f0e | Wells: segmented-control track, bar tracks, sliders, opened-row detail, the account footer, empty states |
 | `--inverse` / `--on-inverse` | #24211c / #f7f3ea | #efe7d6 / #1c1c1c | The one emphasis tile |
 | `--sheen` | white top highlight | very faint | Always the first `box-shadow` of anything raised |
 | `--well` | soft inset | deeper inset | The shadow of a sunken well |
@@ -47,6 +47,8 @@ Screens then only need local polish (stat tiles, card lists, charts) on top.
 | `--elev-2` | hover, open | | Lifted rows, tooltips, the inverse tile |
 | `--elev-3` | dragging | | Something being dragged, popovers |
 | `--warn` | #9a5a12 | #e2a15b | Behind, at risk |
+
+`--sunken` has to be plainly darker than `--canvas`, since a side sheet is `--canvas` and its text boxes are wells. `scripts/test-contrast.mjs` holds both themes to the same step.
 
 Recipes:
 

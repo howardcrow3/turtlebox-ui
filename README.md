@@ -26,6 +26,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `css/estimate.css` | Estimate mark: the pill on a figure the app worked out itself, with `svelte/TbEstimate.svelte` (see `docs/ESTIMATE.md`) |
 | `css/slider.css` | Slider for trying values beside a chart, and the bar that keeps them, with `svelte/TbSlider.svelte` (see `docs/SLIDER.md`) |
 | `css/switch.css` | Switch: the slider for anything that is on or off, on a plain checkbox with `role="switch"` (see `docs/SWITCH.md`) |
+| `svelte/TbMovableCards.svelte`, `css/movable-cards.css`, `js/tb-movable-cards.js` | Movable cards: a page's own cards in the order the person drags them into (see `docs/MOVABLE-CARDS.md`) |
 | `css/list.css`, `js/tb-list.js`, `svelte/TbList.svelte`, `js/tb-list-dom.js` | One list and table control for every app: columns, sort, search, selection and bulk bar, keys, inline edit, detail panel, sticky header, virtual scrolling, loading, empty, no-match and error states (see `docs/LIST.md`) |
 | `css/sheet.css`, `svelte/TbSheet.svelte`, `js/tb-autosave.js`, `svelte/tb-autosave.svelte.js` | Data entry: the side sheet with its save tag, and one autosave timing for every form (see `docs/DATA-ENTRY.md`) |
 | `css/category-picker.css`, `js/tb-category-picker.js`, `svelte/TbCategoryPicker.svelte` | Category picker: searchable, grouped by kind and parent > child, recent picks, create inline, keyboard (see `docs/CATEGORY-PICKER.md`) |
