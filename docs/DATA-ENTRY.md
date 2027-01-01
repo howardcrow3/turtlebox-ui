@@ -17,6 +17,8 @@ Ask what the person is doing. The answer picks the surface, and nothing else get
 
 In one line: **whatever you open to edit or add opens in the side sheet on the right**, never below or inside a list, in a fold-out, or in a centred window. (Howard, 2026-12-30, after finding editors that still opened under their lists.) What stays in place: the blank row, a single field in a list, a screen that is itself a form, an arrangement you drag, and details that are only for reading.
 
+Trying things out is not entering them: sliders beside a chart change only what is on the screen, and their bar has the one button that saves (`SLIDER.md`).
+
 ## Blank row
 
 ![Blank row](design-2/data-entry-blank-row-light.webp)

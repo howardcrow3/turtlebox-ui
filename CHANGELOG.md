@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.0 (draft)
+- Slider (`docs/SLIDER.md`): `svelte/TbSlider.svelte`, `css/slider.css`. For trying things out beside a chart: the value in words, a notch at the saved value, what one more step does, and a bar (`.tb-try`) that keeps the changes or puts them back. First used by Golden's Retirement (the owner, 2026-12-31).
 - Estimate mark (`docs/ESTIMATE.md`): `svelte/TbEstimate.svelte`, `css/estimate.css`. One pill, "Estimate", on any figure the app worked out itself, that opens the place to make it more precise. New icon `approximate-equals`. First used by Golden (the owner, 2026-12-31).
 - Side sheet: a long title goes on to another line instead of being cut.
 - Rows with a long name beside several figures: `docs/LIST.md` rule 16 and a row in the pattern register. A card's title goes on to a second line before it is cut. From Golden (Howard, 2026-12-30).

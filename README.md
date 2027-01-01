@@ -24,6 +24,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `svelte/TbSplitButton.svelte`, `css/split-button.css`, `js/tb-split-button.js` | Split button: the usual action plus an arrow with the other ways to do it (see `docs/SPLIT-BUTTON.md`) |
 | `svelte/TbMenu.svelte`, `css/menu.css` | Menu: a button that opens a short list of actions (see `docs/MENU.md`) |
 | `css/estimate.css` | Estimate mark: the pill on a figure the app worked out itself, with `svelte/TbEstimate.svelte` (see `docs/ESTIMATE.md`) |
+| `css/slider.css` | Slider for trying values beside a chart, and the bar that keeps them, with `svelte/TbSlider.svelte` (see `docs/SLIDER.md`) |
 | `css/switch.css` | Switch: the slider for anything that is on or off, on a plain checkbox with `role="switch"` (see `docs/SWITCH.md`) |
 | `css/list.css`, `js/tb-list.js`, `svelte/TbList.svelte`, `js/tb-list-dom.js` | One list and table control for every app: columns, sort, search, selection and bulk bar, keys, inline edit, detail panel, sticky header, virtual scrolling, loading, empty, no-match and error states (see `docs/LIST.md`) |
 | `css/sheet.css`, `svelte/TbSheet.svelte`, `js/tb-autosave.js`, `svelte/tb-autosave.svelte.js` | Data entry: the side sheet with its save tag, and one autosave timing for every form (see `docs/DATA-ENTRY.md`) |
