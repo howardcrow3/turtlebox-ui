@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><main><button id="row">Row</button><button id="other">Other</button></main>');
 globalThis.document = dom.window.document;
-const { sheetFocus } = await import('../js/tb-sheet-focus.js');
+const { dialogFocus, sheetFocus } = await import('../js/tb-sheet-focus.js');
 const $ = (s) => document.querySelector(s);
 const at = () => document.activeElement.id || document.activeElement.tagName;
 
@@ -58,4 +58,44 @@ s = await open('<input id="name">');
 $('#row').remove();
 s.close();
 assert.equal(at(), 'BODY');
+
+// A dialog that covers the page: starts at its chosen tab, keeps Tab inside, and gives the keyboard back.
+const press = (shiftKey = false) => {
+  const e = new dom.window.KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, cancelable: true });
+  document.activeElement.dispatchEvent(e);
+  return e.defaultPrevented;
+};
+const dialog = (html) => {
+  const d = document.createElement('div');
+  d.setAttribute('role', 'dialog');
+  d.innerHTML = html;
+  $('main').append(d);
+  return d;
+};
+$('#other').focus();
+let d = dialog('<button id="a">A</button><button id="b" aria-selected="true">B</button><button disabled></button><input type="radio" name="r" id="r1" checked><input type="radio" name="r" id="r2">');
+let on = dialogFocus(d, '[aria-selected="true"]');
+await null;
+assert.equal(at(), 'b');
+assert.equal(press(), false); // the browser moves on by itself
+$('#r1').focus();
+assert.equal(press(), true);
+assert.equal(at(), 'a');
+assert.equal(press(true), true);
+assert.equal(at(), 'r1');
+on.destroy();
+d.remove();
+assert.equal(at(), 'other');
+
+// A dialog that hands on to a sheet: closing the sheet goes back to what opened the dialog.
+d = dialog('<button id="tile">Tile</button>');
+on = dialogFocus(d, '#tile');
+await null;
+assert.equal(at(), 'tile');
+s = await open('<input id="name">');
+on.destroy();
+d.remove();
+assert.equal(at(), 'name');
+s.close();
+assert.equal(at(), 'other');
 console.log('sheet focus ok');

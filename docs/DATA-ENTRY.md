@@ -54,6 +54,7 @@ Where a statement can create the thing itself (a debt, a loan, an account), the 
 
 ![Picker](design-2/data-entry-picker-light.webp)
 
+- The keyboard starts in the dialog, Tab stays inside it, and closing it puts the keyboard back: `use:dialogFocus={'.tile'}` from `js/tb-sheet-focus.js`. Every dialog that covers the page (`aria-modal="true"`) does the same; Settings starts at the chosen tab.
 - Centred `.tb-modal`, small, holds tiles or a yes/no. Never a long form.
 - Picking a tile closes it and opens that kind's side sheet.
 - The only other modals: terms, cloud consent, camera scan and the command palette.
