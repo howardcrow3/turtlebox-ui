@@ -19,7 +19,7 @@ Import `css/design2.css` last (after tokens, base, shell, extensions and any app
 - Search boxes are `<input type="search">`: the skin draws the magnifying glass, the hint is "Search" and nothing more, and `aria-label` says what is searched. Tips such as `-word` go in `title` and in help.
 - `.tb-seg` is a sunken track with a raised pill for the choice.
 - Tables lose hard rules; notices, badges, empty states and progress bars use wells and soft tones.
-- `.tb-modal`, `.pop`, `.tb-scrim`, the chat composer and suggestion chips get raised surfaces and soft shadows.
+- `.tb-modal`, `.pop`, `.tb-scrim`, the chat composer and suggestion chips get raised surfaces and soft shadows. The page behind a dialog is dimmed with `--scrim`, never with `--inverse`, which is cream in dark.
 
 Screens then only need local polish (stat tiles, card lists, charts) on top.
 

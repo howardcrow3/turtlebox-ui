@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.17.0 (draft)
+- Dialogs: in dark mode the page behind one is dimmed. `.tb-scrim` used `--inverse`, which is cream in dark, so it turned light and milky; it now uses `--scrim`.
 - Movable cards (`docs/MOVABLE-CARDS.md`): `svelte/TbMovableCards.svelte`, `css/movable-cards.css`, `js/tb-movable-cards.js`. A page's own cards in the order the person drags them into, with the arrow keys too. From Golden's Budget and Payments.
 - Dark wells (text boxes, tracks) are darker: `--sunken` is #100f0e. It had been the same shade as a side sheet, so an empty text box hardly showed. `scripts/test-contrast.mjs` now holds it to the step light mode has. A table row under the pointer no longer takes its shade from the well.
 - Slider (`docs/SLIDER.md`): `svelte/TbSlider.svelte`, `css/slider.css`. For trying things out beside a chart: the value in words, a notch at the saved value, what one more step does, and a bar (`.tb-try`) that keeps the changes or puts them back. First used by Golden's Retirement (the owner, 2026-12-31).
