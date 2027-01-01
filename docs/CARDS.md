@@ -14,7 +14,7 @@ Depth comes from layered shades and very soft shadows, never hard outlines (Howa
 | `--canvas` | #f1ede4 | #1a1917 | The page behind raised things |
 | `--raised` | #fffdf9 | #262421 | A card or panel |
 | `--raised-2` | #ffffff | #2f2d29 | A card on a card, a hovered or opened row |
-| `--sunken` | #e9e3d6 | #1d1c1a | Wells: bar tracks, opened-row detail, empty states |
+| `--sunken` | #e9e3d6 | #100f0e | Wells: bar tracks, opened-row detail, empty states |
 | `--inverse`, `--on-inverse` | dark tile | light tile | The one emphasis tile on a screen |
 | `--sheen` | top highlight | faint | Put first in any raised `box-shadow` |
 | `--well` | inset | inset | The shadow of a sunken well |

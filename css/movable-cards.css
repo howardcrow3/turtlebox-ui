@@ -1,0 +1,15 @@
+/* Turtlebox movable cards (Design 2.0, docs/MOVABLE-CARDS.md): a page's cards in the order the person wants.
+ * Used by svelte/TbMovableCards.svelte. The cards draw themselves; this is the stack, the grip and the line
+ * where a card lands. Selectors start at .tb-move so they outrank design2.css's element button rules. */
+.tb-move{position:relative;display:grid;gap:22px}
+.tb-move.dragging{user-select:none}
+/* The gap is the only space between them: a page may give its own sections a margin too. */
+.tb-move>section{position:relative;min-width:0;margin:0;transition:opacity 120ms ease}
+.tb-move>section.lifted{opacity:.55}
+.tb-move-lands{position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--accent);z-index:2;pointer-events:none}
+.tb-move button.tb-move-grip:is(*,:hover,:active):not(:disabled){display:grid;place-items:center;flex:none;width:24px;height:28px;padding:0;border:0;border-radius:var(--r-sm);background:none;box-shadow:none;color:var(--muted);cursor:grab;touch-action:none;transform:none;scroll-margin:32px}
+.tb-move button.tb-move-grip:hover:not(:disabled):not(.held){color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tb-move button.tb-move-grip.held:is(*,:hover,:active):not(:disabled){cursor:grabbing}
+.tb-move button.tb-move-grip:focus-visible{outline:2px solid var(--accent)}
+.tb-move-said{position:absolute;left:-9999px;margin:0}
+@media (prefers-reduced-motion:reduce){.tb-move>section{transition:none}}
