@@ -53,26 +53,46 @@ function stops(dialog) {
   });
 }
 
+/** The dialogs that are open, the newest last. */
+const open = [];
+
+/** Whether a dialog is the one in front, leaving out those on a screen kept out of sight. */
+export function onTop(dialog) {
+  return open.filter((d) => !d.closest('[inert]')).at(-1) === dialog;
+}
+
 /** A Svelte action for a dialog that covers the page (aria-modal="true"): the keyboard starts at `first`,
- *  a selector (else the first field, else the dialog), Tab stays inside, and closing it puts the keyboard back. */
+ *  a selector (else the dialog), Tab stays inside, and closing it puts the keyboard back. TbDialog has it
+ *  built in; this is for one that is drawn another way. */
 export function dialogFocus(dialog, first = '') {
   if (!dialog.hasAttribute('tabindex')) dialog.tabIndex = -1;
   const focus = sheetFocus();
-  if (first && !dialog.contains(document.activeElement)) dialog.querySelector(first)?.focus({ preventScroll: true });
+  if (!dialog.contains(document.activeElement)) ((first && dialog.querySelector(first)) || dialog).focus({ preventScroll: true });
   focus.enter(dialog);
+  open.push(dialog);
+  // Every step is taken here, not by the browser: Safari and Mac apps drawn by it pass over buttons, and
+  // would go straight from a dialog of tiles to the page behind it.
   const tab = (e) => {
-    if (e.key !== 'Tab' || e.defaultPrevented) return;
-    const all = stops(dialog);
+    if (e.key !== 'Tab' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const at = document.activeElement;
-    const end = e.shiftKey ? all[0] : all.at(-1);
-    if (at !== end && !(e.shiftKey && at === dialog)) return;
+    // Nothing has the keyboard once a button that was pressed is gone: Tab starts over in the dialog in front.
+    const lost = at === document.body && onTop(dialog);
+    if (!lost && !dialog.contains(at)) return;
+    const all = stops(dialog);
+    // Document order: 2 is before the keyboard, 4 after it.
+    const ahead = lost ? [] : all.filter((s) => s !== at && at.compareDocumentPosition(s) & (e.shiftKey ? 2 : 4));
+    const next = e.shiftKey ? (ahead.at(-1) ?? all.at(-1)) : (ahead[0] ?? all[0]);
+    // A date or time has parts of its own to step through, unless the page behind is next.
+    if (ahead.length && /^(date|time|month|week|datetime-local)$/.test(at.type)) return;
     e.preventDefault();
-    (e.shiftKey ? all.at(-1) : all[0])?.focus();
+    (next ?? dialog).focus();
+    if (next?.matches('input')) next.select();
   };
-  dialog.addEventListener('keydown', tab);
+  document.addEventListener('keydown', tab);
   return {
     destroy() {
-      dialog.removeEventListener('keydown', tab);
+      document.removeEventListener('keydown', tab);
+      open.splice(open.indexOf(dialog), 1);
       focus.leave(dialog);
     },
   };

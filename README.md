@@ -22,6 +22,7 @@ Status: draft v0.2, first uploaded for review. The design is not final until How
 | `js/tb-charts.js` | Dependency-free chart kit: columns, lines, bands, bars, sparklines, time window overview, table view |
 | `css/downloads.css`, `js/tb-downloads.js` | Downloads panel: toolbar button with count badge, popover with filter, Ongoing and Completed, progress rows (see `docs/DOWNLOADS.md`) |
 | `svelte/TbSplitButton.svelte`, `css/split-button.css`, `js/tb-split-button.js` | Split button: the usual action plus an arrow with the other ways to do it (see `docs/SPLIT-BUTTON.md`) |
+| `svelte/TbDialog.svelte`, `js/tb-sheet-focus.js` | Dialog: choose a kind or agree to something (see `docs/DATA-ENTRY.md`) |
 | `svelte/TbMenu.svelte`, `css/menu.css` | Menu: a button that opens a short list of actions (see `docs/MENU.md`) |
 | `css/estimate.css` | Estimate mark: the pill on a figure the app worked out itself, with `svelte/TbEstimate.svelte` (see `docs/ESTIMATE.md`) |
 | `css/slider.css` | Slider for trying values beside a chart, and the bar that keeps them, with `svelte/TbSlider.svelte` (see `docs/SLIDER.md`) |

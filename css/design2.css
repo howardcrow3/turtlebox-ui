@@ -124,6 +124,8 @@ tbody tr:hover td { background: color-mix(in srgb, var(--ink) 3%, var(--raised))
 .tb-scrim { background: var(--scrim); backdrop-filter: blur(3px); }
 .tb-modal { width: min(920px, 100%); height: min(640px, 100%); border: 0; border-radius: 20px; background: var(--raised); box-shadow: var(--sheen), var(--elev-3); }
 .tb-modal:focus { outline: none; }
+/* TbDialog: as tall as what is in it. */
+.tb-modal.tb-dialog { display: block; width: min(var(--tb-dialog-width, 460px), 100%); height: auto; max-height: 100%; overflow: auto; }
 .tb-mpanel { padding: 4px 22px 20px; }
 .tb-mpanel .tb-section { margin: 0 0 14px; }
 .tb-mtabs { background: var(--canvas); border-right: 0; padding: 14px 10px; }

@@ -12,6 +12,7 @@
 export const RULES = {
   'save-button': 'Forms save as you type (tb-autosave). A button that writes a file says Export.',
   dialog: 'Open a form in the side sheet (TbSheet). A dialog is only for choosing a kind or agreeing to something.',
+  'dialog-keys': 'A dialog that covers the page takes the keyboard and keeps it: use TbDialog, or its dialogFocus.',
   'inline-editor': 'What you open to edit goes in the side sheet (TbSheet), not in a fold-out or under a row.',
   'browser-box': "Don't use the browser's alert, confirm or prompt box. Act at once and offer Undo.",
   'raw-colour': 'Use a colour token (tokens.css). A colour written here is wrong in light or dark.',
@@ -52,7 +53,10 @@ export function checkFile(file, source) {
     // "Save up" is a kind of goal, not a save.
     if (/\bSave\b/.test(m[1].replace(/Save up/g, ''))) add('save-button', m.index, m[1]);
   }
-  for (const m of markup.matchAll(/role="dialog"/g)) add('dialog', m.index, m[0]);
+  for (const m of markup.matchAll(/role="dialog"|<(?:Tb)?Dialog\b/g)) add('dialog', m.index, m[0]);
+  for (const m of markup.matchAll(/<\w+\b(?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*aria-modal="true"(?:[^>"'{]|"[^"]*"|'[^']*'|\{[^}]*\})*>/g)) {
+    if (!/use:dialogFocus/.test(m[0])) add('dialog-keys', m.index, 'aria-modal="true"');
+  }
   for (const m of markup.matchAll(/role="menu"/g)) add('own-menu', m.index, m[0]);
   // Boxes to fill in, inside a fold-out or the part of a list that opens under a row. Text can't see into
   // a component used there, so the design master still looks.

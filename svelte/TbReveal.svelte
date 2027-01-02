@@ -3,6 +3,7 @@
      (children: a big number, bars or a chart), up to three findings, the screens that just opened,
      and one button on. ✕ or Esc closes back to setup. Svelte 5. Styles in css/setup.css. -->
 <script lang="ts">
+  import { dialogFocus } from './tb-sheet-focus.js';
   import { onMount, type Snippet } from 'svelte';
 
   let {
@@ -51,7 +52,7 @@
 
 <div class="tb-reveal-scrim" role="presentation" use:portal>
   <span class="tb-reveal-ring r1" aria-hidden="true"></span><span class="tb-reveal-ring r2" aria-hidden="true"></span>
-  <div class="tb-reveal" role="dialog" aria-modal="true" aria-labelledby={`${testid}-kicker`} data-testid={testid} data-stage={stage}>
+  <div class="tb-reveal" use:dialogFocus role="dialog" aria-modal="true" aria-labelledby={`${testid}-kicker`} data-testid={testid} data-stage={stage}>
     <button type="button" class="tb-reveal-x" aria-label="Close" title={closeTitle} onclick={onclose}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
     </button>

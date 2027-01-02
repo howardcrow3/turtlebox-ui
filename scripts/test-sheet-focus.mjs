@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><main><button id="row">Row</button><button id="other">Other</button></main>');
 globalThis.document = dom.window.document;
-const { dialogFocus, sheetFocus } = await import('../js/tb-sheet-focus.js');
+const { dialogFocus, onTop, sheetFocus } = await import('../js/tb-sheet-focus.js');
 const $ = (s) => document.querySelector(s);
 const at = () => document.activeElement.id || document.activeElement.tagName;
 
@@ -77,8 +77,8 @@ let d = dialog('<button id="a">A</button><button id="b" aria-selected="true">B</
 let on = dialogFocus(d, '[aria-selected="true"]');
 await null;
 assert.equal(at(), 'b');
-assert.equal(press(), false); // the browser moves on by itself
-$('#r1').focus();
+assert.equal(press(), true); // past the disabled one, to the chosen of the two
+assert.equal(at(), 'r1');
 assert.equal(press(), true);
 assert.equal(at(), 'a');
 assert.equal(press(true), true);
@@ -98,4 +98,41 @@ d.remove();
 assert.equal(at(), 'name');
 s.close();
 assert.equal(at(), 'other');
+
+// A date has parts to step through, which are the browser's.
+d = dialog('<input type="date" id="day"><button id="after">After</button>');
+on = dialogFocus(d, '#day');
+await null;
+assert.equal(press(), false);
+$('#after').focus();
+assert.equal(press(true), true);
+assert.equal(at(), 'day');
+assert.equal(press(true), true);
+assert.equal(at(), 'after');
+on.destroy();
+d.remove();
+
+// With no place to start, the dialog itself. One on top of another is the one in front, and Tab after the
+// keyboard is lost goes back into it.
+const under = dialog('<button id="u">U</button>');
+const underOn = dialogFocus(under);
+await null;
+assert.equal(document.activeElement, under);
+d = dialog('<button id="gone">Gone</button><button id="stays">Stays</button>');
+on = dialogFocus(d, '#gone');
+await null;
+assert.equal(onTop(d), true);
+assert.equal(onTop(under), false);
+$('#gone').remove();
+assert.equal(at(), 'BODY');
+assert.equal(press(), true);
+assert.equal(at(), 'stays');
+on.destroy();
+d.remove();
+assert.equal(onTop(under), true);
+assert.equal(document.activeElement, under);
+under.setAttribute('inert', '');
+assert.equal(onTop(under), false);
+underOn.destroy();
+under.remove();
 console.log('sheet focus ok');

@@ -9,7 +9,7 @@ Written by `scripts/build-patterns.mjs` from `patterns/patterns.json`. Change th
 | Open one thing to see or change it, or add a thing with several fields (account, holding, loan, goal, rule) | **Side sheet from the right, saves as you type** | TbSheet.svelte, tb-autosave.svelte.js | A form that opens inside or below a list, a centred form, a fold-out ("Edit balances"), a page of its own | DATA-ENTRY.md |
 | Add a simple item with 2 to 4 fields to a list | **Blank first row of the list; click the row afterwards for details in the side sheet** | TbList.svelte (newRow) | An "Add" form above or below the list | DATA-ENTRY.md |
 | Change a single field in a list, or fill a screen that is itself a form (Family) | **The field becomes the editor where it is** | TbList.svelte (inline cells) | Two or more fields opening under a row: that is a side sheet | DATA-ENTRY.md |
-| Choose what kind of thing to add, or agree to something before going on | **Small centred dialog with tiles or a yes/no, which then opens the side sheet** | Design 2.0 skin, .tb-modal | Fields to fill in inside it | DATA-ENTRY.md |
+| Choose what kind of thing to add, or agree to something before going on | **Small centred dialog with tiles or a yes/no, which then opens the side sheet** | TbDialog.svelte | Fields to fill in inside it, or one drawn by the screen (it loses the keyboard) | DATA-ENTRY.md |
 | Anything is edited | **Saves by itself about 0.6 s after typing, at once for choices; Undo after a delete** | tb-autosave.svelte.js | A Save button (files say Export; the bar under trying sliders is the one exception, SLIDER.md), "Are you sure?" for something Undo covers, the browser's own alert or confirm box | DATA-ENTRY.md |
 | Many rows of the same shape | **The shared list: sort, search, select, resize columns, keyboard** | TbList.svelte | A hand-made table that needs sorting, searching or selecting, other than rows whose figures pair up (below) | LIST.md |
 | Things a person owns or owes, in groups with totals | **Card list: rows lift on hover, amounts end under the group total** | TbCardList.svelte | Outlined boxes, or a table for a handful of accounts | CARDS.md |
@@ -44,6 +44,7 @@ First ask whether one of these fits with a small addition. If not, it is a new p
 | --- | --- |
 | `save-button` | Forms save as you type (tb-autosave). A button that writes a file says Export. |
 | `dialog` | Open a form in the side sheet (TbSheet). A dialog is only for choosing a kind or agreeing to something. |
+| `dialog-keys` | A dialog that covers the page takes the keyboard and keeps it: use TbDialog, or its dialogFocus. |
 | `inline-editor` | What you open to edit goes in the side sheet (TbSheet), not in a fold-out or under a row. |
 | `browser-box` | Don't use the browser's alert, confirm or prompt box. Act at once and offer Undo. |
 | `raw-colour` | Use a colour token (tokens.css). A colour written here is wrong in light or dark. |
