@@ -6,6 +6,14 @@ const FIELDS = 'input:not([type="hidden"],[type="file"],:disabled),select:not(:d
 /** What had the keyboard before each sheet or dialog, the nearest first. */
 const openers = new WeakMap();
 
+/** The button pressed last with the mouse, until a key is used: Safari and Mac apps drawn by it don't give
+ *  a clicked button the keyboard, so nothing else says what opened a sheet. */
+let pressed = null;
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (e) => (pressed = e.target.closest?.('button,a[href],summary') ?? null), true);
+  document.addEventListener('keydown', () => (pressed = null), true);
+}
+
 /** The sheet's first field, or the sheet itself when it has none in view: a field further down would
  *  scroll the heading away, or be typed in out of sight. */
 function firstField(sheet) {
@@ -21,7 +29,8 @@ function firstField(sheet) {
 /** Call while the sheet is being made, before it is on the page. `enter(sheet)` once it is there,
  *  `leave(sheet)` just before it goes. */
 export function sheetFocus() {
-  const at = document.activeElement;
+  let at = document.activeElement;
+  if (pressed?.isConnected && at?.contains(pressed)) at = pressed;
   // What was clicked may be gone by then, such as a tile in a dialog that opened this: then back to what opened that.
   const back = at && at !== document.body ? [at, ...(openers.get(at.closest('[role="dialog"]')) ?? [])] : [];
   return {
@@ -73,7 +82,8 @@ export function dialogFocus(dialog, first = '') {
   // Every step is taken here, not by the browser: Safari and Mac apps drawn by it pass over buttons, and
   // would go straight from a dialog of tiles to the page behind it.
   const tab = (e) => {
-    if (e.key !== 'Tab' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    // WebKit on Linux gives Shift+Tab no name, only its place on the keyboard.
+    if ((e.key !== 'Tab' && e.code !== 'Tab') || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const at = document.activeElement;
     // Nothing has the keyboard once a button that was pressed is gone: Tab starts over in the dialog in front.
     const lost = at === document.body && onTop(dialog);
@@ -85,7 +95,8 @@ export function dialogFocus(dialog, first = '') {
     // A date or time has parts of its own to step through, unless the page behind is next.
     if (ahead.length && /^(date|time|month|week|datetime-local)$/.test(at.type)) return;
     e.preventDefault();
-    (next ?? dialog).focus();
+    // After a mouse click, WebKit would move the keyboard and show no mark of where it is.
+    (next ?? dialog).focus({ focusVisible: true });
     if (next?.matches('input')) next.select();
   };
   document.addEventListener('keydown', tab);
