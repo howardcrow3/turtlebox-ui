@@ -99,6 +99,40 @@ assert.equal(at(), 'name');
 s.close();
 assert.equal(at(), 'other');
 
+// WebKit on Linux names Shift+Tab only by its place on the keyboard.
+d = dialog('<button id="a">A</button><button id="b">B</button>');
+on = dialogFocus(d, '#a');
+await null;
+const unnamed = new dom.window.KeyboardEvent('keydown', { key: 'Unidentified', code: 'Tab', shiftKey: true, bubbles: true, cancelable: true });
+document.activeElement.dispatchEvent(unnamed);
+assert.equal(unnamed.defaultPrevented, true);
+assert.equal(at(), 'b');
+on.destroy();
+d.remove();
+
+// Safari doesn't give a clicked button the keyboard: closing goes back to it all the same, but not to one
+// clicked before a key was used.
+const click = (id) => $(id).dispatchEvent(new dom.window.Event('pointerdown', { bubbles: true }));
+document.activeElement.blur();
+click('#other');
+assert.equal(at(), 'BODY');
+d = dialog('<button id="tile">Tile</button>');
+on = dialogFocus(d, '#tile');
+await null;
+click('#tile');
+s = await open('<input id="name">');
+on.destroy();
+d.remove();
+s.close();
+assert.equal(at(), 'other');
+document.activeElement.blur();
+click('#other');
+press();
+s = await open('<input id="name">');
+s.close();
+assert.equal(at(), 'BODY');
+$('#other').focus();
+
 // A date has parts to step through, which are the browser's.
 d = dialog('<input type="date" id="day"><button id="after">After</button>');
 on = dialogFocus(d, '#day');
